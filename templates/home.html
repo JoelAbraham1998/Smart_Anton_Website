@@ -1,0 +1,1442 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+/* ==================== RED BIN HERO & THEME ==================== */
+:root {
+    --rb-crimson: #dc2626;
+    --rb-crimson-dark: #991b1b;
+    --rb-crimson-light: #fee2e2;
+    --rb-amber: #f59e0b;
+    --rb-emerald: #10b981;
+    --rb-purple: #8b5cf6;
+    --rb-blue: #0284c7;
+    --rb-slate-900: #0f172a;
+    --rb-slate-800: #1e293b;
+    --rb-slate-600: #475569;
+    --rb-slate-100: #f1f5f9;
+}
+
+.rb-hero {
+    position: relative;
+    padding: clamp(140px, 11vw, 175px) 0 clamp(60px, 6vw, 90px);
+    overflow: hidden;
+    background: 
+        radial-gradient(ellipse 80% 60% at 5% 10%, rgba(239, 68, 68, 0.22), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 85% 20%, rgba(245, 158, 11, 0.20), transparent 55%),
+        radial-gradient(ellipse 65% 55% at 20% 85%, rgba(139, 92, 246, 0.16), transparent 55%),
+        linear-gradient(180deg, #fff5f5 0%, #ffffff 60%, #f8fafc 100%);
+}
+
+.rb-container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 3.5vw, 40px);
+}
+
+.rb-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 4rem);
+}
+
+.rb-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    color: #b91c1c;
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.12);
+}
+
+.rb-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #dc2626;
+    animation: rbPulse 1.8s infinite;
+}
+
+@keyframes rbPulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+.rb-hero-title {
+    font-size: clamp(2.4rem, 3.7vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.rb-gradient-text {
+    background: linear-gradient(135deg, #b91c1c 0%, #dc2626 40%, #ea580c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.rb-hero-sub {
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    font-weight: 700;
+    color: #991b1b;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.rb-hero-desc {
+    font-size: clamp(0.96rem, 1.1vw, 1.08rem);
+    line-height: 1.65;
+    color: #475569;
+    margin-bottom: 1.85rem;
+    max-width: 620px;
+}
+
+.rb-key-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 2rem;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(220, 38, 38, 0.15);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.rb-metric-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.rb-metric-val {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #991b1b;
+    line-height: 1.1;
+}
+
+.rb-metric-lbl {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.rb-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.rb-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 13px 26px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35);
+    transition: all 0.25s ease;
+}
+
+.rb-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+    color: #ffffff !important;
+}
+
+.rb-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #ffffff;
+    color: #1e293b !important;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 13px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    border: 1.5px solid #cbd5e1;
+    transition: all 0.25s ease;
+}
+
+.rb-btn-secondary:hover {
+    border-color: #dc2626;
+    color: #dc2626 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ==================== HERO RIGHT: 5 PILLARS INFOGRAPHIC ==================== */
+.rb-hero-infographic-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    box-shadow: 0 16px 40px -10px rgba(220, 38, 38, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rb-hero-infographic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 48px -10px rgba(220, 38, 38, 0.24);
+}
+
+.rb-hero-infographic-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+    object-fit: cover;
+}
+
+/* ==================== HERO RIGHT: GEMBA SIMULATOR CARD ==================== */
+.gemba-simulator-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    box-shadow: 0 16px 40px -10px rgba(220, 38, 38, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.gemba-card-header {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+    color: #ffffff;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gemba-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gemba-tag-pill {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.gemba-card-body {
+    padding: 22px 24px;
+}
+
+.gemba-defect-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.gemba-defect-info h4 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #991b1b;
+    margin: 0 0 2px 0;
+}
+
+.gemba-defect-info span {
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.gemba-defect-qty {
+    text-align: right;
+}
+
+.gemba-defect-qty .qty-num {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #b91c1c;
+}
+
+.gemba-defect-qty .qty-lbl {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: #64748b;
+    display: block;
+}
+
+.cft-attendance-box {
+    margin-bottom: 20px;
+}
+
+.cft-attendance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.cft-chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+}
+
+.cft-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.cft-chip.present i {
+    color: #10b981;
+}
+
+.two-track-mini-preview {
+    background: #f1f5f9;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.mini-track-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+}
+
+.mini-track-row:last-child {
+    margin-bottom: 0;
+}
+
+.mini-track-label {
+    font-weight: 700;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mini-track-val {
+    font-weight: 600;
+    color: #dc2626;
+    background: #ffffff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+}
+
+.gemba-footer-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.sla-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #b45309;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+/* ==================== SECTION 2: 5 PILLARS CYCLE ==================== */
+.section-rb-pillars {
+    padding: 90px 0;
+    background: #ffffff;
+    position: relative;
+}
+
+.section-rb-header {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 60px;
+}
+
+.rb-section-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.rb-section-title {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.rb-section-desc {
+    font-size: 1.1rem;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* 5 Pillars Timeline Flow */
+.pillars-flow-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    position: relative;
+}
+
+.pillar-flow-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px 20px;
+    position: relative;
+    transition: all 0.28s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.pillar-flow-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.08);
+    border-color: var(--pillar-color, #dc2626);
+}
+
+.pillar-card-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: 12px;
+    color: var(--pillar-color, #dc2626);
+}
+
+.pillar-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    background: var(--pillar-bg, #fee2e2);
+    color: var(--pillar-color, #dc2626);
+}
+
+.pillar-flow-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.pillar-flow-sub {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--pillar-color, #dc2626);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.pillar-flow-tagline {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+.pillar-deliverable-badge {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ==================== SECTION 3: TWO-TRACK 5-WHY SHOWCASE ==================== */
+.section-5why {
+    padding: 90px 0;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.two-track-container {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+    padding: clamp(24px, 4vw, 44px);
+}
+
+.case-study-header {
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.case-study-title h3 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+}
+
+.case-study-meta {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.two-track-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 36px;
+}
+
+.track-column {
+    background: #fafafa;
+    border-radius: 16px;
+    border: 1.5px solid #e2e8f0;
+    padding: 24px;
+    position: relative;
+}
+
+.track-column.occurrence {
+    border-top: 5px solid #ef4444;
+}
+
+.track-column.outflow {
+    border-top: 5px solid #8b5cf6;
+}
+
+.track-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.track-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.occurrence .track-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.outflow .track-icon {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.track-header h4 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.track-header span {
+    font-size: 0.82rem;
+    color: #64748b;
+    display: block;
+}
+
+.why-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.why-step-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.why-step-card.root-cause {
+    background: #fef2f2;
+    border: 1.5px solid #dc2626;
+}
+
+.outflow .why-step-card.root-cause {
+    background: #f5f3ff;
+    border: 1.5px solid #7c3aed;
+}
+
+.why-step-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #dc2626;
+    letter-spacing: 0.04em;
+    margin-bottom: 3px;
+    display: block;
+}
+
+.outflow .why-step-badge {
+    color: #7c3aed;
+}
+
+.why-question {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.why-answer {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.45;
+}
+
+.capa-action-footer {
+    background: #f1f5f9;
+    border-radius: 16px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.capa-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.capa-box-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #b91c1c;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.capa-box h5 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+}
+
+.capa-box p {
+    font-size: 0.84rem;
+    color: #475569;
+    margin: 0 0 8px 0;
+}
+
+.capa-box-owner {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0284c7;
+}
+
+/* ==================== SECTION 4: 5 DIGITAL MODULES ==================== */
+.section-rb-modules {
+    padding: 90px 0;
+    background: #ffffff;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.module-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 28px 24px;
+    transition: all 0.28s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.module-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+    border-color: #dc2626;
+}
+
+.module-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.module-icon-wrap {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: #fef2f2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.module-badge-pill {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.module-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.module-title-sub {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #dc2626;
+    margin-bottom: 12px;
+}
+
+.module-desc {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.55;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.module-metric-pill {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ==================== SECTION 5: PAPER VS DIGITAL MATRIX ==================== */
+.section-comparison {
+    padding: 90px 0;
+    background: #f8fafc;
+}
+
+.comparison-table-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+}
+
+.table-comparison {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.table-comparison th {
+    padding: 20px 24px;
+    font-size: 1rem;
+    font-weight: 800;
+    text-align: left;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.table-comparison th.col-feature {
+    width: 25%;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.table-comparison th.col-paper {
+    width: 37.5%;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.table-comparison th.col-digital {
+    width: 37.5%;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.table-comparison td {
+    padding: 18px 24px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.table-comparison tr:last-child td {
+    border-bottom: none;
+}
+
+.td-feature {
+    font-weight: 700;
+    color: #0f172a;
+    background: #fafafa;
+}
+
+.td-paper {
+    color: #64748b;
+    background: #ffffff;
+}
+
+.td-paper i {
+    color: #ef4444;
+    margin-right: 8px;
+}
+
+.td-digital {
+    color: #0f172a;
+    font-weight: 600;
+    background: #ffffff;
+}
+
+.td-digital i {
+    color: #10b981;
+    margin-right: 8px;
+}
+
+/* ==================== KEY ADVANTAGES SECTION ==================== */
+.section-rb-advantages {
+    padding: 90px 0;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.adv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.adv-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 28px 24px;
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.adv-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.adv-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.adv-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.adv-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.adv-card h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+    margin: 0 0 8px 0;
+}
+
+.adv-card .adv-tagline {
+    font-size: 0.88rem;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.adv-points-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.adv-point-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: #334155;
+    line-height: 1.45;
+}
+
+.adv-point-item i {
+    margin-top: 3px;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* ==================== SECTION 6: CFT GEMBA STAND-UP ROLES ==================== */
+.section-cft {
+    padding: 90px 0;
+    background: #ffffff;
+}
+
+.cft-roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.cft-role-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px 20px;
+    transition: all 0.25s ease;
+    border-top: 4px solid var(--role-color, #dc2626);
+}
+
+.cft-role-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+}
+
+.cft-role-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: var(--role-color, #dc2626);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+}
+
+.cft-role-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.cft-role-duty {
+    font-size: 0.88rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* ==================== SECTION 7: CONNECTED ECOSYSTEM ==================== */
+.section-ecosystem {
+    padding: 80px 0;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ecosystem-suite-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.suite-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.suite-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    border-color: #0284c7;
+    color: inherit;
+}
+
+.suite-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.suite-info h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 3px 0;
+}
+
+.suite-info p {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 1024px) {
+    .rb-hero-grid {
+        grid-template-columns: 1fr;
+    }
+    .pillars-flow-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .two-track-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .pillars-flow-grid {
+        grid-template-columns: 1fr;
+    }
+    .table-comparison th, .table-comparison td {
+        padding: 12px 14px;
+        font-size: 0.84rem;
+    }
+}
+</style>
+
+<!-- ==================== 1. HERO SECTION ==================== -->
+<section class="rb-hero">
+    <div class="rb-container">
+        <div class="rb-hero-grid">
+            <!-- Left: Headline & Metrics -->
+            <div class="rb-hero-left">
+                <div class="rb-pill-badge">
+                    <span class="rb-pulse-dot"></span>
+                    <span>Lean Manufacturing & Toyota Production System (TPS)</span>
+                </div>
+                <h1 class="rb-hero-title">
+                    Red Bin System™ <br>
+                    <span class="rb-gradient-text">Zero Defect Escapes with Closed-Loop Scrap Intelligence</span>
+                </h1>
+                <p class="rb-hero-sub">"Every defect is a treasure of information."</p>
+                <p class="rb-hero-desc">
+                    Instead of hiding defects or pushing rejects into anonymous scrap bins, the <strong>Red Bin Platform</strong> captures non-conformances at the source. Enforce daily Cross-Functional (CFT) reviews, perform rigorous Two-Track 5-Why root cause investigations, and deploy permanent Yokoten fixes across sister lines.
+                </p>
+
+                <!-- Key Metrics -->
+                <div class="rb-key-metrics">
+                    <div class="rb-metric-item">
+                        <span class="rb-metric-val">100%</span>
+                        <span class="rb-metric-lbl">Defect Traceability</span>
+                    </div>
+                    <div class="rb-metric-item">
+                        <span class="rb-metric-val" style="color: #10b981;">Zero</span>
+                        <span class="rb-metric-lbl">Defect Escapes</span>
+                    </div>
+                    <div class="rb-metric-item">
+                        <span class="rb-metric-val" style="color: #ea580c;">80/20</span>
+                        <span class="rb-metric-lbl">Pareto Analytics</span>
+                    </div>
+                </div>
+
+                <div class="rb-hero-actions">
+                    <a href="#redbin-pillars" class="rb-btn-primary">
+                        <i class="fas fa-arrows-spin"></i> Explore 5 Pillars
+                    </a>
+                    <a href="#redbin-advantages" class="rb-btn-secondary" style="background: #ffffff; border-color: #dc2626; color: #dc2626 !important; font-weight: 700;">
+                        <i class="fas fa-trophy"></i> Key Advantages
+                    </a>
+                    <a href="#two-track-5why" class="rb-btn-secondary">
+                        <i class="fas fa-network-wired"></i> Two-Track 5-Why Engine
+                    </a>
+                    <a href="{% url 'red_bin_app:redbin_detail' %}" class="rb-btn-secondary" style="background: #fef2f2; border-color: #fca5a5; color: #b91c1c !important;">
+                        <i class="fas fa-arrow-up-right-from-square"></i> Deep-Dive Platform Tour
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: The Red Bin Analysis 5 Pillars Infographic -->
+            <div class="rb-hero-right">
+                <div class="rb-hero-infographic-card">
+                    <img src="{% static 'images/red.png' %}?v=2026_home_5pillars" alt="The Red Bin Analysis - 5 Pillars Infographic" class="img-fluid rb-hero-infographic-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 2. THE 5 PILLARS OF RED BIN ==================== -->
+<section id="redbin-pillars" class="section-rb-pillars">
+    <div class="rb-container">
+        <div class="section-rb-header">
+            <span class="rb-section-pill"><i class="fas fa-cubes-stacked"></i> The Core Framework</span>
+            <h2 class="rb-section-title">The 5 Pillars of the Red Bin Cycle</h2>
+            <p class="rb-section-desc">
+                Originating from Lean Manufacturing and the Toyota Production System (TPS), the Red Bin cycle turns shop floor defect containment into systematic operational learning and permanent recurrence prevention.
+            </p>
+        </div>
+
+        <div class="pillars-flow-grid">
+            {% for p in pillars %}
+            <div class="pillar-flow-card" style="--pillar-color: {{ p.color }}; --pillar-bg: {{ p.color }}18;">
+                <div class="pillar-card-num">{{ p.num }}</div>
+                <div class="pillar-icon-box">
+                    <i class="{{ p.icon }}"></i>
+                </div>
+                <h3 class="pillar-flow-title">{{ p.title }}</h3>
+                <div class="pillar-flow-sub">{{ p.subtitle }}</div>
+                <p class="pillar-flow-tagline">{{ p.tagline }}</p>
+                
+                <ul style="padding-left: 18px; margin: 0 0 16px 0; font-size: 0.82rem; color: #64748b; line-height: 1.5;">
+                    {% for pt in p.points %}
+                    <li style="margin-bottom: 6px;">{{ pt }}</li>
+                    {% endfor %}
+                </ul>
+
+                <div class="pillar-deliverable-badge">
+                    <i class="fas fa-certificate text-danger"></i>
+                    <span>{{ p.deliverable }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 3. TWO-TRACK 5-WHY SHOWCASE ==================== -->
+<section id="two-track-5why" class="section-5why">
+    <div class="rb-container">
+        <div class="section-rb-header">
+            <span class="rb-section-pill"><i class="fas fa-brain"></i> Diagnostic Methodology</span>
+            <h2 class="rb-section-title">Root Cause Diagnosis: The "Two-Track 5-Why"</h2>
+            <p class="rb-section-desc">
+                Superficial investigations stop at "operator error". The Red Bin Platform enforces a disciplined dual-inquiry tree: discovering <strong>why the defect occurred</strong> and <strong>why it escaped station containment</strong>.
+            </p>
+        </div>
+
+        <div class="two-track-container">
+            <div class="case-study-header">
+                <div class="case-study-title">
+                    <h3>Manufacturing Root Cause Case Study &bull; Defect Tag #RB-2026-1049</h3>
+                    <div class="case-study-meta">
+                        <span><strong>Component:</strong> Precision Manufactured Part</span> &bull; 
+                        <span><strong>Station:</strong> Production Station 4 (Primary Forming Line)</span> &bull; 
+                        <span><strong>Shift:</strong> Shift Stand-Up Review</span>
+                    </div>
+                </div>
+                <div style="background: #fef2f2; border: 1px solid #fecaca; padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #b91c1c;">
+                    <i class="fas fa-lock"></i> Mandatory Dual-Sign-Off
+                </div>
+            </div>
+
+            <div class="two-track-grid">
+                <!-- Track 1: Occurrence -->
+                <div class="track-column occurrence">
+                    <div class="track-header">
+                        <div class="track-icon"><i class="fas fa-gear"></i></div>
+                        <div>
+                            <h4>Track 1: Occurrence Why</h4>
+                            <span>Why did the defect physically happen in production?</span>
+                        </div>
+                    </div>
+                    <div class="why-steps-list">
+                        <div class="why-step-card">
+                            <span class="why-step-badge">1. Why did the part deviate from specification?</span>
+                            <div class="why-answer">&rarr; Process operating parameters drifted outside allowable control limits during the cycle.</div>
+                        </div>
+                        <div class="why-step-card">
+                            <span class="why-step-badge">2. Why did process parameters drift?</span>
+                            <div class="why-answer">&rarr; Machine clamping and forming pressure fluctuated intermittently at the station.</div>
+                        </div>
+                        <div class="why-step-card">
+                            <span class="why-step-badge">3. Why did station pressure fluctuate?</span>
+                            <div class="why-answer">&rarr; Contaminant particulates clogged the primary pressure regulation valve mechanism.</div>
+                        </div>
+                        <div class="why-step-card">
+                            <span class="why-step-badge">4. Why was there contamination in the system?</span>
+                            <div class="why-answer">&rarr; The in-line fluid filter was torn and exceeded its operational lifespan.</div>
+                        </div>
+                        <div class="why-step-card root-cause">
+                            <span class="why-step-badge" style="color: #b91c1c;"><i class="fas fa-bullseye"></i> Root Cause (Occurrence):</span>
+                            <div class="why-answer" style="font-weight: 700; color: #991b1b;">
+                                Filter replacement was overdue because maintenance triggers were calendar-based rather than real-time machine cycle count based.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track 2: Outflow / Escape -->
+                <div class="track-column outflow">
+                    <div class="track-header">
+                        <div class="track-icon"><i class="fas fa-shield-halved"></i></div>
+                        <div>
+                            <h4>Track 2: Outflow / Escape Why</h4>
+                            <span>Why wasn't the defect caught before reaching the bin?</span>
+                        </div>
+                    </div>
+                    <div class="why-steps-list">
+                        <div class="why-step-card">
+                            <span class="why-step-badge">1. Why didn't the operator catch it immediately?</span>
+                            <div class="why-answer">&rarr; In-process quality checks were scheduled as periodic batch sampling rather than continuous verification.</div>
+                        </div>
+                        <div class="why-step-card">
+                            <span class="why-step-badge">2. Why only periodic batch sampling?</span>
+                            <div class="why-answer">&rarr; No automated in-line checking sensor or go/no-go fixture was installed at station discharge.</div>
+                        </div>
+                        <div class="why-step-card">
+                            <span class="why-step-badge">3. Why no in-line checking fixture at discharge?</span>
+                            <div class="why-answer">&rarr; The station Control Plan did not flag this failure mode as a critical characteristic during the last review.</div>
+                        </div>
+                        <div class="why-step-card">
+                            <span class="why-step-badge">4. Why wasn't it flagged in the Control Plan?</span>
+                            <div class="why-answer">&rarr; Process FMEA (PFMEA) risk ratings had not been re-evaluated after the latest tooling and speed adjustments.</div>
+                        </div>
+                        <div class="why-step-card root-cause">
+                            <span class="why-step-badge" style="color: #6d28d9;"><i class="fas fa-bullseye"></i> Root Cause (Outflow / Escape):</span>
+                            <div class="why-answer" style="font-weight: 700; color: #5b21b6;">
+                                Absence of an automated Poka-Yoke (mistake-proofing) sensor interlock to halt the station immediately upon defect occurrence.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 4. KEY ADVANTAGES OF RED BIN ANALYSIS ==================== -->
+<section id="redbin-advantages" class="section-rb-advantages">
+    <div class="rb-container">
+        <div class="section-rb-header">
+            <span class="rb-section-pill"><i class="fas fa-trophy"></i> Proven Manufacturing Value</span>
+            <h2 class="rb-section-title">Key Advantages of Red Bin Analysis</h2>
+            <p class="rb-section-desc">
+                By transforming scrap containers from waste buckets into structured learning stations, the Red Bin methodology delivers measurable operational excellence across six vital dimensions.
+            </p>
+        </div>
+
+        <div class="adv-grid">
+            {% for adv in advantages %}
+            <div class="adv-card" style="border-top: 4px solid {{ adv.color }};">
+                <div class="adv-card-header">
+                    <div class="adv-icon-box" style="background: {{ adv.bg_light }}; color: {{ adv.color }};">
+                        <i class="{{ adv.icon }}"></i>
+                    </div>
+                    <span class="adv-badge" style="background: {{ adv.bg_light }}; color: {{ adv.color }}; border: 1px solid {{ adv.color }}33;">
+                        {{ adv.badge }}
+                    </span>
+                </div>
+                <h3>{{ adv.title }}</h3>
+                <p class="adv-tagline">{{ adv.tagline }}</p>
+                <ul class="adv-points-list">
+                    {% for pt in adv.points %}
+                    <li class="adv-point-item">
+                        <i class="fas fa-check-circle" style="color: {{ adv.color }};"></i>
+                        <span>{{ pt }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 5. THE 5 CORE DIGITAL MODULES ==================== -->
+<section id="core-modules" class="section-rb-modules">
+    <div class="rb-container">
+        <div class="section-rb-header">
+            <span class="rb-section-pill"><i class="fas fa-laptop-code"></i> Factory Digitalization</span>
+            <h2 class="rb-section-title">The 5 Core Modules of the Digital Red Bin</h2>
+            <p class="rb-section-desc">
+                Engineered directly from shop-floor requirements: replace oil-stained paper slips, skipped meetings, and forgotten whiteboards with an end-to-end cloud platform.
+            </p>
+        </div>
+
+        <div class="modules-grid">
+            {% for m in modules %}
+            <div class="module-card">
+                <div class="module-card-top">
+                    <div class="module-icon-wrap">
+                        <i class="{{ m.icon }}"></i>
+                    </div>
+                    <span class="module-badge-pill">{{ m.badge }}</span>
+                </div>
+                <div class="module-name">{{ m.name }}</div>
+                <div class="module-title-sub">{{ m.title }}</div>
+                <p class="module-desc">{{ m.desc }}</p>
+                <div class="module-metric-pill">
+                    <i class="fas fa-check-double"></i>
+                    <span>{{ m.metric }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 6. DAILY CFT STAND-UP ROLES ==================== -->
+<section class="section-cft">
+    <div class="rb-container">
+        <div class="section-rb-header">
+            <span class="rb-section-pill"><i class="fas fa-users-gear"></i> Gemba Accountability</span>
+            <h2 class="rb-section-title">Cross-Functional Team (CFT) Roles at the Red Bin</h2>
+            <p class="rb-section-desc">
+                Quality is not the responsibility of the QA department alone. The Red Bin daily stand-up brings together all 5 disciplines directly around the physical red bin on the shop floor.
+            </p>
+        </div>
+
+        <div class="cft-roles-grid">
+            {% for r in cft_roles %}
+            <div class="cft-role-card" style="--role-color: {{ r.color }};">
+                <div class="cft-role-icon">
+                    <i class="{{ r.icon }}"></i>
+                </div>
+                <h3 class="cft-role-title">{{ r.role }}</h3>
+                <p class="cft-role-duty">{{ r.duty }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 7. CTA SECTION ==================== -->
+<section style="padding: 90px 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; text-align: center;">
+    <div class="rb-container">
+        <span style="display: inline-block; background: rgba(220, 38, 38, 0.25); border: 1px solid rgba(220, 38, 38, 0.5); color: #f87171; padding: 6px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px;">
+            READY FOR ZERO-DEFECT MANUFACTURING?
+        </span>
+        <h2 style="font-size: clamp(2.2rem, 3.4vw, 3.2rem); font-weight: 800; margin-bottom: 18px; color: #ffffff;">
+            Deploy the Red Bin System in Your Plant Today
+        </h2>
+        <p style="font-size: 1.15rem; color: #94a3b8; max-width: 700px; margin: 0 auto 36px; line-height: 1.6;">
+            Eliminate recurring scrap, prove audit compliance to OEM customers, and empower your shop-floor Cross-Functional Team with digital intelligence.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+            <a href="{% url 'red_bin_app:contact' %}" class="rb-btn-primary" style="font-size: 1.05rem; padding: 15px 32px;">
+                <i class="fas fa-calendar-check"></i> Schedule Plant Live Demo
+            </a>
+            <a href="{% url 'red_bin_app:redbin_detail' %}" class="rb-btn-secondary" style="font-size: 1.05rem; padding: 15px 32px;">
+                <i class="fas fa-book-open"></i> Full Platform Capabilities
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

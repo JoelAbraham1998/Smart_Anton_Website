@@ -1,0 +1,466 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="product-detail-hero">
+    <div class="product-hero-container">
+        <div class="product-breadcrumb">
+            <a href="{% url 'red_bin_app:home' %}"><i class="fas fa-home"></i> Home</a>
+            <span>/</span>
+            <a href="{% url 'red_bin_app:products' %}">Products & Services</a>
+            <span>/</span>
+            <span class="active-crumb">{{ product.title }}</span>
+        </div>
+
+        <div class="product-hero-grid">
+            <!-- Left Info Column -->
+            <div class="product-hero-left">
+                <span class="product-badge">
+                    <i class="{{ product.icon }}"></i> {{ product.badge }}
+                </span>
+                <span class="product-cat-pill">{{ product.category }}</span>
+
+                <h1 class="product-title">{{ product.title }}</h1>
+                <p class="product-tagline">{{ product.short_desc }}</p>
+
+                <div class="product-desc-box">
+                    <p>{{ product.full_desc }}</p>
+                </div>
+
+                <div class="product-highlights">
+                    <h3><i class="fas fa-shield-check"></i> Core Capabilities & Features</h3>
+                    <ul class="highlights-list">
+                        {% for highlight in product.highlights %}
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <span>{{ highlight }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="product-actions">
+                    <a href="{% url 'red_bin_app:contact' %}" class="btn-primary-action">
+                        <i class="fas fa-calendar-check"></i> Request Live Demo
+                    </a>
+                    <a href="{% url 'red_bin_app:products' %}" class="btn-secondary-action">
+                        <i class="fas fa-arrow-left"></i> All Products
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Image Column -->
+            <div class="product-hero-right">
+                <div class="product-image-card">
+                    <div class="card-glow"></div>
+                    <img src="{% static product.image %}" alt="{{ product.title }}" class="product-hero-img">
+                    <div class="image-caption">
+                        <span class="status-indicator live"></span>
+                        <span>Enterprise Ready & Cloud / On-Premise Deployable</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Products Section -->
+{% if related_products %}
+<section class="related-products-section">
+    <div class="related-container">
+        <div class="related-header">
+            <span class="sub-badge"><i class="fas fa-cubes"></i> Connected Suite</span>
+            <h2>Explore Other Platforms</h2>
+            <p>Integrated Industry 4.0 modules engineered to work together.</p>
+        </div>
+
+        <div class="related-grid">
+            {% for rel in related_products %}
+            <div class="related-card" onclick="window.location.href='{% if rel.url_name %}{% url rel.url_name %}{% else %}{% url 'red_bin_app:product_detail' rel.slug %}{% endif %}'">
+                <div class="related-icon">
+                    <img src="{% static rel.image %}" alt="{{ rel.title }}">
+                </div>
+                <div class="related-info">
+                    <span class="related-cat">{{ rel.category }}</span>
+                    <h4>{{ rel.title }}</h4>
+                    <p>{{ rel.short_desc }}</p>
+                    <span class="related-link">Explore Platform <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<style>
+/* Product Detail Styling */
+.product-detail-hero {
+    position: relative;
+    padding: 140px 20px 80px;
+    background-image: url('{% static "images/bg_pearl_coral.png" %}?v=pearl_v2');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 85vh;
+}
+
+.product-hero-container {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.product-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.product-breadcrumb a {
+    color: #be123c;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.product-breadcrumb a:hover {
+    color: #9f1239;
+    text-decoration: underline;
+}
+
+.product-breadcrumb .active-crumb {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.product-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.product-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(225, 29, 72, 0.12);
+    border: 1px solid rgba(225, 29, 72, 0.25);
+    color: #be123c;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.product-cat-pill {
+    display: inline-block;
+    margin-left: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.product-title {
+    font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.18;
+    color: #0f172a;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+}
+
+.product-tagline {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #be123c;
+    margin-bottom: 18px;
+    line-height: 1.45;
+}
+
+.product-desc-box {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(225, 29, 72, 0.12);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.product-desc-box p {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: #334155;
+    margin: 0;
+}
+
+.product-highlights {
+    margin-bottom: 30px;
+}
+
+.product-highlights h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.highlights-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.highlights-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.96rem;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.highlights-list li i {
+    color: #10b981;
+    font-size: 1.05rem;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn-primary-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: #ffffff !important;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+    transition: all 0.3s ease;
+}
+
+.btn-primary-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(225, 29, 72, 0.45);
+    color: #ffffff !important;
+}
+
+.btn-secondary-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    color: #0f172a !important;
+    padding: 14px 26px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1.5px solid rgba(225, 29, 72, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.btn-secondary-action:hover {
+    background: #fff1f2;
+    color: #be123c !important;
+    transform: translateY(-2px);
+}
+
+/* Right Card */
+.product-image-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(225, 29, 72, 0.15);
+    border-radius: 24px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 20px 48px rgba(190, 18, 60, 0.12), 0 4px 14px rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(15px);
+}
+
+.product-hero-img {
+    max-width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    border-radius: 16px;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.1));
+    transition: transform 0.4s ease;
+}
+
+.product-image-card:hover .product-hero-img {
+    transform: scale(1.03);
+}
+
+.image-caption {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #475569;
+    background: #f8fafc;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.status-indicator.live {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+}
+
+/* Related Products */
+.related-products-section {
+    padding: 70px 20px 90px;
+    background: #ffffff;
+}
+
+.related-container {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.related-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.sub-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #be123c;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.related-header h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.related-header p {
+    color: #64748b;
+    font-size: 1.05rem;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.related-card {
+    background: #ffffff;
+    border: 1px solid rgba(225, 29, 72, 0.12);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.related-card:hover {
+    transform: translateY(-5px);
+    border-color: #fda4af;
+    box-shadow: 0 16px 32px rgba(225, 29, 72, 0.12);
+}
+
+.related-icon {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.related-icon img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.related-cat {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #be123c;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.related-info h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.related-info p {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.related-link {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #be123c;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+}
+
+.related-card:hover .related-link {
+    gap: 10px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .product-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+}
+</style>
+{% endblock %}

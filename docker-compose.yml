@@ -1,0 +1,28 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nl-red-bin-website:latest
+    container_name: nl_red_bin_web_app
+    restart: unless-stopped
+    ports:
+      # Exposes port 8050 on host mapping to 8000 inside the container
+      - "8050:8000"
+    environment:
+      - DEBUG=False
+      - SECRET_KEY=nl-production-super-secret-key-change-this-in-prod
+      - ALLOWED_HOSTS=vbsagent.tail9c1eb6.ts.net,192.168.1.94,100.106.13.10,localhost,127.0.0.1,dojo2o.com,www.dojo2o.com,*
+      - CSRF_TRUSTED_ORIGINS=https://vbsagent.tail9c1eb6.ts.net:8050,https://vbsagent.tail9c1eb6.ts.net,http://vbsagent.tail9c1eb6.ts.net:8050,http://192.168.1.94:8050,http://localhost:8050
+      - PORT=8000
+    volumes:
+      # Mount the local SQLite database into container
+      - ./db.sqlite3:/app/db.sqlite3
+      # Mount the SSL certificate folder into container
+      - ./certs:/app/certs:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -k -f https://localhost:8000/ || curl -f http://localhost:8000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

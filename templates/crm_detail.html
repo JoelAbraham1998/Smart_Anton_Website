@@ -1,0 +1,1145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+/* ==================== MARKETING & SALES CRM SCOPED STYLING ==================== */
+:root {
+    --crm-primary: #0284c7;
+    --crm-primary-dark: #0369a1;
+    --crm-secondary: #0ea5e9;
+    --crm-accent: #2563eb;
+    --crm-accent-glow: rgba(37, 99, 235, 0.15);
+    --crm-dark: #0f172a;
+    --crm-slate: #334155;
+    --crm-muted: #64748b;
+    --crm-light-bg: #f8fafc;
+    --crm-card-border: rgba(226, 232, 240, 0.9);
+    --crm-card-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06);
+    --crm-card-hover: 0 20px 35px -5px rgba(2, 132, 199, 0.16);
+    --crm-gold: #f59e0b;
+    --crm-green: #10b981;
+}
+
+.crm-page {
+    position: relative;
+    overflow-x: hidden;
+    background-color: #ffffff;
+    font-family: inherit;
+}
+
+/* Hero Section */
+.crm-hero {
+    position: relative;
+    padding: clamp(140px, 11vw, 175px) 20px clamp(60px, 6vw, 90px);
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 45%, #eff6ff 100%);
+    overflow: hidden;
+    border-bottom: 1px solid rgba(186, 230, 253, 0.6);
+}
+
+.crm-hero-bg-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: 
+        radial-gradient(#0284c7 1px, transparent 1px),
+        radial-gradient(#38bdf8 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+}
+
+.crm-hero-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.crm-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(2, 132, 199, 0.3);
+    color: var(--crm-primary-dark);
+    padding: 7px 18px;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 20px;
+}
+
+.crm-hero-title {
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--crm-dark);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+.crm-hero-title span {
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.crm-hero-desc {
+    font-size: 1.12rem;
+    line-height: 1.7;
+    color: var(--crm-slate);
+    margin-bottom: 32px;
+    max-width: 640px;
+}
+
+.crm-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.btn-crm-primary {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 20px -3px rgba(2, 132, 199, 0.35);
+    transition: all 0.25s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-crm-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 25px -3px rgba(2, 132, 199, 0.45);
+    color: #ffffff;
+}
+
+.btn-crm-secondary {
+    background: #ffffff;
+    color: var(--crm-primary-dark);
+    border: 1.5px solid rgba(2, 132, 199, 0.4);
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 13px 26px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.btn-crm-secondary:hover {
+    background: #f0f9ff;
+    border-color: var(--crm-primary);
+    transform: translateY(-2px);
+    color: var(--crm-primary-dark);
+}
+
+.crm-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(186, 230, 253, 0.8);
+}
+
+.crm-stat-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.crm-stat-val {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--crm-dark);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.crm-stat-val span {
+    color: var(--crm-primary);
+}
+
+.crm-stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--crm-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* Hero Media / Graphic */
+.crm-hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.crm-hero-card-frame {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(226, 232, 240, 0.8);
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+}
+
+.crm-hero-main-img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    display: block;
+    object-fit: cover;
+}
+
+.crm-float-pill {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    padding: 12px 18px;
+    border-radius: 14px;
+    box-shadow: 0 12px 25px -4px rgba(15, 23, 42, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 3;
+}
+
+.crm-float-pill-1 {
+    top: -20px;
+    left: -20px;
+}
+
+.crm-float-pill-2 {
+    bottom: -20px;
+    right: -20px;
+}
+
+.crm-pill-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #e0f2fe;
+    color: var(--crm-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.crm-pill-text strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--crm-dark);
+}
+
+.crm-pill-text small {
+    font-size: 0.74rem;
+    color: var(--crm-muted);
+}
+
+/* General Section Container */
+.crm-section {
+    padding: 90px 20px;
+}
+
+.crm-section.alt-bg {
+    background-color: var(--crm-light-bg);
+}
+
+.crm-section-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 56px;
+}
+
+.crm-section-subtitle {
+    display: inline-block;
+    color: var(--crm-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.crm-section-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: var(--crm-dark);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+}
+
+.crm-section-desc {
+    font-size: 1.05rem;
+    color: var(--crm-slate);
+    line-height: 1.65;
+}
+
+/* Advantages Grid */
+.crm-advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.crm-adv-card {
+    background: #ffffff;
+    border: 1px solid var(--crm-card-border);
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: var(--crm-card-shadow);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.crm-adv-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--crm-card-hover);
+    border-color: rgba(2, 132, 199, 0.35);
+}
+
+.crm-adv-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0284c7, #38bdf8);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.crm-adv-card:hover::before {
+    opacity: 1;
+}
+
+.crm-adv-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.crm-adv-img-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.crm-adv-img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.crm-adv-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #e0f2fe;
+    color: var(--crm-primary-dark);
+}
+
+.crm-adv-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--crm-dark);
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+.crm-adv-desc {
+    font-size: 0.95rem;
+    color: var(--crm-slate);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* What We Do Grid */
+.crm-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.crm-module-card {
+    background: #ffffff;
+    border: 1px solid var(--crm-card-border);
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: var(--crm-card-shadow);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.crm-module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--crm-card-hover);
+    border-color: rgba(2, 132, 199, 0.4);
+}
+
+.crm-module-icon-wrap {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #e0f2fe 0%, #eff6ff 100%);
+    border: 1px solid #bae6fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    padding: 10px;
+}
+
+.crm-module-icon-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.crm-module-title {
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--crm-dark);
+    margin-bottom: 12px;
+}
+
+.crm-module-desc {
+    font-size: 0.95rem;
+    color: var(--crm-slate);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* Core Capabilities Section */
+.crm-capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.crm-cap-card {
+    background: #ffffff;
+    border: 1px solid var(--crm-card-border);
+    border-radius: 16px;
+    padding: 26px 24px;
+    box-shadow: var(--crm-card-shadow);
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: all 0.25s ease;
+}
+
+.crm-cap-card:hover {
+    border-color: var(--crm-primary);
+    transform: translateY(-3px);
+    box-shadow: var(--crm-card-hover);
+}
+
+.crm-cap-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 12px;
+    background: #e0f2fe;
+    color: var(--crm-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.crm-cap-content h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--crm-dark);
+    margin-bottom: 6px;
+}
+
+.crm-cap-content p {
+    font-size: 0.9rem;
+    color: var(--crm-slate);
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* Pricing / Comparison Matrix */
+.crm-tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1320px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.crm-tier-card {
+    background: #ffffff;
+    border: 1.5px solid var(--crm-card-border);
+    border-radius: 20px;
+    padding: 36px 30px;
+    box-shadow: var(--crm-card-shadow);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.crm-tier-card.popular {
+    border-color: var(--crm-primary);
+    box-shadow: 0 16px 35px -5px rgba(2, 132, 199, 0.22);
+    transform: scale(1.02);
+}
+
+.crm-tier-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 5px 16px;
+    border-radius: 9999px;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+}
+
+.crm-tier-name {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--crm-dark);
+    margin-bottom: 8px;
+}
+
+.crm-tier-tagline {
+    font-size: 0.92rem;
+    color: var(--crm-muted);
+    line-height: 1.5;
+    margin-bottom: 24px;
+    min-height: 44px;
+}
+
+.crm-tier-divider {
+    height: 1px;
+    background: rgba(226, 232, 240, 0.9);
+    margin-bottom: 24px;
+}
+
+.crm-tier-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+    flex-grow: 1;
+}
+
+.crm-tier-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.93rem;
+    color: var(--crm-slate);
+    margin-bottom: 12px;
+    line-height: 1.45;
+}
+
+.crm-tier-features li i {
+    color: var(--crm-green);
+    margin-top: 3px;
+    font-size: 0.95rem;
+}
+
+.crm-tier-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.crm-tier-btn.primary {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 18px -2px rgba(2, 132, 199, 0.35);
+}
+
+.crm-tier-btn.primary:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -2px rgba(2, 132, 199, 0.45);
+}
+
+.crm-tier-btn.outline {
+    background: #f8fafc;
+    color: var(--crm-dark);
+    border: 1.5px solid #cbd5e1;
+}
+
+.crm-tier-btn.outline:hover {
+    background: #ffffff;
+    border-color: var(--crm-primary);
+    color: var(--crm-primary);
+    transform: translateY(-2px);
+}
+
+/* Consultation & Contact CTA Card */
+.crm-cta-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.crm-cta-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.crm-cta-left h2 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.crm-cta-left p {
+    font-size: 1.05rem;
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.crm-cta-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.crm-cta-highlights li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e2e8f0;
+    margin-bottom: 14px;
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+.crm-cta-highlights li i {
+    color: #38bdf8;
+    font-size: 1.1rem;
+}
+
+.crm-form-box {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    color: var(--crm-dark);
+}
+
+.crm-form-box h3 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--crm-dark);
+}
+
+.crm-form-box p {
+    font-size: 0.9rem;
+    color: var(--crm-muted);
+    margin-bottom: 24px;
+}
+
+.crm-form-group {
+    margin-bottom: 16px;
+}
+
+.crm-form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--crm-slate);
+    margin-bottom: 6px;
+}
+
+.crm-form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--crm-dark);
+    transition: all 0.2s ease;
+    background-color: #f8fafc;
+}
+
+.crm-form-control:focus {
+    outline: none;
+    border-color: var(--crm-primary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.crm-form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+}
+
+.crm-form-submit:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    box-shadow: 0 8px 18px rgba(2, 132, 199, 0.35);
+}
+
+/* Related Products */
+.crm-related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.crm-related-card {
+    background: #ffffff;
+    border: 1px solid var(--crm-card-border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.crm-related-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--crm-primary);
+    box-shadow: var(--crm-card-hover);
+}
+
+.crm-related-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #f0f9ff;
+    color: var(--crm-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+}
+
+.crm-related-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--crm-dark);
+    margin-bottom: 6px;
+}
+
+.crm-related-desc {
+    font-size: 0.86rem;
+    color: var(--crm-muted);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1100px) {
+    .crm-advantages-grid,
+    .crm-modules-grid,
+    .crm-tiers-grid,
+    .crm-capabilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .crm-related-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .crm-hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .crm-cta-container {
+        grid-template-columns: 1fr;
+    }
+    .crm-hero-title {
+        font-size: 2.5rem;
+    }
+    .crm-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .crm-advantages-grid,
+    .crm-modules-grid,
+    .crm-tiers-grid,
+    .crm-capabilities-grid,
+    .crm-related-grid {
+        grid-template-columns: 1fr;
+    }
+    .crm-hero-title {
+        font-size: 2.1rem;
+    }
+}
+</style>
+
+<div class="crm-page">
+    <!-- Hero Section -->
+    <section class="crm-hero">
+        <div class="crm-hero-bg-shapes"></div>
+        <div class="crm-hero-container">
+            <!-- Left Info -->
+            <div class="crm-hero-content">
+                <div class="crm-hero-badge">
+                    <i class="fas fa-chart-line"></i> Enterprise Sales & Marketing Intelligence
+                </div>
+                <h1 class="crm-hero-title">
+                    Sales & Marketing <span>CRM Platform</span>
+                </h1>
+                <p class="crm-hero-desc">
+                    Centralize communications, manage high-stakes customer relationships, and track revenue touchpoints with precision. A unified command center designed to nurture sales leads, streamline quotations, and boost conversion velocity across industrial and commercial pipelines.
+                </p>
+
+                <div class="crm-hero-actions">
+                    <a href="#book-demo" class="btn-crm-primary">
+                        <i class="fas fa-calendar-check"></i> Book a Demo
+                    </a>
+                    <a href="#tiers" class="btn-crm-secondary">
+                        <i class="fas fa-layer-group"></i> Explore Plans & Features
+                    </a>
+                    <a href="{% url 'red_bin_app:contact' %}" class="btn-crm-secondary">
+                        <i class="fas fa-file-invoice-dollar"></i> Get Custom Quote
+                    </a>
+                </div>
+
+                <!-- KPI Stats -->
+                <div class="crm-stats-grid">
+                    <div class="crm-stat-box">
+                        <div class="crm-stat-val">3.8<span>x</span></div>
+                        <div class="crm-stat-label">Deal Velocity</div>
+                    </div>
+                    <div class="crm-stat-box">
+                        <div class="crm-stat-val">100<span>%</span></div>
+                        <div class="crm-stat-label">Pipeline Visibility</div>
+                    </div>
+                    <div class="crm-stat-box">
+                        <div class="crm-stat-val">45<span>%</span></div>
+                        <div class="crm-stat-label">Faster Quote Cycle</div>
+                    </div>
+                    <div class="crm-stat-box">
+                        <div class="crm-stat-val">0</div>
+                        <div class="crm-stat-label">Lost Follow-ups</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual Graphic -->
+            <div class="crm-hero-visual">
+                <div class="crm-hero-card-frame">
+                    <img src="{% static 'images/crm/banner-img.png' %}" alt="Sales CRM Platform Showcase" class="crm-hero-main-img">
+                    
+                    <!-- Floating Indicator 1 -->
+                    <div class="crm-float-pill crm-float-pill-1">
+                        <div class="crm-pill-icon"><i class="fas fa-satellite-dish"></i></div>
+                        <div class="crm-pill-text">
+                            <strong>Live Pipeline</strong>
+                            <small>Real-time Funnel Sync</small>
+                        </div>
+                    </div>
+
+                    <!-- Floating Indicator 2 -->
+                    <div class="crm-float-pill crm-float-pill-2">
+                        <div class="crm-pill-icon"><i class="fas fa-map-location-dot"></i></div>
+                        <div class="crm-pill-text">
+                            <strong>Sales Heatmap</strong>
+                            <small>Geospatial Coverage</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="crm-section" id="advantages">
+        <div class="crm-section-header">
+            <span class="crm-section-subtitle">STRATEGIC ADVANTAGES</span>
+            <h2 class="crm-section-title">Why Leading Teams Choose Sales CRM</h2>
+            <p class="crm-section-desc">
+                From initial customer inquiry to multi-tier contract renewals, eliminate sales friction and provide executive leaders with absolute clarity on pipeline momentum.
+            </p>
+        </div>
+
+        <div class="crm-advantages-grid">
+            {% for adv in advantages %}
+            <div class="crm-adv-card">
+                <div class="crm-adv-top">
+                    <div class="crm-adv-img-wrap">
+                        <img src="{% static adv.image %}" alt="{{ adv.title }}">
+                    </div>
+                    <span class="crm-adv-badge">{{ adv.badge }}</span>
+                </div>
+                <h3 class="crm-adv-title">{{ adv.title }}</h3>
+                <p class="crm-adv-desc">{{ adv.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- What We Do (Modules) Section -->
+    <section class="crm-section alt-bg" id="what-we-do">
+        <div class="crm-section-header">
+            <span class="crm-section-subtitle">CORE CAPABILITY MODULES</span>
+            <h2 class="crm-section-title">What We Do</h2>
+            <p class="crm-section-desc">
+                Comprehensive digital modules delivering granular insights, workspace automation, and visual territory maps to accelerate sales velocity.
+            </p>
+        </div>
+
+        <div class="crm-modules-grid">
+            {% for module in what_we_do %}
+            <div class="crm-module-card">
+                <div class="crm-module-icon-wrap">
+                    <img src="{% static module.image %}" alt="{{ module.title }}">
+                </div>
+                <h3 class="crm-module-title">{{ module.title }}</h3>
+                <p class="crm-module-desc">{{ module.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Core CRM Capabilities Grid -->
+    <section class="crm-section" id="capabilities">
+        <div class="crm-section-header">
+            <span class="crm-section-subtitle">ENTERPRISE ARCHITECTURE</span>
+            <h2 class="crm-section-title">Six Pillars of Commercial Execution</h2>
+            <p class="crm-section-desc">
+                An integrated framework unifying customer records, sales schedules, and executive oversight.
+            </p>
+        </div>
+
+        <div class="crm-capabilities-grid">
+            {% for cap in core_features %}
+            <div class="crm-cap-card">
+                <div class="crm-cap-icon">
+                    <i class="{{ cap.icon }}"></i>
+                </div>
+                <div class="crm-cap-content">
+                    <h4>{{ cap.title }}</h4>
+                    <p>{{ cap.desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 3-Tier Feature Matrix (Basic, Standard, Pro) -->
+    <section class="crm-section alt-bg" id="tiers">
+        <div class="crm-section-header">
+            <span class="crm-section-subtitle">FLEXIBLE DEPLOYMENT TIERS</span>
+            <h2 class="crm-section-title">Choose the Right Tier for Your Scale</h2>
+            <p class="crm-section-desc">
+                From foundational opportunity management to enterprise geospatial analytics, our CRM scales with your operational complexity.
+            </p>
+        </div>
+
+        <div class="crm-tiers-grid">
+            {% for tier in tier_plans %}
+            <div class="crm-tier-card {% if tier.is_popular %}popular{% endif %}">
+                {% if tier.badge %}
+                <div class="crm-tier-badge">{{ tier.badge }}</div>
+                {% endif %}
+                <h3 class="crm-tier-name">{{ tier.name }}</h3>
+                <p class="crm-tier-tagline">{{ tier.tagline }}</p>
+                <div class="crm-tier-divider"></div>
+
+                <ul class="crm-tier-features">
+                    {% for feat in tier.features %}
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>{{ feat }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <a href="#book-demo" class="crm-tier-btn {% if tier.is_popular %}primary{% else %}outline{% endif %}">
+                    Request {{ tier.name }} Demo
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Lead / Demo Booking Section (Integrated with Contact Form) -->
+    <section class="crm-cta-section" id="book-demo">
+        <div class="crm-cta-container">
+            <!-- Left Info -->
+            <div class="crm-cta-left">
+                <h2>Accelerate Your Sales Engine Today</h2>
+                <p>
+                    Experience firsthand how our Marketing & Sales CRM empowers commercial teams to close deals faster, eliminate quote bottlenecks, and maintain continuous oversight across customer accounts.
+                </p>
+
+                <ul class="crm-cta-highlights">
+                    <li><i class="fas fa-check-double"></i> Customized live walkthrough tailored to your industry</li>
+                    <li><i class="fas fa-check-double"></i> Data migration roadmap & ERP integration consultation</li>
+                    <li><i class="fas fa-check-double"></i> Multi-tier commercial proposal delivered within 24 hours</li>
+                    <li><i class="fas fa-check-double"></i> Dedicated customer success onboarding & SLA support</li>
+                </ul>
+            </div>
+
+            <!-- Right Contact Form -->
+            <div class="crm-form-box">
+                <h3>Schedule a Demo / Inquire</h3>
+                <p>Fill out the form below and our sales engineering team will connect with you promptly.</p>
+
+                <form method="POST" action="{% url 'red_bin_app:contact' %}">
+                    {% csrf_token %}
+                    <div class="crm-form-group">
+                        <label for="id_name">Full Name *</label>
+                        <input type="text" id="id_name" name="name" class="crm-form-control" placeholder="e.g. Rahul Sharma" required>
+                    </div>
+
+                    <div class="crm-form-group">
+                        <label for="id_company">Company / Organization *</label>
+                        <input type="text" id="id_company" name="company_name" class="crm-form-control" placeholder="e.g. Acme Manufacturing Ltd." required>
+                    </div>
+
+                    <div class="crm-form-group">
+                        <label for="id_email">Business Email *</label>
+                        <input type="email" id="id_email" name="email" class="crm-form-control" placeholder="rahul@company.com" required>
+                    </div>
+
+                    <div class="crm-form-group">
+                        <label for="id_phone">Phone / WhatsApp Number</label>
+                        <input type="tel" id="id_phone" name="phone" class="crm-form-control" placeholder="+91 98765 43210">
+                    </div>
+
+                    <div class="crm-form-group">
+                        <label for="id_message">Interest / Preferred Plan</label>
+                        <textarea id="id_message" name="message" rows="3" class="crm-form-control" placeholder="Specify your current challenges, team size, or preferred CRM tier (Basic / Standard / Pro)..."></textarea>
+                    </div>
+
+                    <button type="submit" class="crm-form-submit">
+                        <i class="fas fa-paper-plane"></i> Submit Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cross-Suite Synergy / Related Products -->
+    <section class="crm-section">
+        <div class="crm-section-header">
+            <span class="crm-section-subtitle">CONNECTED ECOSYSTEM</span>
+            <h2 class="crm-section-title">Explore Related Suite Solutions</h2>
+            <p class="crm-section-desc">
+                Seamlessly bridge your sales commitments with plant floor quality execution, operator readiness, and change governance.
+            </p>
+        </div>
+
+        <div class="crm-related-grid">
+            {% for rel in related_products %}
+            <a href="{% if rel.has_custom_page and rel.url_name %}{% url rel.url_name %}{% else %}{% url 'red_bin_app:product_detail' rel.slug %}{% endif %}" class="crm-related-card">
+                <div class="crm-related-icon">
+                    <i class="{{ rel.icon }}"></i>
+                </div>
+                <h4 class="crm-related-title">{{ rel.title }}</h4>
+                <p class="crm-related-desc">{{ rel.short_desc }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<script>
+// Smooth scroll for in-page anchors
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== '#') {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

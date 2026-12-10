@@ -1,0 +1,2476 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    /* Hero Unified Responsive Styling */
+    .hero-unified {
+        position: relative !important;
+        padding: clamp(140px, 12vw, 175px) 0 clamp(60px, 6vw, 90px) !important;
+        overflow: hidden !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .hero-unified-container {
+        max-width: 1360px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 clamp(16px, 3.5vw, 40px) !important;
+        box-sizing: border-box !important;
+    }
+
+    .hero-unified-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+        align-items: center !important;
+        gap: clamp(2rem, 3.5vw, 3.5rem) !important;
+    }
+
+    .hero-unified-left {
+        min-width: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .hero-compliance-badge {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        background: rgba(255, 255, 255, 0.85) !important;
+        border: 1px solid rgba(225, 29, 72, 0.25) !important;
+        color: #be123c !important;
+        padding: 6px 16px !important;
+        border-radius: 30px !important;
+        font-size: 0.88rem !important;
+        font-weight: 700 !important;
+        margin-bottom: 1.25rem !important;
+        backdrop-filter: blur(10px) !important;
+        box-shadow: 0 4px 14px rgba(225, 29, 72, 0.08) !important;
+    }
+
+    .hero-unified-left .hero-title {
+        font-size: clamp(2.1rem, 3.3vw, 3.4rem) !important;
+        font-weight: 800 !important;
+        line-height: 1.18 !important;
+        margin-bottom: 1rem !important;
+        word-break: break-word !important;
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #9f1239 100%) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        color: transparent !important;
+    }
+
+    .hero-unified-left .hero-subtitle {
+        font-size: clamp(1.05rem, 1.5vw, 1.35rem) !important;
+        font-weight: 700 !important;
+        line-height: 1.45 !important;
+        margin-bottom: 1.25rem !important;
+        color: #1e293b !important;
+    }
+
+    .hero-lead-text {
+        font-size: clamp(0.95rem, 1.15vw, 1.08rem) !important;
+        line-height: 1.65 !important;
+        margin-bottom: 1.85rem !important;
+        color: #334155 !important;
+        font-weight: 500 !important;
+        max-width: 580px !important;
+    }
+
+    .hero-actions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 12px !important;
+    }
+
+    .hero-actions .cta-btn-primary {
+        background: linear-gradient(135deg, #e11d48, #be123c) !important;
+        color: #ffffff !important;
+        box-shadow: 0 8px 22px rgba(225, 29, 72, 0.35) !important;
+        border: none !important;
+    }
+
+    .hero-actions .cta-btn-primary:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 12px 28px rgba(225, 29, 72, 0.45) !important;
+    }
+
+    .hero-actions .cta-btn-secondary {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1.5px solid rgba(225, 29, 72, 0.25) !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .hero-actions .cta-btn-secondary:hover {
+        background: #fff1f2 !important;
+        color: #be123c !important;
+        transform: translateY(-2px) !important;
+    }
+
+    .hero-unified-right {
+        min-width: 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+    }
+
+    .hero-image-card {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 580px !important;
+        border-radius: 18px !important;
+        overflow: hidden !important;
+        box-shadow: 0 22px 48px rgba(159, 18, 57, 0.16), 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+        border: 3px solid rgba(255, 255, 255, 0.95) !important;
+        background: #ffffff !important;
+        transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        box-sizing: border-box !important;
+        margin-left: auto !important;
+    }
+
+    .hero-image-card:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 28px 56px rgba(159, 18, 57, 0.22), 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    .hero-4m-diagram {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        border-radius: 14px !important;
+        object-fit: contain !important;
+        box-sizing: border-box !important;
+    }
+
+    /* ========== COMPREHENSIVE CORAL-WAVE THEME ENHANCEMENTS ========== */
+
+    /* Section Global Headers & Badges */
+    .section-badge {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        background: rgba(255, 241, 242, 0.95) !important;
+        color: #be123c !important;
+        border: 1px solid rgba(244, 63, 94, 0.28) !important;
+        padding: 6px 18px !important;
+        border-radius: 30px !important;
+        font-size: 0.85rem !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.8px !important;
+        margin-bottom: 1rem !important;
+        box-shadow: 0 4px 14px rgba(225, 29, 72, 0.08) !important;
+    }
+
+    .gradient-text {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 35%, #be123c 75%, #e11d48 100%) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        background-clip: text !important;
+    }
+
+    .section-heading {
+        font-size: clamp(2rem, 3.5vw, 2.75rem) !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .section-lead {
+        font-size: 1.12rem !important;
+        color: #475569 !important;
+        max-width: 780px !important;
+        margin: 0 auto 3rem !important;
+        line-height: 1.7 !important;
+    }
+
+    /* Section 2: Advantages of 4M Change Management */
+    .section-advantages {
+        background: linear-gradient(180deg, #ffffff 0%, #fff7f6 60%, #ffffff 100%) !important;
+        padding: 95px 0 !important;
+    }
+
+    .advantages-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 28px !important;
+        margin-top: 2rem !important;
+    }
+
+    @media (max-width: 992px) {
+        .advantages-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .advantages-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+
+    .advantage-card {
+        background: #ffffff !important;
+        border-radius: 20px !important;
+        padding: 32px 28px !important;
+        box-shadow: 0 10px 30px rgba(225, 29, 72, 0.05), 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+        border: 1px solid #fecdd3 !important;
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
+        overflow: hidden !important;
+    }
+
+    .advantage-card::before {
+        content: '' !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 4px !important;
+        background: linear-gradient(90deg, #e11d48, #f59e0b) !important;
+        opacity: 0.9 !important;
+    }
+
+    .advantage-card:hover {
+        transform: translateY(-6px) !important;
+        box-shadow: 0 20px 45px rgba(225, 29, 72, 0.12), 0 4px 12px rgba(245, 158, 11, 0.08) !important;
+        border-color: #fda4af !important;
+    }
+
+    .advantage-header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        margin-bottom: 20px !important;
+    }
+
+    .advantage-icon-box {
+        width: 54px !important;
+        height: 54px !important;
+        border-radius: 14px !important;
+        background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important;
+        color: #e11d48 !important;
+        border: 1px solid rgba(225, 29, 72, 0.2) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.4rem !important;
+        box-shadow: 0 4px 12px rgba(225, 29, 72, 0.1) !important;
+        transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease !important;
+    }
+
+    .advantage-card:hover .advantage-icon-box {
+        background: linear-gradient(135deg, #e11d48, #be123c) !important;
+        color: #ffffff !important;
+        transform: scale(1.08) !important;
+    }
+
+    .advantage-tag {
+        font-size: 0.76rem !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.6px !important;
+        padding: 5px 12px !important;
+        border-radius: 20px !important;
+        background: rgba(254, 243, 199, 0.7) !important;
+        color: #b45309 !important;
+        border: 1px solid rgba(245, 158, 11, 0.25) !important;
+    }
+
+    .advantage-title {
+        font-size: 1.25rem !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        margin-bottom: 12px !important;
+        line-height: 1.35 !important;
+    }
+
+    .advantage-text {
+        font-size: 0.96rem !important;
+        color: #475569 !important;
+        line-height: 1.65 !important;
+        margin-bottom: 22px !important;
+        flex-grow: 1 !important;
+    }
+
+    .advantage-footer {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding-top: 16px !important;
+        border-top: 1px solid #f1f5f9 !important;
+        font-size: 0.85rem !important;
+        font-weight: 700 !important;
+        color: #be123c !important;
+    }
+
+    .advantage-footer i {
+        color: #10b981 !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* Small Bullet Points Components */
+    .card-bullet-list {
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 0 18px 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        flex-grow: 1 !important;
+    }
+
+    .card-bullet-list li {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 9px !important;
+        font-size: 0.88rem !important;
+        line-height: 1.45 !important;
+        color: #334155 !important;
+    }
+
+    .card-bullet-list li i {
+        font-size: 0.85rem !important;
+        color: #e11d48 !important;
+        margin-top: 3px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .card-bullet-list li strong {
+        color: #0f172a !important;
+        font-weight: 700 !important;
+    }
+
+    /* Hero Key Points */
+    .hero-points-list {
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 0 1.85rem 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .hero-points-list li {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        font-size: 0.95rem !important;
+        color: #1e293b !important;
+        font-weight: 600 !important;
+    }
+
+    .hero-points-list li i {
+        color: #10b981 !important;
+        font-size: 1rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Pillar Card Bullet Styling */
+    .pillar-summary {
+        font-size: 0.88rem !important;
+        color: #475569 !important;
+        line-height: 1.5 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .pillar-footer {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding-top: 14px !important;
+        border-top: 1px solid #f1f5f9 !important;
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+        color: #be123c !important;
+    }
+
+    .pillar-footer i {
+        color: #10b981 !important;
+        font-size: 0.9rem !important;
+    }
+
+    /* Management Questions Mini Points */
+    .mgmt-mini-points {
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 10px 0 0 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+    }
+
+    .mgmt-mini-points li {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        font-size: 0.82rem !important;
+        color: #475569 !important;
+        font-weight: 600 !important;
+    }
+
+    .mgmt-mini-points li i {
+        font-size: 7px !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Stage Deliverable Card (Right Panel of Workflow) */
+    .stage-deliverable-card {
+        background: #ffffff !important;
+        border: 1.5px solid #fecdd3 !important;
+        border-radius: 18px !important;
+        padding: 24px 22px !important;
+        box-shadow: 0 10px 25px rgba(225, 29, 72, 0.08) !important;
+    }
+
+    .deliverable-card-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        margin-bottom: 12px !important;
+    }
+
+    .stage-badge-pill {
+        font-size: 0.78rem !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        background: rgba(225, 29, 72, 0.1) !important;
+        color: #be123c !important;
+        padding: 4px 12px !important;
+        border-radius: 20px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    .deliverable-status {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        color: #10b981 !important;
+    }
+
+    .deliverable-card-title {
+        font-size: 1.15rem !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        margin-bottom: 6px !important;
+    }
+
+    .deliverable-card-desc {
+        font-size: 0.88rem !important;
+        color: #475569 !important;
+        line-height: 1.5 !important;
+        margin-bottom: 16px !important;
+    }
+
+    .deliverable-points .points-header {
+        font-size: 0.82rem !important;
+        font-weight: 800 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        color: #0f172a !important;
+        margin-bottom: 10px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    .deliverable-points .card-bullet-list {
+        margin-bottom: 0 !important;
+    }
+
+    /* Strategic Highlights Banner */
+    .advantages-highlight-bar {
+        margin-top: 45px !important;
+        background: #ffffff !important;
+        border: 1.5px solid #fecdd3 !important;
+        border-radius: 18px !important;
+        padding: 24px 32px !important;
+        box-shadow: 0 10px 30px rgba(225, 29, 72, 0.06) !important;
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 20px !important;
+        text-align: center !important;
+    }
+
+    @media (max-width: 768px) {
+        .advantages-highlight-bar {
+            grid-template-columns: repeat(2, 1fr) !important;
+            padding: 20px !important;
+            gap: 16px !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .advantages-highlight-bar {
+            grid-template-columns: 1fr !important;
+        }
+    }
+
+    .stat-item .stat-num {
+        font-size: 1.85rem !important;
+        font-weight: 800 !important;
+        color: #be123c !important;
+        display: block !important;
+        line-height: 1.2 !important;
+    }
+
+    .stat-item .stat-label {
+        font-size: 0.86rem !important;
+        color: #64748b !important;
+        font-weight: 600 !important;
+        margin-top: 4px !important;
+    }
+
+    /* Section 3: 4 Pillars Cards */
+    .section-pillars {
+        background: #fafaf9 !important;
+        padding: 95px 0 !important;
+    }
+
+    .pillars-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 32px !important;
+    }
+
+    @media (max-width: 992px) {
+        .pillars-grid {
+            grid-template-columns: 1fr !important;
+            gap: 24px !important;
+        }
+    }
+
+    .pillar-card {
+        background: #ffffff !important;
+        border-radius: 20px !important;
+        overflow: hidden !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+        border: 1px solid #f4eae7 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
+    }
+
+    .pillar-card:hover {
+        transform: translateY(-8px) !important;
+        box-shadow: 0 24px 50px rgba(225, 29, 72, 0.12) !important;
+        border-color: #fda4af !important;
+    }
+
+    .pillar-top-bar {
+        height: 5px !important;
+    }
+
+    .pillar-img-container {
+        position: relative !important;
+        width: 100% !important;
+        aspect-ratio: 16 / 9 !important;
+        overflow: hidden !important;
+        background: #0f172a !important;
+        cursor: pointer !important;
+    }
+
+    .pillar-card-img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        display: block !important;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    .pillar-card:hover .pillar-card-img {
+        transform: scale(1.03) !important;
+    }
+
+    .pillar-img-overlay {
+        position: absolute !important;
+        inset: 0 !important;
+        background: rgba(15, 23, 42, 0.35) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        opacity: 0 !important;
+        transition: opacity 0.3s ease !important;
+    }
+
+    .pillar-card:hover .pillar-img-overlay {
+        opacity: 1 !important;
+    }
+
+    .pillar-zoom-btn {
+        background: rgba(255, 255, 255, 0.95) !important;
+        color: #0f172a !important;
+        padding: 8px 18px !important;
+        border-radius: 30px !important;
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
+        transform: translateY(6px) !important;
+        transition: transform 0.3s ease !important;
+    }
+
+    .pillar-card:hover .pillar-zoom-btn {
+        transform: translateY(0) !important;
+    }
+
+    .pillar-footer-bar {
+        padding: 16px 22px !important;
+        background: #ffffff !important;
+        border-top: 1px solid #f1f5f9 !important;
+        flex-grow: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .pillar-major-point {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        font-size: 0.94rem !important;
+        line-height: 1.55 !important;
+        color: #1e293b !important;
+        font-weight: 600 !important;
+        margin: 0 !important;
+    }
+
+    .pillar-major-point i {
+        font-size: 1.1rem !important;
+        margin-top: 2px !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Lightbox Modal for 4M Pillar Infographics */
+    .pillar-modal {
+        display: none;
+        position: fixed !important;
+        z-index: 99999 !important;
+        inset: 0 !important;
+        background: rgba(15, 23, 42, 0.88) !important;
+        backdrop-filter: blur(8px) !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 20px !important;
+        animation: pillarModalFadeIn 0.25s ease-out forwards;
+    }
+
+    .pillar-modal.active {
+        display: flex !important;
+    }
+
+    @keyframes pillarModalFadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    .pillar-modal-dialog {
+        position: relative !important;
+        max-width: 1080px !important;
+        width: 100% !important;
+        background: #0f172a !important;
+        border-radius: 20px !important;
+        overflow: hidden !important;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5) !important;
+        border: 2px solid rgba(255, 255, 255, 0.15) !important;
+    }
+
+    .pillar-modal-img {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+    }
+
+    .pillar-modal-close {
+        position: absolute !important;
+        top: 14px !important;
+        right: 16px !important;
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 50% !important;
+        background: rgba(0, 0, 0, 0.65) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        font-size: 1.5rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        z-index: 10 !important;
+        transition: background 0.2s ease, transform 0.2s ease !important;
+    }
+
+    .pillar-modal-close:hover {
+        background: #e11d48 !important;
+        transform: scale(1.1) !important;
+    }
+
+    .pillar-modal-caption {
+        padding: 14px 20px !important;
+        background: #0f172a !important;
+        color: #f1f5f9 !important;
+        font-size: 0.95rem !important;
+        font-weight: 700 !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* Section 4: Workflow Stepper */
+    .section-workflow {
+        background: linear-gradient(180deg, #ffffff 0%, #fff7f6 100%) !important;
+        padding: 95px 0 !important;
+    }
+
+    .step-card {
+        background: #ffffff !important;
+        border: 2px solid #f3e8e2 !important;
+        border-radius: 16px !important;
+        padding: 20px 14px !important;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    .step-card:hover {
+        border-color: #fda4af !important;
+        transform: translateY(-4px) !important;
+        box-shadow: 0 10px 25px rgba(225, 29, 72, 0.08) !important;
+    }
+
+    .step-card.active {
+        border-color: #e11d48 !important;
+        background: #fff1f2 !important;
+        box-shadow: 0 12px 28px rgba(225, 29, 72, 0.18) !important;
+    }
+
+    .step-card.active .step-badge {
+        color: #be123c !important;
+    }
+
+    .step-card .step-icon {
+        color: #e11d48 !important;
+        font-size: 1.7rem !important;
+    }
+
+    .workflow-detail-panel {
+        background: #ffffff !important;
+        border: 1.5px solid #fecdd3 !important;
+        border-radius: 22px !important;
+        padding: 38px !important;
+        box-shadow: 0 18px 45px rgba(225, 29, 72, 0.08) !important;
+    }
+
+    .panel-step-number {
+        background: #ffe4e6 !important;
+        color: #be123c !important;
+        font-weight: 800 !important;
+        font-size: 0.85rem !important;
+        padding: 5px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    /* Section 5: Role-Based Workspaces */
+    .section-workspaces {
+        background: #ffffff !important;
+        padding: 95px 0 !important;
+    }
+
+    .role-tab-btn {
+        background: #ffffff !important;
+        border: 1.5px solid #fecdd3 !important;
+        color: #475569 !important;
+        padding: 12px 26px !important;
+        border-radius: 30px !important;
+        font-weight: 700 !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .role-tab-btn:hover {
+        background: #fff1f2 !important;
+        color: #be123c !important;
+        border-color: #fda4af !important;
+    }
+
+    .role-tab-btn.active {
+        background: linear-gradient(135deg, #e11d48, #be123c) !important;
+        color: #ffffff !important;
+        border-color: #be123c !important;
+        box-shadow: 0 8px 24px rgba(225, 29, 72, 0.3) !important;
+    }
+
+    .role-info-card {
+        border: 1.5px solid #fecdd3 !important;
+        border-radius: 22px !important;
+        box-shadow: 0 12px 35px rgba(225, 29, 72, 0.06) !important;
+    }
+
+    .role-cta-btn {
+        background: #fff1f2 !important;
+        color: #be123c !important;
+        border: 1.5px solid #fecdd3 !important;
+        padding: 12px 24px !important;
+        border-radius: 12px !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .role-cta-btn:hover {
+        background: #be123c !important;
+        color: #ffffff !important;
+        border-color: #be123c !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 20px rgba(190, 18, 60, 0.3) !important;
+    }
+
+    .workspace-mockup {
+        border: 1.5px solid #fecdd3 !important;
+        border-radius: 22px !important;
+        box-shadow: 0 18px 45px rgba(225, 29, 72, 0.08) !important;
+    }
+
+    /* ========== MANAGEMENT VISIBILITY & LEADERSHIP COCKPIT STYLES ========== */
+    .section-mgmt-visibility {
+        background: linear-gradient(180deg, #ffffff 0%, #fff5f5 45%, #ffffff 100%) !important;
+        padding: 100px 0 !important;
+        position: relative !important;
+    }
+
+    .mgmt-banner-card {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #881337 100%) !important;
+        border-radius: 22px !important;
+        padding: 34px 40px !important;
+        color: #ffffff !important;
+        margin-bottom: 45px !important;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.16) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 30px !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .mgmt-banner-card::before {
+        content: '' !important;
+        position: absolute !important;
+        top: -50% !important;
+        right: -10% !important;
+        width: 320px !important;
+        height: 320px !important;
+        background: radial-gradient(circle, rgba(225, 29, 72, 0.3) 0%, transparent 70%) !important;
+        pointer-events: none !important;
+    }
+
+    .mgmt-banner-text h3 {
+        font-size: 1.55rem !important;
+        font-weight: 800 !important;
+        color: #ffffff !important;
+        margin-bottom: 10px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+
+    .mgmt-banner-text p {
+        font-size: 1.02rem !important;
+        color: rgba(255, 255, 255, 0.9) !important;
+        line-height: 1.65 !important;
+        margin: 0 !important;
+        max-width: 840px !important;
+    }
+
+    .mgmt-banner-badge {
+        background: rgba(225, 29, 72, 0.3) !important;
+        border: 1px solid rgba(244, 63, 94, 0.45) !important;
+        color: #fecdd3 !important;
+        padding: 12px 22px !important;
+        border-radius: 30px !important;
+        font-size: 0.88rem !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        box-shadow: 0 4px 14px rgba(225, 29, 72, 0.25) !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Strategic Questions Ribbon */
+    .mgmt-questions-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 20px !important;
+        margin-bottom: 45px !important;
+    }
+
+    .mgmt-question-box {
+        background: #ffffff !important;
+        border: 1.5px solid #fecdd3 !important;
+        border-radius: 18px !important;
+        padding: 22px 20px !important;
+        box-shadow: 0 6px 20px rgba(225, 29, 72, 0.05) !important;
+        transition: all 0.3s ease !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .mgmt-question-box::before {
+        content: '' !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 4px !important;
+        height: 100% !important;
+        background: linear-gradient(180deg, #e11d48, #f59e0b) !important;
+    }
+
+    .mgmt-question-box:hover {
+        transform: translateY(-4px) !important;
+        box-shadow: 0 14px 30px rgba(225, 29, 72, 0.12) !important;
+        border-color: #fda4af !important;
+    }
+
+    .mgmt-question-icon {
+        font-size: 1.25rem !important;
+        color: #e11d48 !important;
+        margin-bottom: 10px !important;
+    }
+
+    .mgmt-question-title {
+        font-size: 1.05rem !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        margin-bottom: 6px !important;
+    }
+
+    .mgmt-question-desc {
+        font-size: 0.88rem !important;
+        color: #475569 !important;
+        line-height: 1.5 !important;
+        margin: 0 !important;
+    }
+
+    /* Core Pillars Grid */
+    .mgmt-pillars-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 26px !important;
+        margin-bottom: 50px !important;
+    }
+
+    .mgmt-card {
+        background: #ffffff !important;
+        border: 1.5px solid #fecdd3 !important;
+        border-radius: 20px !important;
+        padding: 30px 28px !important;
+        box-shadow: 0 10px 30px rgba(225, 29, 72, 0.05) !important;
+        display: flex !important;
+        gap: 22px !important;
+        transition: all 0.35s ease !important;
+    }
+
+    .mgmt-card:hover {
+        transform: translateY(-5px) !important;
+        box-shadow: 0 18px 42px rgba(225, 29, 72, 0.12) !important;
+        border-color: #fda4af !important;
+    }
+
+    .mgmt-card-icon {
+        width: 58px !important;
+        height: 58px !important;
+        flex-shrink: 0 !important;
+        border-radius: 16px !important;
+        background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important;
+        color: #e11d48 !important;
+        border: 1px solid rgba(225, 29, 72, 0.25) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.45rem !important;
+        box-shadow: 0 6px 16px rgba(225, 29, 72, 0.08) !important;
+    }
+
+    .mgmt-card:hover .mgmt-card-icon {
+        background: linear-gradient(135deg, #e11d48, #be123c) !important;
+        color: #ffffff !important;
+    }
+
+    .mgmt-card-content h4 {
+        font-size: 1.22rem !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        margin-bottom: 8px !important;
+    }
+
+    .mgmt-card-content p {
+        font-size: 0.94rem !important;
+        color: #475569 !important;
+        line-height: 1.6 !important;
+        margin-bottom: 12px !important;
+    }
+
+    .mgmt-card-tag {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        font-size: 0.78rem !important;
+        font-weight: 700 !important;
+        color: #be123c !important;
+        background: #fff1f2 !important;
+        padding: 4px 12px !important;
+        border-radius: 20px !important;
+        border: 1px solid rgba(225, 29, 72, 0.18) !important;
+    }
+
+    /* Leadership Cockpit Live Mockup Container */
+    .mgmt-cockpit-wrapper {
+        background: #ffffff !important;
+        border: 2px solid #fecdd3 !important;
+        border-radius: 24px !important;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(225, 29, 72, 0.06) !important;
+        overflow: hidden !important;
+    }
+
+    .mgmt-cockpit-header {
+        background: #0f172a !important;
+        color: #ffffff !important;
+        padding: 18px 28px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: wrap !important;
+        gap: 16px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .mgmt-cockpit-title {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        font-size: 1.15rem !important;
+        font-weight: 700 !important;
+    }
+
+    .mgmt-telemetry-badge {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        background: rgba(16, 185, 129, 0.18) !important;
+        color: #34d399 !important;
+        border: 1px solid rgba(16, 185, 129, 0.35) !important;
+        font-size: 0.75rem !important;
+        font-weight: 700 !important;
+        padding: 4px 10px !important;
+        border-radius: 20px !important;
+        text-transform: uppercase !important;
+    }
+
+    .mgmt-cockpit-tabs {
+        display: flex !important;
+        gap: 8px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .mgmt-tab-btn {
+        background: rgba(255, 255, 255, 0.08) !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        padding: 8px 16px !important;
+        border-radius: 8px !important;
+        font-size: 0.85rem !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+        transition: all 0.25s ease !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    .mgmt-tab-btn:hover {
+        background: rgba(255, 255, 255, 0.18) !important;
+        color: #ffffff !important;
+    }
+
+    .mgmt-tab-btn.active {
+        background: linear-gradient(135deg, #e11d48, #be123c) !important;
+        color: #ffffff !important;
+        border-color: #be123c !important;
+        box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4) !important;
+    }
+
+    .mgmt-cockpit-body {
+        padding: 28px !important;
+        background: #fafafa !important;
+    }
+
+    /* KPI Scorecards Strip */
+    .mgmt-kpi-strip {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 18px !important;
+        margin-bottom: 24px !important;
+    }
+
+    .mgmt-kpi-card {
+        background: #ffffff !important;
+        border: 1px solid #f1f5f9 !important;
+        border-radius: 14px !important;
+        padding: 18px 20px !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    .mgmt-kpi-info span {
+        font-size: 0.8rem !important;
+        color: #64748b !important;
+        text-transform: uppercase !important;
+        font-weight: 700 !important;
+        display: block !important;
+        margin-bottom: 4px !important;
+    }
+
+    .mgmt-kpi-info strong {
+        font-size: 1.6rem !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        line-height: 1 !important;
+    }
+
+    .mgmt-kpi-icon {
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.25rem !important;
+    }
+
+    .mgmt-kpi-icon.blue {
+        background: #eff6ff !important;
+        color: #3b82f6 !important;
+    }
+
+    .mgmt-kpi-icon.yellow {
+        background: #fefce8 !important;
+        color: #ca8a04 !important;
+    }
+
+    .mgmt-kpi-icon.green {
+        background: #f0fdf4 !important;
+        color: #16a34a !important;
+    }
+
+    .mgmt-kpi-icon.rose {
+        background: #fff1f2 !important;
+        color: #e11d48 !important;
+    }
+
+    /* Cockpit View Panes */
+    .mgmt-pane {
+        display: none !important;
+    }
+
+    .mgmt-pane.active {
+        display: block !important;
+        animation: fadeIn 0.35s ease !important;
+    }
+
+    /* Line Health Table */
+    .mgmt-line-table {
+        width: 100% !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        background: #ffffff !important;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+        border: 1px solid #e2e8f0 !important;
+    }
+
+    .mgmt-line-table th {
+        background: #f8fafc !important;
+        padding: 14px 18px !important;
+        font-size: 0.82rem !important;
+        text-transform: uppercase !important;
+        font-weight: 700 !important;
+        color: #475569 !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        text-align: left !important;
+    }
+
+    .mgmt-line-table td {
+        padding: 14px 18px !important;
+        font-size: 0.92rem !important;
+        color: #1e293b !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+        vertical-align: middle !important;
+    }
+
+    .mgmt-line-table tr:last-child td {
+        border-bottom: none !important;
+    }
+
+    .mgmt-status-chip {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 4px 10px !important;
+        border-radius: 20px !important;
+        font-size: 0.78rem !important;
+        font-weight: 700 !important;
+    }
+
+    .mgmt-status-chip.stable {
+        background: #dcfce7 !important;
+        color: #15803d !important;
+    }
+
+    .mgmt-status-chip.review {
+        background: #fef9c3 !important;
+        color: #a16207 !important;
+    }
+
+    .mgmt-status-chip.critical {
+        background: #ffe4e6 !important;
+        color: #be123c !important;
+    }
+
+    /* Alert Feed Items */
+    .mgmt-alert-feed {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .mgmt-alert-item {
+        background: #ffffff !important;
+        border-radius: 12px !important;
+        padding: 16px 20px !important;
+        border: 1px solid #e2e8f0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 16px !important;
+        transition: all 0.2s ease !important;
+    }
+
+    .mgmt-alert-item:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+        border-color: #cbd5e1 !important;
+    }
+
+    .mgmt-alert-item.priority-high {
+        border-left: 4px solid #e11d48 !important;
+    }
+
+    .mgmt-alert-item.priority-medium {
+        border-left: 4px solid #f59e0b !important;
+    }
+
+    .mgmt-alert-item.priority-info {
+        border-left: 4px solid #06b6d4 !important;
+    }
+
+    .mgmt-alert-left {
+        display: flex !important;
+        align-items: center !important;
+        gap: 14px !important;
+    }
+
+    .mgmt-alert-icon {
+        width: 38px !important;
+        height: 38px !important;
+        border-radius: 10px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.1rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    .mgmt-alert-item.priority-high .mgmt-alert-icon {
+        background: #ffe4e6 !important;
+        color: #be123c !important;
+    }
+
+    .mgmt-alert-item.priority-medium .mgmt-alert-icon {
+        background: #fef3c7 !important;
+        color: #d97706 !important;
+    }
+
+    .mgmt-alert-item.priority-info .mgmt-alert-icon {
+        background: #ecfeff !important;
+        color: #0891b2 !important;
+    }
+
+    .mgmt-alert-text h5 {
+        font-size: 0.95rem !important;
+        font-weight: 700 !important;
+        color: #0f172a !important;
+        margin-bottom: 2px !important;
+    }
+
+    .mgmt-alert-text p {
+        font-size: 0.85rem !important;
+        color: #64748b !important;
+        margin: 0 !important;
+    }
+
+    .mgmt-alert-action-btn {
+        padding: 6px 14px !important;
+        border-radius: 8px !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        transition: all 0.2s ease !important;
+        white-space: nowrap !important;
+    }
+
+    .mgmt-alert-action-btn.escalate {
+        background: #ffe4e6 !important;
+        color: #be123c !important;
+        border: 1px solid rgba(225, 29, 72, 0.25) !important;
+    }
+
+    .mgmt-alert-action-btn.escalate:hover {
+        background: #e11d48 !important;
+        color: #ffffff !important;
+    }
+
+    .mgmt-alert-action-btn.review {
+        background: #f1f5f9 !important;
+        color: #334155 !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+
+    .mgmt-alert-action-btn.review:hover {
+        background: #e2e8f0 !important;
+    }
+
+    @media (max-width: 992px) {
+        .mgmt-questions-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+        }
+
+        .mgmt-pillars-grid {
+            grid-template-columns: 1fr !important;
+        }
+
+        .mgmt-kpi-strip {
+            grid-template-columns: repeat(2, 1fr) !important;
+        }
+
+        .mgmt-banner-card {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .mgmt-questions-grid {
+            grid-template-columns: 1fr !important;
+        }
+
+        .mgmt-kpi-strip {
+            grid-template-columns: 1fr !important;
+        }
+
+        .mgmt-card {
+            flex-direction: column !important;
+        }
+
+        .mgmt-alert-item {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+        }
+    }
+
+    /* Section 6: Traceability & Analytics */
+    .section-traceability {
+        background: linear-gradient(180deg, #fff7f6 0%, #ffffff 100%) !important;
+        padding: 95px 0 !important;
+    }
+
+    .dash-card {
+        background: #ffffff !important;
+        border-radius: 22px !important;
+        padding: 32px !important;
+        border: 1.5px solid #fecdd3 !important;
+        box-shadow: 0 14px 40px rgba(225, 29, 72, 0.06) !important;
+    }
+
+    .status-live {
+        background: #ffe4e6 !important;
+        color: #be123c !important;
+        font-weight: 700 !important;
+        padding: 5px 12px !important;
+        border-radius: 14px !important;
+    }
+
+    /* Section 7: Final Call to Action */
+    .cta-section {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 35%, #881337 75%, #be123c 100%) !important;
+        color: #ffffff !important;
+        padding: 110px 0 !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .cta-section::after {
+        content: '';
+        position: absolute;
+        bottom: -40%;
+        left: -15%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(225, 29, 72, 0.25) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .cta-content h2 {
+        font-size: clamp(2.2rem, 4vw, 3.2rem) !important;
+        font-weight: 800 !important;
+        margin-bottom: 1.25rem !important;
+        color: #ffffff !important;
+        line-height: 1.2 !important;
+    }
+
+    .cta-content p {
+        font-size: clamp(1.05rem, 1.4vw, 1.25rem) !important;
+        color: rgba(255, 255, 255, 0.9) !important;
+        margin-bottom: 2.5rem !important;
+        max-width: 750px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        line-height: 1.7 !important;
+    }
+
+    .cta-buttons-wrapper {
+        display: flex !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 18px !important;
+        position: relative !important;
+        z-index: 5 !important;
+    }
+
+    .cta-button.mega {
+        background: linear-gradient(135deg, #e11d48, #f59e0b) !important;
+        color: #ffffff !important;
+        box-shadow: 0 12px 32px rgba(225, 29, 72, 0.45) !important;
+        border-radius: 12px !important;
+        padding: 18px 36px !important;
+        font-weight: 700 !important;
+        font-size: 1.15rem !important;
+        text-decoration: none !important;
+        border: none !important;
+        transition: all 0.3s ease !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+
+    .cta-button.mega:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 18px 42px rgba(225, 29, 72, 0.6) !important;
+        color: #ffffff !important;
+    }
+
+    .cta-button.secondary.mega {
+        background: rgba(255, 255, 255, 0.12) !important;
+        color: #ffffff !important;
+        border: 2px solid rgba(255, 255, 255, 0.4) !important;
+        border-radius: 12px !important;
+        padding: 18px 36px !important;
+        font-weight: 700 !important;
+        font-size: 1.15rem !important;
+        text-decoration: none !important;
+        backdrop-filter: blur(12px) !important;
+        transition: all 0.3s ease !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+
+    .cta-button.secondary.mega:hover {
+        background: rgba(255, 255, 255, 0.25) !important;
+        transform: translateY(-3px) !important;
+        color: #ffffff !important;
+    }
+</style>
+
+<!-- ========== 1. HERO SECTION ========== -->
+<section class="hero-unified"
+    style="background-image: url('{% static 'images/bg_pearl_coral.png' %}?v=pearl_v2') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important;">
+    <div class="hero-unified-container hero-unified-grid">
+        <!-- Left: Headline and Subtitle -->
+        <div class="hero-unified-left">
+            <div class="hero-compliance-badge">
+                <span class="pulse-dot"></span>
+                <span>IATF 16949 & MSIL Supplier Standard Compliant</span>
+            </div>
+            <h1 class="hero-title">Intelligent 4M Change Management</h1>
+            <h2 class="hero-subtitle">
+                Controlled Review & Digital Governance for <strong>Man, Machine, Material, and Method</strong>
+                Transitions.
+            </h2>
+            <p class="hero-lead-text">
+                Eliminate quality escapes and line stoppages. Transform unrecorded shop-floor tweaks into an airtight,
+                audit-ready digital lifecycle from trigger to customer sign-off.
+            </p>
+            <ul class="hero-points-list">
+                <li><i class="fas fa-circle-check"></i> <span><strong>Zero Defect Escapes:</strong> Pre-change risk
+                        grading & poka-yoke verifications</span></li>
+                <li><i class="fas fa-circle-check"></i> <span><strong>Automated Approvals:</strong> Multi-tier digital
+                        routing with SLA countdown alerts</span></li>
+                <li><i class="fas fa-circle-check"></i> <span><strong>Audit Readiness:</strong> 1-click IATF 16949 &
+                        MSIL compliant audit dossier export</span></li>
+            </ul>
+            <div class="hero-actions">
+                <a href="http://vbsagent.tail9c1eb6.ts.net:7001/" target="_blank" rel="noopener noreferrer" class="cta-btn-primary">
+                    <i class="fas fa-desktop"></i> Show Demo
+                </a>
+                <a href="#workflow-journey" class="cta-btn-secondary">
+                    <i class="fas fa-route"></i> Explore Change Journey
+                </a>
+                <a href="{% url 'red_bin_app:contact' %}" class="cta-btn-secondary">
+                    <i class="fas fa-envelope"></i> Enterprise Help Desk
+                </a>
+            </div>
+        </div>
+
+        <!-- Right: 4M Change Management Infographic -->
+        <div class="hero-unified-right">
+            <div class="hero-image-card">
+                <img src="{% static 'images/4m_change_management.jpg' %}?v=4m_infographic_v2"
+                    alt="4M Change Management - Man, Machine, Material, Method" class="hero-4m-diagram">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 2. ADVANTAGES OF 4M CHANGE MANAGEMENT ========== -->
+<section id="overview-story" class="section-advantages">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge"><i class="fas fa-trophy"></i> Key Advantages of 4M</span>
+            <h2 class="section-heading gradient-text">Why Implement 4M Change Management?</h2>
+            <p class="section-lead">
+                Proactively governing <strong>Man, Machine, Material, and Method</strong> changes eliminates
+                unpredictable shop-floor escapes, safeguards OEM compliance, and accelerates operational excellence.
+            </p>
+        </div>
+
+        <div class="advantages-grid">
+            <!-- Advantage 1: Defect Prevention -->
+            <div class="advantage-card">
+                <div class="advantage-header">
+                    <div class="advantage-icon-box">
+                        <i class="fas fa-shield-halved fa-shield-alt"></i>
+                    </div>
+                    <span class="advantage-tag">Quality Excellence</span>
+                </div>
+                <h3 class="advantage-title">Zero Defect Escapes & Risk Prevention</h3>
+                <p class="advantage-text">
+                    Catches potential non-conformances before mass production starts through structured validation
+                    gates.
+                </p>
+                <ul class="card-bullet-list">
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Risk Grading:</strong> Automated pre-change
+                            risk classification</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>First-Piece Approval:</strong> Mandatory
+                            dimensional measurement gates</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Error-Proofing:</strong> Poka-yoke interlocks
+                            prevent line restart without clearance</span></li>
+                </ul>
+                <div class="advantage-footer">
+                    <i class="fas fa-circle-check"></i>
+                    <span>99.8% First-Time-Right Production</span>
+                </div>
+            </div>
+
+            <!-- Advantage 2: Audit Readiness -->
+            <div class="advantage-card">
+                <div class="advantage-header">
+                    <div class="advantage-icon-box">
+                        <i class="fas fa-file-shield fa-file-contract"></i>
+                    </div>
+                    <span class="advantage-tag">Compliance</span>
+                </div>
+                <h3 class="advantage-title">100% Audit Readiness & IATF 16949</h3>
+                <p class="advantage-text">
+                    Maintains an airtight, tamper-evident digital compliance record across all lines and shifts.
+                </p>
+                <ul class="card-bullet-list">
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Digital Audit Trail:</strong> Immutable
+                            timestamped logs with e-signatures</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>1-Click Export:</strong> Instant dossier
+                            export for IATF, ISO 9001 & OEM audits</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Standard Alignment:</strong> Directly links
+                            changes to Control Plans and PFMEA</span></li>
+                </ul>
+                <div class="advantage-footer">
+                    <i class="fas fa-circle-check"></i>
+                    <span>Zero Audit Non-Conformances (NC)</span>
+                </div>
+            </div>
+
+            <!-- Advantage 3: Speed & Downtime -->
+            <div class="advantage-card">
+                <div class="advantage-header">
+                    <div class="advantage-icon-box">
+                        <i class="fas fa-bolt-lightning"></i>
+                    </div>
+                    <span class="advantage-tag">Productivity</span>
+                </div>
+                <h3 class="advantage-title">Accelerated Approvals & Minimized Downtime</h3>
+                <p class="advantage-text">
+                    Replaces paper checksheets and delayed sign-offs with smart digital dispatch.
+                </p>
+                <ul class="card-bullet-list">
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Parallel Dispatch:</strong> Simultaneous
+                            review by Production, QA, and Tooling</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>SLA Countdown:</strong> Active timers alert
+                            approvers before delays impact the line</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Auto-Escalation:</strong> Immediate escalation
+                            to HODs if turnaround thresholds exceed</span></li>
+                </ul>
+                <div class="advantage-footer">
+                    <i class="fas fa-circle-check"></i>
+                    <span>65% Faster Changeover Clearance</span>
+                </div>
+            </div>
+
+            <!-- Advantage 4: Skill Matrix -->
+            <div class="advantage-card">
+                <div class="advantage-header">
+                    <div class="advantage-icon-box">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <span class="advantage-tag">Workforce Control</span>
+                </div>
+                <h3 class="advantage-title">Automated Skill Matrix & Workforce Interlocks</h3>
+                <p class="advantage-text">
+                    Guarantees only certified operators are deployed to safety and quality critical workstations.
+                </p>
+                <ul class="card-bullet-list">
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Skill Interlock:</strong> Validates operator
+                            certification levels (L1–L4)</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Digital OJT:</strong> Links on-the-job
+                            training records and trainer sign-offs</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Swap Protection:</strong> Flags uncertified
+                            operator substitutions during shift changes</span></li>
+                </ul>
+                <div class="advantage-footer">
+                    <i class="fas fa-circle-check"></i>
+                    <span>Zero Unauthorized Manning Swaps</span>
+                </div>
+            </div>
+
+            <!-- Advantage 5: Traceability -->
+            <div class="advantage-card">
+                <div class="advantage-header">
+                    <div class="advantage-icon-box">
+                        <i class="fas fa-boxes-packing fa-boxes-stacked"></i>
+                    </div>
+                    <span class="advantage-tag">Traceability</span>
+                </div>
+                <h3 class="advantage-title">Full Lot Lineage & Instant Containment</h3>
+                <p class="advantage-text">
+                    Connects raw material batches, tooling serials, and machine setups directly to finished lots.
+                </p>
+                <ul class="card-bullet-list">
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Lot Lineage:</strong> Bi-directional
+                            traceability from raw batch to shipped lot</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Rapid Quarantine:</strong> Sub-second
+                            isolation of affected parts during deviations</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Historical Query:</strong> Swift root-cause
+                            search across historical change parameters</span></li>
+                </ul>
+                <div class="advantage-footer">
+                    <i class="fas fa-circle-check"></i>
+                    <span>Sub-Second Lot Quarantine Action</span>
+                </div>
+            </div>
+
+            <!-- Advantage 6: Customer Confidence -->
+            <div class="advantage-card">
+                <div class="advantage-header">
+                    <div class="advantage-icon-box">
+                        <i class="fas fa-handshake-angle"></i>
+                    </div>
+                    <span class="advantage-tag">OEM Confidence</span>
+                </div>
+                <h3 class="advantage-title">Transparent Customer Trust & PCN Management</h3>
+                <p class="advantage-text">
+                    Streamlines OEM communication with automated Process Change Notifications.
+                </p>
+                <ul class="card-bullet-list">
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Automated PCN:</strong> Generates customer
+                            notifications with validation reports</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>Defensible Data:</strong> Attaches CMM and
+                            test data adhering to OEM guidelines</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span><strong>SLA Compliance:</strong> Eliminates warranty
+                            disputes and satisfies customer audits</span></li>
+                </ul>
+                <div class="advantage-footer">
+                    <i class="fas fa-circle-check"></i>
+                    <span>100% SLA Adherence on PCN Timelines</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metric Highlight Bar -->
+        <div class="advantages-highlight-bar">
+            <div class="stat-item">
+                <span class="stat-num">4M</span>
+                <span class="stat-label">Man, Machine, Material, Method Unified</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">Digital Audit Trail & E-Signatures</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">IATF 16949</span>
+                <span class="stat-label">Automotive Standard Compliance</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">&lt; 30 Mins</span>
+                <span class="stat-label">Average Multi-Tier Approval SLA</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 3. STRATEGIC COMMAND CENTER: MANAGEMENT VISIBILITY & LEADERSHIP COCKPIT ========== -->
+<section id="management-visibility" class="section-mgmt-visibility">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header text-center">
+            <span class="section-badge"><i class="fas fa-tower-observation fa-broadcast-tower"></i> Strategic Command
+                Center</span>
+            <h2 class="section-heading gradient-text">Management Visibility & Leadership Cockpit</h2>
+            <p class="section-lead">
+                Transforming 4M change control from disconnected floor transactions into a proactive, real-time command
+                center for plant leadership, HODs, and operational teams.
+            </p>
+        </div>
+
+        <!-- Banner Card -->
+        <div class="mgmt-banner-card">
+            <div class="mgmt-banner-text">
+                <h3><i class="fas fa-satellite-dish"></i> Real-Time Operational Command Center</h3>
+                <p>
+                    Live executive oversight across 4M change activity, approval velocity, line stability, and audit
+                    compliance—empowering leadership with proactive risk prevention and zero blindspots.
+                </p>
+            </div>
+            <div class="mgmt-banner-badge">
+                <i class="fas fa-shield-halved fa-shield-alt"></i>
+                <span>Zero Escapes • 100% Traceability</span>
+            </div>
+        </div>
+
+        <!-- Answers in Seconds: Strategic Business Questions -->
+        <div class="mgmt-questions-grid">
+            <div class="mgmt-question-box">
+                <div class="mgmt-question-icon"><i class="fas fa-lock"></i></div>
+                <h4 class="mgmt-question-title">What is Blocked?</h4>
+                <p class="mgmt-question-desc">Immediate visibility into operational bottlenecks.</p>
+                <ul class="mgmt-mini-points">
+                    <li><i class="fas fa-circle text-danger"></i> Stalled departmental approvals</li>
+                    <li><i class="fas fa-circle text-danger"></i> Active SLA timer breaches</li>
+                    <li><i class="fas fa-circle text-danger"></i> Station clearance backlogs</li>
+                </ul>
+            </div>
+            <div class="mgmt-question-box">
+                <div class="mgmt-question-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                <h4 class="mgmt-question-title">What is at Risk?</h4>
+                <p class="mgmt-question-desc">Live exposure on open shopfloor changes.</p>
+                <ul class="mgmt-mini-points">
+                    <li><i class="fas fa-circle text-warning"></i> Open suspect production lots</li>
+                    <li><i class="fas fa-circle text-warning"></i> Machine parameter drift warnings</li>
+                    <li><i class="fas fa-circle text-warning"></i> Unverified tooling & fixture swaps</li>
+                </ul>
+            </div>
+            <div class="mgmt-question-box">
+                <div class="mgmt-question-icon"><i class="fas fa-industry"></i></div>
+                <h4 class="mgmt-question-title">Which Lines Need Attention?</h4>
+                <p class="mgmt-question-desc">Line-by-line throughput and readiness indicators.</p>
+                <ul class="mgmt-mini-points">
+                    <li><i class="fas fa-circle text-info"></i> Real-time line health index</li>
+                    <li><i class="fas fa-circle text-info"></i> Change frequency surge alerts</li>
+                    <li><i class="fas fa-circle text-info"></i> Shift-wise clearance status</li>
+                </ul>
+            </div>
+            <div class="mgmt-question-box">
+                <div class="mgmt-question-icon"><i class="fas fa-bullhorn"></i></div>
+                <h4 class="mgmt-question-title">What Needs Escalation?</h4>
+                <p class="mgmt-question-desc">Automated alerts dispatched before lines stall.</p>
+                <ul class="mgmt-mini-points">
+                    <li><i class="fas fa-circle text-primary"></i> Multi-tier SLA breach warnings</li>
+                    <li><i class="fas fa-circle text-primary"></i> Direct mobile alerts to HODs & Plant Heads</li>
+                    <li><i class="fas fa-circle text-primary"></i> Critical path delay notifications</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Core Visibility Pillars (2x2 Grid) -->
+        <div class="mgmt-pillars-grid">
+            <!-- Pillar 1 -->
+            <div class="mgmt-card">
+                <div class="mgmt-card-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="mgmt-card-content">
+                    <h4>Executive KPIs & Throughput</h4>
+                    <p>Live metrics across all lines to distinguish stable zones from emerging bottlenecks.</p>
+                    <ul class="card-bullet-list">
+                        <li><i class="fas fa-check-circle"></i> <span>Live 4M change volume velocity & turnaround
+                                tracking</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Shift-wise approval turnaround vs. target
+                                SLAs</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Early bottleneck detection before lines
+                                stall</span></li>
+                    </ul>
+                    <span class="mgmt-card-tag"><i class="fas fa-circle-check"></i> Actionable Insights Over Raw
+                        Data</span>
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="mgmt-card">
+                <div class="mgmt-card-icon"><i class="fas fa-users-viewfinder fa-users"></i></div>
+                <div class="mgmt-card-content">
+                    <h4>Layered Cross-Functional Transparency</h4>
+                    <p>Single source of truth uniting operators, quality leads, and executive leadership.</p>
+                    <ul class="card-bullet-list">
+                        <li><i class="fas fa-check-circle"></i> <span>Role-tailored views from machine operator to Plant
+                                Head</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Eliminates fragmented paperwork and manual
+                                logbooks</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Clear accountability for every sign-off and
+                                action</span></li>
+                    </ul>
+                    <span class="mgmt-card-tag"><i class="fas fa-circle-check"></i> Unified Single Source of
+                        Truth</span>
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="mgmt-card">
+                <div class="mgmt-card-icon"><i class="fas fa-bell-slash"></i></div>
+                <div class="mgmt-card-content">
+                    <h4>Critical Alert Triaging Without Noise</h4>
+                    <p>Filters out routine floor transactions to surface high-priority operational risks.</p>
+                    <ul class="card-bullet-list">
+                        <li><i class="fas fa-check-circle"></i> <span>Smart filtering for overdue departmental
+                                approvals</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Immediate alerts for open suspect production
+                                lots</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Expiring temporary operator and parameter
+                                badges</span></li>
+                    </ul>
+                    <span class="mgmt-card-tag"><i class="fas fa-circle-check"></i> Proactive Zero-Noise
+                        Governance</span>
+                </div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="mgmt-card">
+                <div class="mgmt-card-icon"><i class="fas fa-file-contract"></i></div>
+                <div class="mgmt-card-content">
+                    <h4>Audit Readiness & Continuous Control</h4>
+                    <p>Enforces full compliance with IATF 16949, ISO 9001, and OEM customer standards.</p>
+                    <ul class="card-bullet-list">
+                        <li><i class="fas fa-check-circle"></i> <span>Immutable digital audit trail with cryptographic
+                                timestamps</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>1-Click audit package export for OEM customer
+                                audits</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Full linkage to Control Plans and PFMEA
+                                standards</span></li>
+                    </ul>
+                    <span class="mgmt-card-tag"><i class="fas fa-circle-check"></i> 1-Click Audit Dossier Export</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 4. THE FOUR PILLARS OF 4M CHANGE ========== -->
+<section id="four-pillars" class="section-pillars">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge"><i class="fas fa-cubes"></i> Core Coverage</span>
+            <h2 class="section-heading gradient-text">The 4 Pillars of Shop-Floor Change</h2>
+            <p class="section-lead">
+                Every physical change in manufacturing falls into one of four pillars. Here is how our platform
+                standardizes, governs, and verifies each.
+            </p>
+        </div>
+
+        <div class="pillars-grid">
+            {% for pillar in pillars %}
+            <div class="pillar-card" id="pillar-{{ pillar.id }}">
+                <div class="pillar-top-bar" style="background-color: {{ pillar.color }};"></div>
+
+                <!-- Pillar Infographic Visual Card -->
+                <div class="pillar-img-container"
+                    onclick="openPillarModal('{% static pillar.image %}', '{{ pillar.title }} &bull; {{ pillar.subtitle }} &mdash; {{ pillar.impact }}')">
+                    <img src="{% static pillar.image %}" alt="{{ pillar.title }} - {{ pillar.subtitle }}"
+                        class="pillar-card-img" loading="lazy">
+                    <div class="pillar-img-overlay">
+                        <span class="pillar-zoom-btn"><i class="fas fa-search-plus"></i> View Full Infographic</span>
+                    </div>
+                </div>
+
+                <!-- One Major Point Under Each 4M -->
+                <div class="pillar-footer-bar">
+                    <p class="pillar-major-point">
+                        <i class="fas fa-circle-check" style="color: {{ pillar.color }};"></i>
+                        <span>{{ pillar.major_point }}</span>
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ========== 5. THE 5-STAGE CHANGE LIFECYCLE WORKFLOW ========== -->
+<section id="workflow-journey" class="section-workflow">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge"><i class="fas fa-diagram-project"></i> Lifecycle Journey</span>
+            <h2 class="section-heading gradient-text">End-to-End Change Governance Workflow</h2>
+            <p class="section-lead">
+                From immediate shop-floor trigger to multi-tier verification and customer sign-off.
+            </p>
+        </div>
+
+        <!-- Workflow Step Navigation -->
+        <div class="workflow-stepper">
+            {% for stage in workflow_stages %}
+            <div class="step-card {% if forloop.first %}active{% endif %}"
+                onclick="selectWorkflowStep({{ forloop.counter0 }})">
+                <div class="step-badge">{{ stage.step }}</div>
+                <div class="step-icon"><i class="{{ stage.icon }}"></i></div>
+                <div class="step-info">
+                    <h4>{{ stage.title }}</h4>
+                    <span class="step-role"><i class="fas fa-user-tag"></i> {{ stage.role }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Dynamic Workflow Stage Preview Box -->
+        <div class="workflow-detail-panel" id="workflowDetailPanel">
+            <div class="panel-left">
+                <div class="panel-step-number" id="detailStepNum">Stage 01</div>
+                <h3 id="detailTitle">Request & Risk Grading</h3>
+                <div class="panel-meta">
+                    <span class="meta-pill"><i class="fas fa-user-shield"></i> Primary Role: <strong
+                            id="detailRole">Operator / Line Leader</strong></span>
+                    <span class="meta-pill"><i class="fas fa-file-contract"></i> Deliverable: <strong
+                            id="detailArtifact">Digital 4M Ticket & Risk Rating</strong></span>
+                </div>
+                <p class="panel-description" id="detailDesc">
+                    Log the 4M trigger directly from line terminals with automated customer-aligned risk grading.
+                </p>
+                <div class="panel-checklist">
+                    <h4><i class="fas fa-tasks"></i> Key Stage Capabilities:</h4>
+                    <ul id="detailChecklist">
+                        <li><i class="fas fa-check-circle text-success"></i> Fast digital ticket initiation from line
+                            workstations</li>
+                        <li><i class="fas fa-check-circle text-success"></i> Automated risk grading (Low, Medium, High)
+                        </li>
+                        <li><i class="fas fa-check-circle text-success"></i> Instant supervisor alert & line tagging to
+                            prevent unrecorded tweaks</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="panel-right">
+                <div class="stage-deliverable-card">
+                    <div class="deliverable-card-header">
+                        <span class="stage-badge-pill" id="rightStepPill"><i class="fas fa-check-circle"></i> Stage 01
+                            Governance</span>
+                        <span class="deliverable-status"><span class="pulse-dot"></span> Audit Ready</span>
+                    </div>
+                    <h4 class="deliverable-card-title" id="rightArtifactTitle">Digital 4M Ticket & Risk Rating</h4>
+                    <p class="deliverable-card-desc" id="rightArtifactDesc">Standardized digital intake preventing
+                        shop-floor escapes before line restart.</p>
+                    <div class="deliverable-points">
+                        <div class="points-header"><i class="fas fa-shield-alt"></i> Value Delivered:</div>
+                        <ul id="rightPointsList" class="card-bullet-list">
+                            <li><i class="fas fa-check-circle text-success"></i> <span>Eliminates undocumented floor
+                                    changes</span></li>
+                            <li><i class="fas fa-check-circle text-success"></i> <span>Immediate line leader
+                                    acknowledgement</span></li>
+                            <li><i class="fas fa-check-circle text-success"></i> <span>Customer-aligned risk matrix
+                                    interlock</span></li>
+                            <li><i class="fas fa-check-circle text-success"></i> <span>Automated route assignment based
+                                    on severity</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 6. ROLE-BASED WORKSPACES ========== -->
+<section id="role-workspaces" class="section-workspaces">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge"><i class="fas fa-users-gear"></i> Role-Based Experience</span>
+            <h2 class="section-heading gradient-text">Workspaces Tailored for Every Stakeholder</h2>
+            <p class="section-lead">
+                Every team member sees exactly what they need—no cluttered menus, just actionable shop-floor tasks.
+            </p>
+        </div>
+
+        <!-- Role Selector Tabs -->
+        <div class="role-tabs">
+            {% for r in role_workspaces %}
+            <button class="role-tab-btn {% if forloop.first %}active{% endif %}"
+                onclick="switchRoleTab('{{ r.role_id }}', this)">
+                <i class="{{ r.icon }}"></i>
+                <span>{{ r.name }}</span>
+            </button>
+            {% endfor %}
+        </div>
+
+        <!-- Role Content Panes -->
+        <div class="role-panes-wrapper">
+            {% for r in role_workspaces %}
+            <div class="role-pane {% if forloop.first %}active{% endif %}" id="role-pane-{{ r.role_id }}">
+                <div class="role-pane-grid">
+                    <div class="role-info-card">
+                        <div class="role-badge-pill" style="background: {{ r.color }}20; color: {{ r.color }};">
+                            <i class="{{ r.icon }}"></i> {{ r.badge }}
+                        </div>
+                        <h3>{{ r.name }} Workspace</h3>
+                        <p class="role-focus-text"><strong>Core Focus:</strong> {{ r.focus }}</p>
+                        <ul class="role-features-list">
+                            {% for feature in r.features %}
+                            <li>
+                                <i class="fas fa-circle-check" style="color: {{ r.color }};"></i>
+                                <span>{{ feature }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        <a href="{% url 'red_bin_app:contact' %}" class="role-cta-btn">
+                            <i class="fas fa-arrow-right"></i> Explore {{ r.name }} Portal
+                        </a>
+                    </div>
+
+                    <div class="role-preview-card">
+                        <div class="workspace-mockup">
+                            <div class="mockup-header">
+                                <span class="mock-user"><i class="fas fa-circle-user"></i> Active Role: {{ r.name
+                                    }}</span>
+                                <span class="mock-status">Online • Shift A</span>
+                            </div>
+                            <div class="mockup-content">
+                                <div class="mock-kpi-row">
+                                    <div class="mock-kpi">
+                                        <span class="kpi-title">Pending Tasks</span>
+                                        <span class="kpi-val">03</span>
+                                    </div>
+                                    <div class="mock-kpi">
+                                        <span class="kpi-title">Avg SLA Score</span>
+                                        <span class="kpi-val text-success">98.4%</span>
+                                    </div>
+                                    <div class="mock-kpi">
+                                        <span class="kpi-title">Open Tickets</span>
+                                        <span class="kpi-val text-warning">01</span>
+                                    </div>
+                                </div>
+                                <div class="mock-activity-box">
+                                    <div class="activity-header">Action Queue</div>
+                                    <div class="activity-item">
+                                        <i class="fas fa-clock text-warning"></i>
+                                        <div>
+                                            <strong>{{ r.focus }} Action Required</strong>
+                                            <p>4M Ticket #4M-2026-904 awaiting verification</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <i class="fas fa-circle-check text-success"></i>
+                                        <div>
+                                            <strong>Previous Shift Clearance</strong>
+                                            <p>All 4M changes successfully closed & signed off</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ========== 7. TRACEABILITY, AGING QUEUE & AUDIT ANALYTICS ========== -->
+<section id="traceability" class="section-traceability">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge"><i class="fas fa-chart-pie"></i> Real-Time Visibility</span>
+            <h2 class="section-heading gradient-text">Audit-Proof Traceability & SLA Analytics</h2>
+            <p class="section-lead">
+                Eliminate hidden bottlenecks with aging queue monitors, compliance health indexes, and single-click IATF
+                audit exports.
+            </p>
+        </div>
+
+        <div class="analytics-dashboard-grid">
+            <!-- Aging Queue Card -->
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h4><i class="fas fa-hourglass-half text-warning"></i> SLA Aging & Bottleneck Monitor</h4>
+                    <span class="status-live">Realtime</span>
+                </div>
+                <div class="aging-bars">
+                    <div class="aging-row">
+                        <div class="aging-info">
+                            <span>&lt; 4 Hours (Green Zone)</span>
+                            <span class="badge-count badge-green">14 Changes</span>
+                        </div>
+                        <div class="aging-track">
+                            <div class="aging-fill fill-green" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    <div class="aging-row">
+                        <div class="aging-info">
+                            <span>4 - 12 Hours (Attention)</span>
+                            <span class="badge-count badge-yellow">3 Changes</span>
+                        </div>
+                        <div class="aging-track">
+                            <div class="aging-fill fill-yellow" style="width: 20%;"></div>
+                        </div>
+                    </div>
+                    <div class="aging-row">
+                        <div class="aging-info">
+                            <span>&gt; 24 Hours (Critical Escalation)</span>
+                            <span class="badge-count badge-red">0 Changes</span>
+                        </div>
+                        <div class="aging-track">
+                            <div class="aging-fill fill-red" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="dash-caption">
+                    <i class="fas fa-bell text-success"></i> Zero changes exceeding 24-hour customer notification
+                    threshold across all production lines.
+                </p>
+            </div>
+
+            <!-- 4M Frequency Distribution Card -->
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h4><i class="fas fa-layer-group text-primary"></i> 4M Distribution This Month</h4>
+                    <span class="status-live">58 Total</span>
+                </div>
+                <div class="distribution-list">
+                    <div class="dist-item">
+                        <div class="dist-icon icon-man"><i class="fas fa-user-gear"></i></div>
+                        <div class="dist-details">
+                            <div class="dist-meta"><span>Man (Shift / Skill Adjustments)</span> <strong>28
+                                    (48%)</strong></div>
+                            <div class="dist-track">
+                                <div class="dist-fill" style="width: 48%; background: #3b82f6;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dist-item">
+                        <div class="dist-icon icon-machine"><i class="fas fa-industry"></i></div>
+                        <div class="dist-details">
+                            <div class="dist-meta"><span>Machine (Tooling / Settings)</span> <strong>16 (28%)</strong>
+                            </div>
+                            <div class="dist-track">
+                                <div class="dist-fill" style="width: 28%; background: #8b5cf6;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dist-item">
+                        <div class="dist-icon icon-material"><i class="fas fa-boxes-stacked"></i></div>
+                        <div class="dist-details">
+                            <div class="dist-meta"><span>Material (Lot / Batch Variance)</span> <strong>9 (15%)</strong>
+                            </div>
+                            <div class="dist-track">
+                                <div class="dist-fill" style="width: 15%; background: #06b6d4;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dist-item">
+                        <div class="dist-icon icon-method"><i class="fas fa-clipboard-list"></i></div>
+                        <div class="dist-details">
+                            <div class="dist-meta"><span>Method (SOP / Sequence Updates)</span> <strong>5 (9%)</strong>
+                            </div>
+                            <div class="dist-track">
+                                <div class="dist-fill" style="width: 9%; background: #ec4899;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 7. FINAL CALL TO ACTION ========== -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content text-center">
+            <h2>Ready to Digitize Your 4M Change Management?</h2>
+            <p>
+                Join leading automotive and industrial suppliers standardizing shop-floor changes, reducing quality
+                escapes, and exceeding customer audit expectations.
+            </p>
+            <div class="cta-buttons-wrapper">
+                <a href="http://vbsagent.tail9c1eb6.ts.net:7001/" target="_blank" rel="noopener noreferrer" class="cta-button mega">
+                    <i class="fas fa-desktop"></i> Show Demo
+                </a>
+                <a href="{% url 'red_bin_app:contact' %}" class="cta-button secondary mega">
+                    <i class="fas fa-envelope-open-text"></i> Contact Our Engineering Team
+                </a>
+                <a href="{% url 'red_bin_app:products' %}" class="cta-button secondary mega">
+                    <i class="fas fa-cubes"></i> Explore All Digital Platforms
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== INTERACTIVE SCRIPTING ========== -->
+<script>
+    const workflowStagesData = [
+        {
+            stepNum: "Stage 01",
+            title: "Request & Risk Grading",
+            role: "Operator / Line Leader",
+            artifact: "Digital 4M Ticket & Risk Rating",
+            desc: "Log the 4M trigger directly from line terminals with automated customer-aligned risk grading.",
+            checklist: [
+                "Fast digital ticket initiation from line workstations",
+                "Automated risk grading (Low, Medium, High)",
+                "Instant supervisor alert & line tagging to prevent unrecorded tweaks"
+            ],
+            rightPoints: [
+                "Eliminates undocumented floor changes",
+                "Immediate line leader acknowledgement",
+                "Customer-aligned risk matrix interlock",
+                "Automated route assignment based on severity"
+            ]
+        },
+        {
+            stepNum: "Stage 02",
+            title: "Multi-Tier Approval Routing",
+            role: "Production, QA & Maintenance",
+            artifact: "Multi-Department Sign-off Matrix",
+            desc: "Dynamic parallel routing to designated approvers with SLA timer escalations to eliminate bottlenecks.",
+            checklist: [
+                "Simultaneous dispatch to designated department heads",
+                "Active SLA countdown timers on mobile and desktop",
+                "Automated escalation alerts before line stoppage occurs"
+            ],
+            rightPoints: [
+                "Cuts approval turnaround from days to minutes",
+                "Electronic signatures tied to authorized IDs",
+                "Parallel review eliminates sequential waiting",
+                "Executive escalation for SLA breaches"
+            ]
+        },
+        {
+            stepNum: "Stage 03",
+            title: "Execution & Digital Checksheet",
+            role: "Line Supervisor & Maintenance",
+            artifact: "Executed Digital Verification Log",
+            desc: "Interactive digital verification checksheets enforcing mandatory photo evidence and operator sign-offs.",
+            checklist: [
+                "Interactive step-by-step verification checklist",
+                "Mandatory photo evidence upload for tooling and setup",
+                "Technician and supervisor digital sign-offs"
+            ],
+            rightPoints: [
+                "100% paperless shop-floor execution",
+                "Mandatory photo proof prevents falsification",
+                "Direct verification of machine & tooling setups",
+                "Clear accountability before line restart"
+            ]
+        },
+        {
+            stepNum: "Stage 04",
+            title: "QA First-Piece & Customer PCN",
+            role: "Quality Head & Customer Liaison",
+            artifact: "First-Piece Approval & Customer PCN",
+            desc: "First-off physical inspection, dimensional verification, and automated Customer PCN dispatch.",
+            checklist: [
+                "First-piece dimensional & visual inspection approval",
+                "CMM dimensional report & test data attachment",
+                "Automated Customer Process Change Notification (PCN)"
+            ],
+            rightPoints: [
+                "Guarantees first-time-right quality release",
+                "Standardized data package for OEM customers",
+                "Full adherence to customer PCN notice timelines",
+                "Automatic containment if first-off sample fails"
+            ]
+        },
+        {
+            stepNum: "Stage 05",
+            title: "Standardization & Archival",
+            role: "Quality Systems & Plant Admin",
+            artifact: "Sealed Audit Dossier & Master SOP Update",
+            desc: "Automatic update triggers for Control Plans, PFMEA, and SOP masters with immutable audit trails.",
+            checklist: [
+                "Automatic revision triggers for Control Plans and PFMEA",
+                "Cryptographic timestamped audit log creation",
+                "Single-click dossier export ready for IATF audits"
+            ],
+            rightPoints: [
+                "Zero audit findings during customer and IATF visits",
+                "Permanent, searchable digital change repository",
+                "Closed-loop synchronization with PFMEA & SOPs",
+                "Lessons learned captured for future engineering"
+            ]
+        }
+    ];
+
+    function selectWorkflowStep(index) {
+        const cards = document.querySelectorAll('.step-card');
+        cards.forEach((c, idx) => {
+            if (idx === index) c.classList.add('active');
+            else c.classList.remove('active');
+        });
+
+        const data = workflowStagesData[index];
+        document.getElementById('detailStepNum').innerText = data.stepNum;
+        document.getElementById('detailTitle').innerText = data.title;
+        document.getElementById('detailRole').innerText = data.role;
+        document.getElementById('detailArtifact').innerText = data.artifact;
+        document.getElementById('detailDesc').innerText = data.desc;
+
+        let checklistHtml = '';
+        data.checklist.forEach(item => {
+            checklistHtml += `<li><i class="fas fa-check-circle text-success"></i> ${item}</li>`;
+        });
+        document.getElementById('detailChecklist').innerHTML = checklistHtml;
+
+        const rightPill = document.getElementById('rightStepPill');
+        if (rightPill) rightPill.innerHTML = `<i class="fas fa-check-circle"></i> ${data.stepNum} Governance`;
+
+        const rightTitle = document.getElementById('rightArtifactTitle');
+        if (rightTitle) rightTitle.innerText = data.artifact;
+
+        const rightDesc = document.getElementById('rightArtifactDesc');
+        if (rightDesc) rightDesc.innerText = data.desc;
+
+        const rightPointsEl = document.getElementById('rightPointsList');
+        if (rightPointsEl && data.rightPoints) {
+            let ptsHtml = '';
+            data.rightPoints.forEach(pt => {
+                ptsHtml += `<li><i class="fas fa-check-circle text-success"></i> <span>${pt}</span></li>`;
+            });
+            rightPointsEl.innerHTML = ptsHtml;
+        }
+    }
+
+    function switchRoleTab(roleId, btn) {
+        document.querySelectorAll('.role-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.role-pane').forEach(p => p.classList.remove('active'));
+        const activePane = document.getElementById('role-pane-' + roleId);
+        if (activePane) activePane.classList.add('active');
+    }
+
+    function switchMgmtTab(tabKey, btn) {
+        document.querySelectorAll('.mgmt-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.mgmt-pane').forEach(p => p.classList.remove('active'));
+        const activePane = document.getElementById('mgmt-pane-' + tabKey);
+        if (activePane) activePane.classList.add('active');
+    }
+
+    /* Lightbox Modal Functions for 4M Pillar Infographics */
+    function openPillarModal(src, caption) {
+        const modal = document.getElementById('pillarModal');
+        const modalImg = document.getElementById('pillarModalImg');
+        const modalCap = document.getElementById('pillarModalCaption');
+        if (modal && modalImg) {
+            modalImg.src = src;
+            if (modalCap) modalCap.innerHTML = caption;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closePillarModal(e) {
+        if (e.target && (e.target.id === 'pillarModal' || e.target.classList.contains('pillar-modal-close'))) {
+            closePillarModalDirect();
+        }
+    }
+
+    function closePillarModalDirect() {
+        const modal = document.getElementById('pillarModal');
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closePillarModalDirect();
+        }
+    });
+
+</script>
+
+<!-- Lightbox Modal for 4M Pillar Infographics -->
+<div id="pillarModal" class="pillar-modal" onclick="closePillarModal(event)">
+    <div class="pillar-modal-dialog" onclick="event.stopPropagation()">
+        <button class="pillar-modal-close" onclick="closePillarModalDirect()" aria-label="Close">&times;</button>
+        <img id="pillarModalImg" src="" alt="4M Pillar Infographic" class="pillar-modal-img">
+        <div id="pillarModalCaption" class="pillar-modal-caption"></div>
+    </div>
+</div>
+
+{% endblock %}

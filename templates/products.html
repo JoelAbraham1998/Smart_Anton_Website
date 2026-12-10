@@ -1,0 +1,437 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="platforms-showcase">
+  <div class="showcase-container">
+    <div class="section-header">
+      <span class="section-badge"><i class="fas fa-cubes"></i> Digital Transformation Suite</span>
+      <h2 class="section-title">Digital Transformation Platforms & Modules</h2>
+      <p class="section-subtitle">
+        A connected ecosystem of intelligent Industry 4.0 modules engineered to eliminate manufacturing defects, enforce operational governance, and digitize shop-floor execution.
+      </p>
+    </div>
+
+    <!-- Interactive Filter & Search Bar -->
+    <div class="catalog-filter-bar">
+      <div class="catalog-search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" id="productSearchInput" placeholder="Search platforms, modules (e.g. 4M, Dojo, Quality, WMS)..." onkeyup="filterPlatforms()">
+      </div>
+      <div class="catalog-tags">
+        <button class="filter-pill active" onclick="filterCategory('all', this)">All Platforms ({{ products|length }})</button>
+        <button class="filter-pill" onclick="filterCategory('Quality', this)">Quality & Governance</button>
+        <button class="filter-pill" onclick="filterCategory('Workforce', this)">Workforce & Training</button>
+        <button class="filter-pill" onclick="filterCategory('Supply', this)">Supply Chain & Logistics</button>
+        <button class="filter-pill" onclick="filterCategory('Plant', this)">Maintenance & Assets</button>
+      </div>
+    </div>
+
+    <div class="platforms-grid" id="platformsGrid">
+      {% for product in products %}
+        <div class="platform-card" 
+             data-category="{{ product.category }}" 
+             data-title="{{ product.title|lower }}" 
+             data-desc="{{ product.short_desc|lower }}"
+             onclick="window.location.href='{% if product.url_name %}{% url product.url_name %}{% else %}{% url 'red_bin_app:product_detail' product.slug %}{% endif %}'">
+          
+          <div class="card-top-header">
+            <span class="card-badge">
+              {{ product.badge }}
+            </span>
+            <span class="card-cat">{{ product.category }}</span>
+          </div>
+
+          <div class="card-icon">
+            <img src="{% static product.image %}" alt="{{ product.title }}">
+          </div>
+
+          <div class="card-content">
+            <h3>{{ product.title }}</h3>
+            <p>{{ product.short_desc }}</p>
+          </div>
+
+          <div class="card-action-bar">
+            <span>{% if product.slug == '4m' %}Open Full 4M Solution{% else %}Explore Platform{% endif %}</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+
+          <div class="card-overlay"></div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Empty State for Search -->
+    <div id="noResultsMsg" style="display: none; text-align: center; padding: 60px 20px;">
+      <i class="fas fa-search" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 16px;"></i>
+      <h3 style="color: #0f172a; font-size: 1.4rem; font-weight: 700;">No matching platforms found</h3>
+      <p style="color: #64748b; font-size: 1rem;">Try searching with different keywords like '4M', 'Dojo', or 'Quality'.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Main Section Styling */
+.platforms-showcase {
+  position: relative;
+  padding: 140px 20px 90px;
+  background-image: url('{% static "images/bg_wave.png" %}?v=wave_v1');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 90vh;
+}
+
+.platforms-showcase::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.25) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.showcase-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Section Header */
+.section-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 241, 242, 0.95);
+  color: #be123c;
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.08);
+}
+
+.section-title {
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.22;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 35%, #be123c 75%, #e11d48 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-subtitle {
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  color: #475569;
+  font-weight: 500;
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* Filter & Search Bar */
+.catalog-filter-bar {
+  max-width: 1100px;
+  margin: 0 auto 45px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+.catalog-search-wrap {
+  width: 100%;
+  max-width: 620px;
+  position: relative;
+}
+
+.catalog-search-wrap i {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+.catalog-search-wrap input {
+  width: 100%;
+  padding: 14px 20px 14px 50px;
+  border-radius: 30px;
+  border: 1.5px solid rgba(225, 29, 72, 0.2);
+  background: #ffffff;
+  font-size: 1rem;
+  color: #0f172a;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.catalog-search-wrap input:focus {
+  border-color: #be123c;
+  box-shadow: 0 6px 20px rgba(225, 29, 72, 0.15);
+}
+
+.catalog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.filter-pill {
+  background: #ffffff;
+  border: 1px solid rgba(225, 29, 72, 0.2);
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background: #be123c;
+  color: #ffffff;
+  border-color: #be123c;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+}
+
+/* Grid Layout */
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Platform Card */
+.platform-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(225, 29, 72, 0.12);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.platform-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transition: left 0.5s;
+}
+
+.platform-card:hover::before {
+  left: 100%;
+}
+
+.platform-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  border-color: #fda4af;
+  box-shadow: 0 24px 48px rgba(225, 29, 72, 0.14), 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.card-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.card-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(225, 29, 72, 0.08);
+  color: #be123c;
+  border: 1px solid rgba(225, 29, 72, 0.2);
+}
+
+.card-cat {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.card-icon {
+  margin-bottom: 20px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.card-icon img {
+  max-width: 100%;
+  max-height: 130px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.08));
+  transition: all 0.3s ease;
+}
+
+.platform-card:hover .card-icon img {
+  transform: scale(1.08) rotate(2deg);
+  filter: drop-shadow(0 12px 24px rgba(225, 29, 72, 0.2));
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+  flex-grow: 1;
+  margin-bottom: 18px;
+}
+
+.card-content h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.platform-card:hover .card-content h3 {
+  color: #be123c;
+}
+
+.card-content p {
+  font-size: 0.92rem;
+  color: #64748b;
+  line-height: 1.55;
+  font-weight: 400;
+  margin: 0;
+}
+
+.card-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #be123c;
+}
+
+.card-action-bar i {
+  transition: transform 0.25s ease;
+}
+
+.platform-card:hover .card-action-bar i {
+  transform: translateX(4px);
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.04), rgba(190, 18, 60, 0.02));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 24px;
+}
+
+.platform-card:hover .card-overlay {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .platforms-showcase {
+    padding: 100px 15px 60px;
+  }
+  .platforms-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+</style>
+
+<script>
+function filterPlatforms() {
+  const query = document.getElementById('productSearchInput').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.platform-card');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const title = card.getAttribute('data-title') || '';
+    const desc = card.getAttribute('data-desc') || '';
+    const cat = (card.getAttribute('data-category') || '').toLowerCase();
+
+    if (title.includes(query) || desc.includes(query) || cat.includes(query)) {
+      card.style.display = 'flex';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  const emptyMsg = document.getElementById('noResultsMsg');
+  if (emptyMsg) {
+    emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+}
+
+function filterCategory(catKeyword, buttonElement) {
+  document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
+  if (buttonElement) buttonElement.classList.add('active');
+
+  const cards = document.querySelectorAll('.platform-card');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const cardCat = card.getAttribute('data-category') || '';
+    if (catKeyword === 'all' || cardCat.toLowerCase().includes(catKeyword.toLowerCase())) {
+      card.style.display = 'flex';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  const emptyMsg = document.getElementById('noResultsMsg');
+  if (emptyMsg) {
+    emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+}
+</script>
+{% endblock %}

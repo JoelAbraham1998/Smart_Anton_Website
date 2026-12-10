@@ -1,0 +1,16 @@
+# Django and REST Framework
+Django>=5.0,<6.0
+djangorestframework>=3.15.0
+
+# WSGI Production HTTP Server
+gunicorn>=21.2.0
+
+# Production Static File Serving for Docker
+whitenoise>=6.6.0
+
+# Image processing (Pillow)
+Pillow>=10.2.0
+
+# HTTP Requests
+requests>=2.31.0
+

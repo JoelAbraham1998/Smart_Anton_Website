@@ -1,5 +1,5 @@
 """
-URL configuration for nl_red_bin_project project.
+URL configuration for smart_anton_project project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/5.1/topics/http/urls/
@@ -19,6 +19,6 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/integrations/', include('red_bin_app.integration_urls')),
-    path('', include('red_bin_app.urls')),
+    path('api/integrations/', include('smart_anton_app.integration_urls')),
+    path('', include('smart_anton_app.urls')),
 ]

@@ -14,13 +14,32 @@ from email.mime.multipart import MIMEMultipart
 # To add a new product in the future, simply add a new dictionary to this list.
 PRODUCTS_CATALOG = [
     {
-        'slug': 'redbin',
-        'title': 'Red Bin System (TPS)',
-        'category': 'Quality & Defect Containment',
+        'slug': 'smart-andon',
+        'title': 'Smart Andon System',
+        'category': 'Shop-Floor Escalation & IIoT',
         'badge': 'Flagship Platform',
         'is_featured': True,
         'has_custom_page': True,
-        'url_name': 'red_bin_app:redbin_detail',
+        'url_name': 'smart_anton_app:home',
+        'image': 'images/smart_andon_flow.jpg',
+        'icon': 'fas fa-bell',
+        'short_desc': 'Noiseless wireless supervisor alert via helmet earphone, station revolving beacon, and dual gangway LCDs.',
+        'full_desc': 'Industry 4.0 wireless Andon system engineered for high-noise assembly lines. Delivers instant station-level alerts to supervisors without shop-floor sirens while displaying real-time Plan vs. Actual KPIs and downtime telemetry.',
+        'highlights': [
+            'Noiseless Helmet Earphone Voice/Beep Alert (Line + Station ID)',
+            'Station Push Button & High-Visibility Revolving Beacon',
+            'Dual Gangway LCDs: Rotating KPIs (Idle) & Fluctuating Alert',
+            'Wireless RF / Wi-Fi, MTTA/MTTR Logging & MES/PLC Sync'
+        ],
+    },
+    {
+        'slug': 'redbin',
+        'title': 'Red Bin System (TPS)',
+        'category': 'Quality & Defect Containment',
+        'badge': 'Quality Suite',
+        'is_featured': True,
+        'has_custom_page': True,
+        'url_name': 'smart_anton_app:redbin_detail',
         'image': 'images/red.png',
         'icon': 'fas fa-trash-can-arrow-up',
         'short_desc': 'Lean & TPS closed-loop scrap accounting, daily CFT stand-up review, and Two-Track 5-Why defect containment.',
@@ -39,7 +58,7 @@ PRODUCTS_CATALOG = [
         'badge': 'Process Governance',
         'is_featured': True,
         'has_custom_page': True,
-        'url_name': 'red_bin_app:four_m_detail',
+        'url_name': 'smart_anton_app:four_m_detail',
         'image': 'images/4m.png',
         'icon': 'fas fa-arrows-split-up-and-left',
         'short_desc': 'Automated governance and digital interlocks for Man, Machine, Material, and Method changes.',
@@ -58,7 +77,7 @@ PRODUCTS_CATALOG = [
         'badge': 'Digital Training Suite',
         'is_featured': True,
         'has_custom_page': True,
-        'url_name': 'red_bin_app:dojo_detail',
+        'url_name': 'smart_anton_app:dojo_detail',
         'image': 'images/dojo2.jpg',
         'icon': 'fas fa-graduation-cap',
         'short_desc': 'Smart workforce training, digital skill matrix, and OJT verification system.',
@@ -77,7 +96,7 @@ PRODUCTS_CATALOG = [
         'badge': 'Sales Intelligence',
         'is_featured': True,
         'has_custom_page': True,
-        'url_name': 'red_bin_app:crm_detail',
+        'url_name': 'smart_anton_app:crm_detail',
         'image': 'images/crm/banner-img.png',
         'icon': 'fas fa-handshake',
         'short_desc': 'Centralized lead intelligence, opportunity pipeline, and automated sales workflows.',
@@ -96,7 +115,7 @@ PRODUCTS_CATALOG = [
         'badge': 'Smart Logistics',
         'is_featured': True,
         'has_custom_page': True,
-        'url_name': 'red_bin_app:wms_detail',
+        'url_name': 'smart_anton_app:wms_detail',
         'image': 'images/wms.png',
         'icon': 'fas fa-warehouse',
         'short_desc': 'Intelligent warehouse management for raw materials, FG bins, and dock logistics.',
@@ -396,232 +415,346 @@ RED_BIN_ADVANTAGES = [
 ]
 
 
-# ==================== 1. HOME VIEW (Red Bin Flagship & Connected Suite) ====================
+# ==================== 1. HOME VIEW (Smart Andon Flagship & Connected Suite) ====================
 def home(request):
     """
     Main Landing Page / Portal:
-    Showcases the Red Bin System™ as the premier flagship solution with its 5 Pillars,
-    Two-Track 5-Why Root Cause Diagnosis, 5 Core Factory Modules, and Paper vs Digital comparison.
-    Also provides access to all connected platforms in the Industry 4.0 Suite.
+    Showcases the Smart Andon System (Noiseless Wireless Alert & Industry 4.0 Line Status)
+    with brief, precise shop-floor terminologies, process flow, and connected suite links.
     """
-    redbin_product = get_product_by_slug('redbin')
-    four_m_product = get_product_by_slug('4m')
-    other_products = [p for p in PRODUCTS_CATALOG if p['slug'] != 'redbin']
+    other_products = [p for p in PRODUCTS_CATALOG if p['slug'] != 'smart-andon']
 
-    pillars = [
+    andon_components = [
         {
             'num': '01',
-            'title': 'Quarantine & Segregation',
-            'subtitle': 'Catch & Tag',
-            'icon': 'fas fa-tag',
-            'color': '#ef4444',
-            'badge': 'Physical Isolation',
-            'tagline': 'Instant containment preventing non-conforming parts from reaching customers.',
-            'deliverable': 'Digital Route Card & Defect Tag',
-            'points': [
-                'Immediate barcode/QR tagging at station failure',
-                'Captures part ID, machine, shift, operator & defect mode',
-                'Physically isolated into designated, locked red bins',
-                'Zero mix-up risk with good production inventory'
-            ]
+            'title': 'Wireless Operator Call Stations',
+            'role': 'Operator Input',
+            'icon': 'fas fa-circle-dot',
+            'color': '#dc2626',
+            'image': 'images/andon/call_station.jpg',
+            'desc': 'Allow operators to request assistance without wired connections.'
         },
         {
             'num': '02',
-            'title': 'The Daily Stand-Up',
-            'subtitle': 'Cross-Functional Review',
-            'icon': 'fas fa-users-viewfinder',
-            'color': '#f97316',
-            'badge': 'Shift Gemba',
-            'tagline': 'Shop-floor gemba review with the multi-disciplinary team.',
-            'deliverable': 'CFT Shift Attendance & Sign-off',
-            'points': [
-                'Operator / Line Supervisor explains shift run conditions',
-                'Quality Inspector details failed dimensional limits',
-                'Maintenance Engineer audits tool wear & parameters',
-                'Process / Tooling Engineer evaluates drawing updates',
-                'CFT Leader drives root-cause accountability'
-            ]
+            'title': 'Wireless Andon Tower Lights',
+            'role': 'Visual Localization',
+            'icon': 'fas fa-lightbulb',
+            'color': '#f59e0b',
+            'image': 'images/andon/tower_light.jpg',
+            'desc': 'Provide highly visible color-coded alerts throughout the production floor.'
         },
         {
             'num': '03',
-            'title': 'Root Cause Diagnosis',
-            'subtitle': 'Two-Track 5-Why Analysis',
-            'icon': 'fas fa-network-wired',
-            'color': '#8b5cf6',
-            'badge': 'Deep Investigation',
-            'tagline': 'Deep-dive inquiry into both defect creation and downstream escape.',
-            'deliverable': 'Dual-Track 5-Why Diagnostic Canvas',
-            'points': [
-                'Track 1 (Occurrence Why): What machine/material variance caused defect?',
-                'Track 2 (Outflow/Escape Why): Why did station inspection fail to catch it?',
-                'Eliminates superficial excuses like "operator made a mistake"',
-                'Uncovers systemic root causes in maintenance and tooling'
-            ]
+            'title': 'Digital Andon Boards',
+            'role': 'Line Status & Timers',
+            'icon': 'fas fa-tv',
+            'color': '#10b981',
+            'image': 'images/andon/digital_board.jpg',
+            'desc': 'Display active alerts, machine status, production information, and response timers.'
         },
         {
             'num': '04',
-            'title': 'Countermeasure Tracking',
-            'subtitle': 'CAPA Action Plan',
-            'icon': 'fas fa-clipboard-check',
-            'color': '#06b6d4',
-            'badge': 'Closed-Loop Fix',
-            'tagline': 'Rigorous execution of immediate containment & permanent engineering fixes.',
-            'deliverable': 'Single-Owner Action Item & SLA Countdown',
-            'points': [
-                'Immediate containment: Machine stoppage & lot quarantine',
-                'Permanent corrective action: Tool redesign or sensor interlock',
-                'Every action assigned to one responsible person',
-                'Target deadline tracking with automatic escalation alerts'
-            ]
+            'title': 'Central Monitoring Software',
+            'role': 'Plant-Wide Control',
+            'icon': 'fas fa-desktop',
+            'color': '#0284c7',
+            'image': 'images/andon/central_software.jpg',
+            'desc': 'Receives wireless alerts from all production areas and provides centralized monitoring.'
         },
         {
             'num': '05',
-            'title': 'Standardization & Yokoten',
-            'subtitle': 'Horizontal Deployment',
-            'icon': 'fas fa-share-nodes',
-            'color': '#10b981',
-            'badge': 'Recurrence Prevention',
-            'tagline': 'Locking in quality improvements so defects never repeat across lines.',
-            'deliverable': 'SOP, FMEA, Control Plan & Yokoten Push',
-            'points': [
-                'Updates Standard Operating Procedures (SOP / OIS)',
-                'Recalibrates Failure Mode & Effects Analysis (FMEA)',
-                'Revises Control Plan inspection gates & checking frequencies',
-                'Yokoten broadcast: Proactive deployment across sister machines'
-            ]
-        }
-    ]
-
-    modules = [
-        {
-            'id': 'log',
-            'num': '1',
-            'name': 'The Log',
-            'badge': 'Capture at Source',
-            'icon': 'fas fa-qrcode',
-            'title': 'Digital Route Card & Scrap Entry',
-            'desc': 'Log defective parts the second they are produced. Capture Part No., Machine, Shift, Operator, and Defect Mode with mandatory high-res photo proof.',
-            'metric': '100% Traceability'
-        },
-        {
-            'id': 'meeting',
-            'num': '2',
-            'name': 'The Meeting',
-            'badge': 'Shop Floor Gemba',
-            'icon': 'fas fa-handshake-simple',
-            'title': 'CFT Attendance & Shift Review',
-            'desc': 'Records daily attendance across Production, Quality, Maintenance, and Tooling. Enforces shift sign-offs directly at the physical Red Bin.',
-            'metric': 'Zero Missed Stand-ups'
-        },
-        {
-            'id': 'investigation',
-            'num': '3',
-            'name': 'The Investigation',
-            'badge': 'Root Cause Engine',
-            'icon': 'fas fa-brain',
-            'title': 'Structured Two-Track 5-Why',
-            'desc': 'Interactive diagnostic tree separating Occurrence Why from Escape Why to uncover the true machine, tooling, and sensor gaps.',
-            'metric': 'Eliminates Recurrence'
-        },
-        {
-            'id': 'action',
-            'num': '4',
-            'name': 'The Action List',
-            'badge': 'CAPA Accountability',
-            'icon': 'fas fa-list-check',
-            'title': 'Countermeasure & SLA Tracker',
-            'desc': 'Real-time action item Kanban board with single-owner accountability, target deadlines, and automated overdue alerts to plant managers.',
-            'metric': 'Strict SLA Enforcement'
-        },
-        {
-            'id': 'report',
-            'num': '5',
-            'name': 'The Report Card',
-            'badge': 'Executive Analytics',
-            'icon': 'fas fa-chart-pie',
-            'title': 'Pareto (80/20) & Scrap Cost Trends',
-            'desc': 'Executive dashboards showing top defect modes by 80/20 Pareto, Scrap Cost ($/₹) in Kg and Pcs, and shift-over-shift reduction trends.',
-            'metric': '45% Cost Reduction'
-        }
-    ]
-
-    cft_roles = [
-        {
-            'role': 'Production Operator / Supervisor',
-            'icon': 'fas fa-user-gear',
-            'color': '#3b82f6',
-            'duty': 'Explains what happened during the production run, shift anomalies, and operating conditions.'
-        },
-        {
-            'role': 'Quality Inspector',
-            'icon': 'fas fa-clipboard-check',
-            'color': '#10b981',
-            'duty': 'Explains which specification, tolerance, or dimensional boundary failed inspection.'
-        },
-        {
-            'role': 'Maintenance Engineer',
-            'icon': 'fas fa-wrench',
-            'color': '#f59e0b',
-            'duty': 'Checks equipment wear, hydraulic pressures, thermal cycles, and pneumatic drifts.'
-        },
-        {
-            'role': 'Process / Tooling Engineer',
-            'icon': 'fas fa-compass-drafting',
+            'title': 'Mobile Notification System',
+            'role': 'Noiseless & Mobile Alerts',
+            'icon': 'fas fa-mobile-screen-button',
             'color': '#8b5cf6',
-            'duty': 'Checks tooling clearances, cutter wear limits, drawing tolerances, and CAD/CAM models.'
+            'image': 'images/andon/mobile_notification.jpg',
+            'desc': 'Sends alerts directly to smartphones, tablets, or supervisor helmet earphones.'
         },
         {
-            'role': 'CFT Leader',
-            'icon': 'fas fa-award',
-            'color': '#ef4444',
-            'duty': 'Chairs the stand-up review, enforces 5-Why discipline, and assigns single-point CAPA owners.'
-        }
+            'num': '06',
+            'title': 'Reporting Dashboard',
+            'role': 'Historical Analytics',
+            'icon': 'fas fa-chart-pie',
+            'color': '#0f172a',
+            'image': 'images/andon/reporting_dashboard.jpg',
+            'desc': 'Stores historical event data for performance analysis and continuous improvement.'
+        },
     ]
 
-    comparison_rows = [
+    process_steps = [
+        {'step': '01', 'title': 'Normal Operation', 'icon': 'fas fa-play-circle', 'color': '#10b981', 'desc': 'Gangway LCDs rotate Plan vs. Actual & KPIs.'},
+        {'step': '02', 'title': 'Abnormality Occurs', 'icon': 'fas fa-circle-exclamation', 'color': '#06b6d4', 'desc': 'Operator detects line or station deviation.'},
+        {'step': '03', 'title': 'Andon Triggered', 'icon': 'fas fa-hand-pointer', 'color': '#f97316', 'desc': 'Operator presses station Andon push button.'},
+        {'step': '04', 'title': 'Visual Beacon Active', 'icon': 'fas fa-lightbulb', 'color': '#ef4444', 'desc': 'Red revolving light pinpoints exact station.'},
+        {'step': '05', 'title': 'Noiseless Alert', 'icon': 'fas fa-headphones', 'color': '#0284c7', 'desc': 'Helmet earphone delivers Line & Station ID.'},
+        {'step': '06', 'title': 'Gangway LCD Escalation', 'icon': 'fas fa-tv', 'color': '#6366f1', 'desc': 'Start & End LCDs flash red ALERT screen.'},
+        {'step': '07', 'title': 'Resolve & Contain', 'icon': 'fas fa-wrench', 'color': '#8b5cf6', 'desc': 'Supervisor resolves root cause at station.'},
+        {'step': '08', 'title': 'Reset & Normalize', 'icon': 'fas fa-rotate-left', 'color': '#059669', 'desc': 'Button reset; beacon OFF & LCDs resume.'},
+    ]
+
+    lcd_idle_items = [
+        {'icon': 'fas fa-chart-bar', 'label': 'Production Plan vs. Actual'},
+        {'icon': 'fas fa-clock', 'label': 'Hourly Production Status'},
+        {'icon': 'fas fa-bullseye', 'label': 'Target Achievement %'},
+        {'icon': 'fas fa-shield-halved', 'label': 'Safety Messages'},
+        {'icon': 'fas fa-check-double', 'label': 'Quality Alerts'},
+        {'icon': 'fas fa-book-open', 'label': 'Standard Work Instructions'},
+    ]
+
+    i40_capabilities = [
         {
-            'aspect': 'Defect Logging & Route Cards',
-            'paper': 'Paper defect slips get lost, oil-stained, or damaged on the shop floor.',
-            'digital': 'All route cards and scrap entries are logged digitally via barcode/tablet and permanently stored.'
+            'title': 'Cable-Free Installation',
+            'icon': 'fas fa-wifi',
+            'tag': 'RF / Wi-Fi',
+            'desc': 'Wireless communication eliminates complex wiring and reduces installation time.',
+            'items': [],
         },
         {
-            'aspect': 'Daily Review Stand-Up',
-            'paper': 'CFT members skip or arrive late; no physical record or proof of review attendance.',
-            'digital': 'Digital biometric/PIN shift attendance tracks Operator, Maintenance, Quality & CFT Leader.'
+            'title': 'Real-Time Alerts',
+            'icon': 'fas fa-bolt',
+            'tag': 'Instant Signal',
+            'desc': 'Production issues are communicated instantly across the factory.',
+            'items': [],
         },
         {
-            'aspect': 'Root Cause Discipline',
-            'paper': 'Superficial excuses written on whiteboards ("Operator error") without depth.',
-            'digital': 'Enforced Two-Track 5-Why (Occurrence + Escape) with photo and sensor validation.'
+            'title': 'Automatic Escalation',
+            'icon': 'fas fa-arrow-up-right-dots',
+            'tag': 'SLA Timer',
+            'desc': 'Alerts are automatically forwarded if initial responses exceed predefined limits.',
+            'items': [],
         },
         {
-            'aspect': 'Countermeasure & CAPA SLA',
-            'paper': 'Actions written on whiteboards and forgotten until customer audits.',
-            'digital': 'Automated workflow with single ownership, SLA countdown timers, and overdue escalation alerts.'
+            'title': 'Mobile Notifications',
+            'icon': 'fas fa-mobile-screen-button',
+            'tag': 'Anywhere Access',
+            'desc': 'Maintenance personnel receive alerts wherever they are within the facility.',
+            'items': [],
         },
         {
-            'aspect': 'Scrap Cost Visibility',
-            'paper': 'End-of-month manual Excel reconciliations with high latency and inaccurate scrap totals.',
-            'digital': 'Instant real-time 80/20 Pareto charts, scrap cost by $/₹/Kg/Pcs, and shift trend heatmaps.'
+            'title': 'Machine Integration',
+            'icon': 'fas fa-plug',
+            'tag': 'Industry 4.0',
+            'desc': 'Supports direct communication with:',
+            'items': ['PLCs', 'Sensors', 'SCADA', 'MES', 'ERP', 'Production monitoring software'],
         },
         {
-            'aspect': 'Sister Line Recurrence (Yokoten)',
-            'paper': 'Same defect repeats across shifts and sister machines because fixes are isolated.',
-            'digital': 'Quality Flash Reports and Yokoten push broadcast certified countermeasures plant-wide.'
-        }
+            'title': 'Multi-Line Monitoring',
+            'icon': 'fas fa-layer-group',
+            'tag': 'Central Dashboard',
+            'desc': 'Monitor multiple production lines from a centralized dashboard.',
+            'items': [],
+        },
+        {
+            'title': 'Cloud Connectivity',
+            'icon': 'fas fa-cloud',
+            'tag': 'Remote Visibility',
+            'desc': 'Remote managers can monitor production alerts from any location.',
+            'items': [],
+        },
+        {
+            'title': 'Historical Reporting',
+            'icon': 'fas fa-chart-line',
+            'tag': 'Analytics',
+            'desc': 'Generate reports on:',
+            'items': ['Downtime', 'Response time', 'Alert frequency', 'Maintenance performance', 'Production interruptions'],
+        },
+    ]
+
+    benefits = [
+        {'icon': 'fas fa-chart-line', 'title': 'Improved Productivity', 'desc': 'Production interruptions are resolved more quickly, increasing equipment availability.'},
+        {'icon': 'fas fa-eye', 'title': 'Higher Visibility', 'desc': 'Real-time station status, gangway LCDs, and alerts provide clear floor-wide visibility.'},
+        {'icon': 'fas fa-bolt', 'title': 'Faster Installation', 'desc': 'Wireless deployment significantly reduces installation time compared to wired systems.'},
+        {'icon': 'fas fa-clock', 'title': 'Reduced Downtime', 'desc': 'Immediate alerts enable maintenance teams to respond faster.'},
+        {'icon': 'fas fa-up-down-left-right', 'title': 'Greater Flexibility', 'desc': 'Production lines can be expanded or reconfigured without major electrical modifications.'},
+        {'icon': 'fas fa-comments', 'title': 'Better Communication', 'desc': 'Real-time notifications eliminate delays between operators and support teams.'},
+        {'icon': 'fas fa-expand-arrows-alt', 'title': 'Increased Scalability', 'desc': 'New machines and production lines can easily be added to the system.'},
+        {'icon': 'fas fa-industry', 'title': 'Enhanced Smart Factory Readiness', 'desc': 'Wireless communication supports Industry 4.0 and digital transformation initiatives.'},
+    ]
+
+    wired_vs_wireless = [
+        {
+            'metric': 'Installation & Wiring',
+            'wired': 'Trenching, cable trays, and electrical contractors',
+            'wireless': 'Zero-wiring plug-and-play retrofit'
+        },
+        {
+            'metric': 'Layout Agility',
+            'wired': 'Rigid; requires rewiring on line reconfiguration',
+            'wireless': 'Instant relocation for cellular/lean lines'
+        },
+        {
+            'metric': 'Connectivity',
+            'wired': 'Hardwired Ethernet / multi-core / serial',
+            'wireless': 'RF (150-500 m), Wi-Fi, BLE'
+        },
+        {
+            'metric': 'Escalation & Telemetry',
+            'wired': 'Local tower light / buzzer only',
+            'wireless': 'Helmet earphone, gangway LCD, mobile & MTTA/MTTR logs'
+        },
+        {
+            'metric': 'Scalability & ROI',
+            'wired': 'High upfront CapEx per added station',
+            'wireless': 'Rapid ROI; add nodes in minutes without downtime'
+        },
+    ]
+
+    rollout_steps = [
+        {
+            'num': '01',
+            'title': 'Site & Signal Survey',
+            'desc': 'Map weld-bay barriers and place RF/Wi-Fi gateways to eliminate dead zones.'
+        },
+        {
+            'num': '02',
+            'title': 'Hybrid Legacy Retrofit',
+            'desc': 'Bridge existing PLCs and machines using wireless call nodes and IoT modules.'
+        },
+        {
+            'num': '03',
+            'title': 'Escalation SLA Rules',
+            'desc': 'Configure timer-based escalation from floor supervisor to plant leadership.'
+        },
+        {
+            'num': '04',
+            'title': 'Kaizen & TPM Onboarding',
+            'desc': 'Train operators on single-touch call/reset and feed logs into OEE reviews.'
+        },
+    ]
+
+    tower_colors = [
+        {'color': '#10b981', 'name': 'Green', 'meaning': 'Normal Operation'},
+        {'color': '#eab308', 'name': 'Yellow', 'meaning': 'Warning / Attention'},
+        {'color': '#dc2626', 'name': 'Red', 'meaning': 'Machine Fault / Stop'},
+        {'color': '#2563eb', 'name': 'Blue', 'meaning': 'Material Request'},
+        {'color': '#94a3b8', 'name': 'White', 'meaning': 'Operator Assistance'},
+    ]
+
+    industries = [
+        {'icon': 'fas fa-car', 'name': 'Automotive', 'focus': 'Assembly lines & equipment faults'},
+        {'icon': 'fas fa-microchip', 'name': 'Electronics', 'focus': 'Line stops & quality defects'},
+        {'icon': 'fas fa-box-open', 'name': 'Packaging', 'focus': 'Line throughput & jam alerts'},
+        {'icon': 'fas fa-capsules', 'name': 'Pharmaceuticals', 'focus': 'Batch compliance & monitoring'},
+        {'icon': 'fas fa-utensils', 'name': 'Food & Beverage', 'focus': 'Filling & packaging alerts'},
+        {'icon': 'fas fa-cubes', 'name': 'Injection Molding', 'focus': 'Cycle delays & press faults'},
+        {'icon': 'fas fa-shirt', 'name': 'Textiles', 'focus': 'Weaving, knitting & spinning'},
+        {'icon': 'fas fa-warehouse', 'name': 'Logistics & WMS', 'focus': 'Material call & dock movement'},
+    ]
+
+    challenges_mitigated = [
+        {'title': 'Signal Coverage', 'desc': 'RF/Wi-Fi gateway placement eliminates large-plant dead zones.'},
+        {'title': 'Network Security', 'desc': 'Encrypted industrial wireless links with device authentication.'},
+        {'title': 'Legacy Equipment', 'desc': 'Retrofit IoT modules bridge older machines without PLC replacement.'},
+        {'title': 'Operator Adoption', 'desc': 'Single-touch workflow & concise training drive floor acceptance.'},
+    ]
+
+    future_trends = [
+        {'icon': 'fas fa-brain', 'title': 'AI Pattern Analysis', 'desc': 'Recommends preventive actions from alert history.'},
+        {'icon': 'fas fa-wave-square', 'title': 'Predictive Maintenance', 'desc': 'Detects anomalies before breakdowns occur.'},
+        {'icon': 'fas fa-server', 'title': 'Edge Computing', 'desc': 'Processes local alerts with sub-second latency.'},
+        {'icon': 'fas fa-cubes-stacked', 'title': 'Digital Twins', 'desc': 'Mirrors live station states in virtual factory models.'},
+        {'icon': 'fas fa-signal', 'title': '5G Connectivity', 'desc': 'Ultra-low latency wireless across dense shop floors.'},
+    ]
+
+    how_it_works = [
+        {
+            'num': '1',
+            'step': 'Step 1',
+            'title': 'Issue Detection',
+            'icon': 'fas fa-triangle-exclamation',
+            'color': '#dc2626',
+            'subtitle': 'Production issues are detected through:',
+            'tech_detail': '24V PLC dry-contact, push-button, or IIoT sensor event debounced in < 50 ms with Station & Line ID.',
+            'items': [
+                'Operator call buttons',
+                'PLCs',
+                'Industrial IoT sensors',
+                'Machine controllers',
+                'Vision inspection systems',
+                'Safety devices',
+            ],
+        },
+        {
+            'num': '2',
+            'step': 'Step 2',
+            'title': 'Wireless Signal Transmission',
+            'icon': 'fas fa-wifi',
+            'color': '#0284c7',
+            'subtitle': 'Transmitted via secure wireless protocols:',
+            'tech_detail': 'Encrypted RF (150-500 m), BLE, or industrial Wi-Fi with ACK retry.',
+            'items': [
+                'Wi-Fi',
+                'Radio Frequency (RF)',
+                'Bluetooth Low Energy (BLE)',
+                'Industrial wireless protocols',
+            ],
+        },
+        {
+            'num': '3',
+            'step': 'Step 3',
+            'title': 'Alert Distribution',
+            'icon': 'fas fa-bell',
+            'color': '#f59e0b',
+            'subtitle': 'Immediate multi-channel notifications to:',
+            'tech_detail': 'Parallel dispatch to tower lights, Digital Andon boards, helmet earphones, and mobile devices.',
+            'items': [
+                'Tower lights',
+                'Digital Andon boards',
+                'Mobile devices',
+                'Maintenance teams',
+                'Supervisors',
+                'Production managers',
+            ],
+        },
+        {
+            'num': '4',
+            'step': 'Step 4',
+            'title': 'Escalation',
+            'icon': 'fas fa-arrow-up-right-dots',
+            'color': '#8b5cf6',
+            'subtitle': 'Time-bound SLA enforcement:',
+            'tech_detail': 'Automated SLA watchdog timers escalate unresolved alerts to higher-level personnel.',
+            'items': [
+                'Automated escalation rules',
+                'Predefined response timer',
+                'Notifies higher-level personnel if unresolved',
+            ],
+        },
+        {
+            'num': '5',
+            'step': 'Step 5',
+            'title': 'Reporting',
+            'icon': 'fas fa-chart-column',
+            'color': '#10b981',
+            'subtitle': 'Every event recorded for analysis:',
+            'tech_detail': 'Timestamps press, acknowledge, and reset events for MTTA, MTTR, root-cause Pareto, and OEE.',
+            'items': [
+                'Alert type',
+                'Response time',
+                'Resolution time',
+                'Machine affected',
+                'Root cause',
+                'Downtime duration',
+            ],
+        },
     ]
 
     context = {
-        'title': 'Red Bin Platform™ | Zero Defect Escapes with Closed-Loop Scrap Intelligence',
-        'redbin_product': redbin_product,
-        'four_m_product': four_m_product,
+        'title': 'Smart Andon System | Noiseless Wireless Andon & Industry 4.0 Escalation',
         'products': PRODUCTS_CATALOG,
         'other_products': other_products,
-        'pillars': pillars,
-        'modules': modules,
-        'cft_roles': cft_roles,
-        'advantages': RED_BIN_ADVANTAGES,
-        'comparison_rows': comparison_rows,
+        'andon_components': andon_components,
+        'how_it_works': how_it_works,
+        'process_steps': process_steps,
+        'lcd_idle_items': lcd_idle_items,
+        'i40_capabilities': i40_capabilities,
+        'benefits': benefits,
+        'wired_vs_wireless': wired_vs_wireless,
+        'rollout_steps': rollout_steps,
+        'tower_colors': tower_colors,
+        'industries': industries,
+        'challenges_mitigated': challenges_mitigated,
+        'future_trends': future_trends,
     }
     return render(request, 'home.html', context)
 
@@ -1417,10 +1550,10 @@ def wms_detail(request):
                     print(f"Demo notification email error: {e}")
 
                 messages.success(request, f"Thank you, {name}! Your WMS live demo request for {date} ({slots_str}) has been scheduled. Our team will contact you shortly.")
-                return redirect(f"{reverse('red_bin_app:wms_detail')}#book-demo")
+                return redirect(f"{reverse('smart_anton_app:wms_detail')}#book-demo")
             else:
                 messages.error(request, "Please fill in all required fields (Name, Email, Date).")
-                return redirect(f"{reverse('red_bin_app:wms_detail')}#book-demo")
+                return redirect(f"{reverse('smart_anton_app:wms_detail')}#book-demo")
 
         elif form_type == 'contact':
             subject_input = request.POST.get('subject', 'WMS Contact Inquiry')
@@ -1456,10 +1589,10 @@ def wms_detail(request):
                     print(f"Inquiry email error: {e}")
 
                 messages.success(request, f"Thank you, {name}! Your message has been received. Our warehouse logistics team will get back to you promptly.")
-                return redirect(f"{reverse('red_bin_app:wms_detail')}#contact")
+                return redirect(f"{reverse('smart_anton_app:wms_detail')}#contact")
             else:
                 messages.error(request, "Please fill in all required fields.")
-                return redirect(f"{reverse('red_bin_app:wms_detail')}#contact")
+                return redirect(f"{reverse('smart_anton_app:wms_detail')}#contact")
 
     product = get_product_by_slug('wms')
     context = {
@@ -1482,15 +1615,15 @@ def product_detail(request, slug):
     Otherwise, it renders the branded product_single.html showcase template.
     """
     if slug in ('redbin', 'red-bin', 'red_bin'):
-        return redirect('red_bin_app:redbin_detail')
+        return redirect('smart_anton_app:redbin_detail')
     if slug == '4m':
-        return redirect('red_bin_app:four_m_detail')
+        return redirect('smart_anton_app:four_m_detail')
     if slug in ('dojo-2-0', 'dojo', 'dojo2'):
-        return redirect('red_bin_app:dojo_detail')
+        return redirect('smart_anton_app:dojo_detail')
     if slug in ('crm', 'marketing-crm', 'sales-crm'):
-        return redirect('red_bin_app:crm_detail')
+        return redirect('smart_anton_app:crm_detail')
     if slug in ('wms', 'warehouse', 'warehouse-management'):
-        return redirect('red_bin_app:wms_detail')
+        return redirect('smart_anton_app:wms_detail')
 
     product = get_product_by_slug(slug)
     if not product:
@@ -1558,7 +1691,7 @@ def contact_view(request):
             except Exception as e:
                 messages.error(request, f"Message saved, but email not sent: {e}")
 
-            return redirect('red_bin_app:contact')
+            return redirect('smart_anton_app:contact')
         else:
             messages.error(request, "Please fill in all required fields.")
 

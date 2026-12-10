@@ -3,1216 +3,1987 @@
 
 {% block content %}
 <style>
-/* ==================== RED BIN HERO & THEME ==================== */
 :root {
-    --rb-crimson: #dc2626;
-    --rb-crimson-dark: #991b1b;
-    --rb-crimson-light: #fee2e2;
-    --rb-amber: #f59e0b;
-    --rb-emerald: #10b981;
-    --rb-purple: #8b5cf6;
-    --rb-blue: #0284c7;
-    --rb-slate-900: #0f172a;
-    --rb-slate-800: #1e293b;
-    --rb-slate-600: #475569;
-    --rb-slate-100: #f1f5f9;
+    --sa-navy: #0f172a;
+    --sa-slate: #1e293b;
+    --sa-muted: #475569;
+    --sa-border: #e2e8f0;
+    --sa-red: #dc2626;
+    --sa-red-dark: #991b1b;
+    --sa-green: #10b981;
+    --sa-blue: #0284c7;
+    --sa-amber: #f59e0b;
 }
 
-.rb-hero {
-    position: relative;
-    padding: clamp(140px, 11vw, 175px) 0 clamp(60px, 6vw, 90px);
-    overflow: hidden;
-    background: 
-        radial-gradient(ellipse 80% 60% at 5% 10%, rgba(239, 68, 68, 0.22), transparent 55%),
-        radial-gradient(ellipse 70% 50% at 85% 20%, rgba(245, 158, 11, 0.20), transparent 55%),
-        radial-gradient(ellipse 65% 55% at 20% 85%, rgba(139, 92, 246, 0.16), transparent 55%),
-        linear-gradient(180deg, #fff5f5 0%, #ffffff 60%, #f8fafc 100%);
+.sa-section {
+    padding: clamp(48px, 6vw, 80px) 0;
 }
 
-.rb-container {
-    max-width: 1360px;
+.sa-container {
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 0 clamp(16px, 3.5vw, 40px);
+    padding: 0 clamp(16px, 3.5vw, 36px);
 }
 
-.rb-hero-grid {
+/* Hero */
+.sa-hero {
+    padding: clamp(136px, 11vw, 168px) 0 clamp(36px, 4vw, 56px);
+    background:
+        radial-gradient(ellipse 65% 50% at 8% 15%, rgba(13, 148, 136, 0.08), transparent 55%),
+        radial-gradient(ellipse 60% 45% at 92% 18%, rgba(245, 158, 11, 0.1), transparent 55%),
+        linear-gradient(180deg, #f8fafc 0%, #ffffff 78%);
+}
+
+.sa-hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.25rem);
     align-items: center;
-    gap: clamp(2rem, 4vw, 4rem);
 }
 
-.rb-pill-badge {
+.sa-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #ffffff;
-    border: 1px solid rgba(220, 38, 38, 0.35);
-    color: #b91c1c;
-    padding: 7px 18px;
-    border-radius: 30px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.12);
-}
-
-.rb-pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #dc2626;
-    animation: rbPulse 1.8s infinite;
-}
-
-@keyframes rbPulse {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
-    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-}
-
-.rb-hero-title {
-    font-size: clamp(2.4rem, 3.7vw, 3.8rem);
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    color: #92400e;
+    font-size: 0.84rem;
     font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 1rem;
-    color: #0f172a;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.14);
+}
+
+.sa-hero h1 {
+    font-size: clamp(2.15rem, 4vw, 3.3rem);
+    font-weight: 900;
+    line-height: 1.12;
+    color: var(--sa-navy);
     letter-spacing: -0.02em;
+    margin-bottom: 0.9rem;
 }
 
-.rb-gradient-text {
-    background: linear-gradient(135deg, #b91c1c 0%, #dc2626 40%, #ea580c 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+.sa-hero-lead {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--sa-muted);
+    margin-bottom: 1.4rem;
+    max-width: 56ch;
 }
 
-.rb-hero-sub {
-    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
-    font-weight: 700;
-    color: #991b1b;
-    line-height: 1.4;
-    margin-bottom: 1rem;
-    font-style: italic;
-}
-
-.rb-hero-desc {
-    font-size: clamp(0.96rem, 1.1vw, 1.08rem);
-    line-height: 1.65;
-    color: #475569;
-    margin-bottom: 1.85rem;
-    max-width: 620px;
-}
-
-.rb-key-metrics {
+.sa-hero-kpis {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 2rem;
-    padding: 16px 20px;
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(220, 38, 38, 0.15);
-    border-radius: 16px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 1.6rem;
 }
 
-.rb-metric-item {
-    display: flex;
-    flex-direction: column;
+@media (max-width: 640px) {
+    .sa-hero-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.rb-metric-val {
-    font-size: 1.6rem;
+.sa-kpi-chip {
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 1px solid var(--sa-border);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.sa-kpi-chip i {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.sa-kpi-chip strong {
+    display: block;
+    font-size: 0.88rem;
     font-weight: 800;
-    color: #991b1b;
-    line-height: 1.1;
+    color: var(--sa-navy);
+    line-height: 1.25;
 }
 
-.rb-metric-lbl {
-    font-size: 0.8rem;
+.sa-kpi-chip span {
+    font-size: 0.72rem;
+    color: var(--sa-muted);
     font-weight: 600;
-    color: #64748b;
-    margin-top: 3px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    display: block;
+    margin-top: 2px;
 }
 
-.rb-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-.rb-btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    color: #ffffff !important;
-    font-weight: 700;
-    font-size: 1rem;
-    padding: 13px 26px;
-    border-radius: 12px;
-    text-decoration: none;
-    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35);
-    transition: all 0.25s ease;
-}
-
-.rb-btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
-    color: #ffffff !important;
-}
-
-.rb-btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    background: #ffffff;
-    color: #1e293b !important;
-    font-weight: 700;
-    font-size: 1rem;
-    padding: 13px 24px;
-    border-radius: 12px;
-    text-decoration: none;
-    border: 1.5px solid #cbd5e1;
-    transition: all 0.25s ease;
-}
-
-.rb-btn-secondary:hover {
-    border-color: #dc2626;
-    color: #dc2626 !important;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-}
-
-/* ==================== HERO RIGHT: 5 PILLARS INFOGRAPHIC ==================== */
-.rb-hero-infographic-card {
-    background: #ffffff;
-    border-radius: 20px;
-    border: 1px solid rgba(220, 38, 38, 0.2);
-    box-shadow: 0 16px 40px -10px rgba(220, 38, 38, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.04);
-    overflow: hidden;
+.sa-hero-frame-wrap {
+    position: relative;
     padding: 10px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.rb-hero-infographic-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 22px 48px -10px rgba(220, 38, 38, 0.24);
+.sa-hero-frame {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.14);
 }
 
-.rb-hero-infographic-img {
+.sa-hero-frame img {
     width: 100%;
     height: auto;
-    border-radius: 12px;
     display: block;
-    object-fit: cover;
 }
 
-/* ==================== HERO RIGHT: GEMBA SIMULATOR CARD ==================== */
-.gemba-simulator-card {
-    background: #ffffff;
-    border-radius: 20px;
-    border: 1px solid rgba(220, 38, 38, 0.2);
-    box-shadow: 0 16px 40px -10px rgba(220, 38, 38, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
+.sa-hero-accent-tl {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 68px;
+    height: 18px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    border-radius: 999px;
+    transform: rotate(-18deg);
+    z-index: 2;
+}
+
+.sa-hero-accent-br {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 90px;
+    height: 22px;
+    background: linear-gradient(135deg, #0d9488, #f59e0b);
+    border-radius: 999px;
+    transform: rotate(-14deg);
+    z-index: 2;
+}
+
+.sa-hero-benefits-bar {
+    margin-top: 32px;
+    background: #0b253c;
+    border-radius: 16px;
     overflow: hidden;
-}
-
-.gemba-card-header {
-    background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
-    color: #ffffff;
-    padding: 18px 24px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
 }
 
-.gemba-card-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin: 0;
+.sa-hero-benefits-badge {
+    background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+    color: #0f172a;
+    padding: 15px 26px;
     display: flex;
     align-items: center;
     gap: 10px;
+    font-weight: 900;
+    font-size: 0.98rem;
+    flex-shrink: 0;
 }
 
-.gemba-tag-pill {
-    background: rgba(255, 255, 255, 0.2);
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-}
-
-.gemba-card-body {
-    padding: 22px 24px;
-}
-
-.gemba-defect-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 16px;
-    background: #fef2f2;
-    border-left: 4px solid #dc2626;
-    border-radius: 8px;
-    margin-bottom: 18px;
-}
-
-.gemba-defect-info h4 {
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: #991b1b;
-    margin: 0 0 2px 0;
-}
-
-.gemba-defect-info span {
-    font-size: 0.82rem;
-    color: #64748b;
-}
-
-.gemba-defect-qty {
-    text-align: right;
-}
-
-.gemba-defect-qty .qty-num {
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: #b91c1c;
-}
-
-.gemba-defect-qty .qty-lbl {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    color: #64748b;
-    display: block;
-}
-
-.cft-attendance-box {
-    margin-bottom: 20px;
-}
-
-.cft-attendance-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 10px;
-}
-
-.cft-chips {
+.sa-hero-benefits-items {
+    flex: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 20px;
+    align-items: center;
 }
 
-.cft-chip {
+.sa-hero-benefits-item {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 8px 10px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #334155;
-}
-
-.cft-chip.present i {
-    color: #10b981;
-}
-
-.two-track-mini-preview {
-    background: #f1f5f9;
-    padding: 14px;
-    border-radius: 10px;
-    margin-bottom: 18px;
-}
-
-.mini-track-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.82rem;
-    margin-bottom: 6px;
-}
-
-.mini-track-row:last-child {
-    margin-bottom: 0;
-}
-
-.mini-track-label {
-    font-weight: 700;
-    color: #1e293b;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.mini-track-val {
-    font-weight: 600;
-    color: #dc2626;
-    background: #ffffff;
-    padding: 2px 8px;
-    border-radius: 6px;
-    font-size: 0.76rem;
-}
-
-.gemba-footer-action {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 14px;
-    border-top: 1px solid #e2e8f0;
-}
-
-.sla-badge {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #b45309;
-    font-size: 0.82rem;
+    gap: 9px;
+    color: #f8fafc;
+    font-size: 0.84rem;
     font-weight: 700;
 }
 
-/* ==================== SECTION 2: 5 PILLARS CYCLE ==================== */
-.section-rb-pillars {
-    padding: 90px 0;
-    background: #ffffff;
-    position: relative;
+.sa-hero-benefits-item i {
+    color: #facc15;
+    font-size: 1rem;
+    flex-shrink: 0;
 }
 
-.section-rb-header {
-    text-align: center;
-    max-width: 820px;
-    margin: 0 auto 60px;
+@media (max-width: 991px) {
+    .sa-hero-benefits-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.rb-section-pill {
+@media (max-width: 576px) {
+    .sa-hero-benefits-badge {
+        width: 100%;
+        justify-content: center;
+    }
+    .sa-hero-benefits-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sa-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sa-btn-primary {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #fee2e2;
-    color: #b91c1c;
-    padding: 6px 16px;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff !important;
+    padding: 13px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sa-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(2, 132, 199, 0.35);
+}
+
+.sa-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    color: var(--sa-navy) !important;
+    border: 1.5px solid var(--sa-border);
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sa-btn-secondary:hover {
+    border-color: var(--sa-blue);
+    transform: translateY(-2px);
+}
+
+/* Interactive Andon Simulator Panel */
+.sa-sim-card {
+    background: var(--sa-navy);
     border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin-bottom: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    padding: 22px;
+    color: #f8fafc;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+    border: 1px solid rgba(148, 163, 184, 0.2);
 }
 
-.rb-section-title {
-    font-size: clamp(2rem, 3.2vw, 3rem);
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.2;
-    margin-bottom: 16px;
-}
-
-.rb-section-desc {
-    font-size: 1.1rem;
-    color: #64748b;
-    line-height: 1.6;
-}
-
-/* 5 Pillars Timeline Flow */
-.pillars-flow-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 20px;
-    position: relative;
-}
-
-.pillar-flow-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 24px 20px;
-    position: relative;
-    transition: all 0.28s ease;
+.sa-sim-header {
     display: flex;
-    flex-direction: column;
-}
-
-.pillar-flow-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.08);
-    border-color: var(--pillar-color, #dc2626);
-}
-
-.pillar-card-num {
-    font-size: 2.2rem;
-    font-weight: 900;
-    opacity: 0.2;
-    line-height: 1;
-    margin-bottom: 12px;
-    color: var(--pillar-color, #dc2626);
-}
-
-.pillar-icon-box {
-    width: 52px;
-    height: 52px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    margin-bottom: 16px;
-    background: var(--pillar-bg, #fee2e2);
-    color: var(--pillar-color, #dc2626);
-}
-
-.pillar-flow-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 4px;
-}
-
-.pillar-flow-sub {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--pillar-color, #dc2626);
-    margin-bottom: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-}
-
-.pillar-flow-tagline {
-    font-size: 0.88rem;
-    color: #475569;
-    line-height: 1.5;
-    margin-bottom: 16px;
-    flex-grow: 1;
-}
-
-.pillar-deliverable-badge {
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #334155;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-/* ==================== SECTION 3: TWO-TRACK 5-WHY SHOWCASE ==================== */
-.section-5why {
-    padding: 90px 0;
-    background: #f8fafc;
-    border-top: 1px solid #e2e8f0;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.two-track-container {
-    background: #ffffff;
-    border-radius: 24px;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
-    padding: clamp(24px, 4vw, 44px);
-}
-
-.case-study-header {
-    border-bottom: 1px solid #f1f5f9;
-    padding-bottom: 24px;
-    margin-bottom: 32px;
-    display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
+    margin-bottom: 14px;
+    font-size: 0.82rem;
+    color: #94a3b8;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
-.case-study-title h3 {
-    font-size: 1.45rem;
+.sa-lcd-screen {
+    border-radius: 14px;
+    padding: 18px;
+    background: #064e3b;
+    border: 3px solid #10b981;
+    text-align: center;
+    transition: all 0.25s ease;
+    margin-bottom: 16px;
+}
+
+.sa-lcd-screen.alert-active {
+    background: #7f1d1d;
+    border-color: #ef4444;
+    animation: sa-fluctuate 1s infinite alternate;
+}
+
+@keyframes sa-fluctuate {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); background: #7f1d1d; }
+    100% { box-shadow: 0 0 28px 4px rgba(239, 68, 68, 0.65); background: #991b1b; }
+}
+
+.sa-lcd-line {
+    font-size: 0.78rem;
     font-weight: 800;
-    color: #0f172a;
-    margin: 0 0 4px 0;
+    letter-spacing: 0.08em;
+    color: #d1fae5;
+    margin-bottom: 6px;
 }
 
-.case-study-meta {
-    font-size: 0.9rem;
-    color: #64748b;
+.sa-lcd-screen.alert-active .sa-lcd-line {
+    color: #fecaca;
 }
 
-.two-track-grid {
+.sa-lcd-metrics {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    margin-bottom: 36px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 12px 0 8px;
 }
 
-.track-column {
-    background: #fafafa;
-    border-radius: 16px;
-    border: 1.5px solid #e2e8f0;
-    padding: 24px;
-    position: relative;
+.sa-lcd-metric {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--sa-navy);
+    border-radius: 8px;
+    padding: 8px 6px;
 }
 
-.track-column.occurrence {
-    border-top: 5px solid #ef4444;
+.sa-lcd-metric small {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--sa-muted);
 }
 
-.track-column.outflow {
-    border-top: 5px solid #8b5cf6;
+.sa-lcd-metric strong {
+    font-size: 1.35rem;
+    font-weight: 900;
 }
 
-.track-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid #e2e8f0;
+.sa-lcd-alert-box {
+    display: none;
+    padding: 10px 6px;
 }
 
-.track-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
+.sa-lcd-screen.alert-active .sa-lcd-normal-box {
+    display: none;
 }
 
-.occurrence .track-icon {
-    background: #fee2e2;
-    color: #dc2626;
+.sa-lcd-screen.alert-active .sa-lcd-alert-box {
+    display: block;
 }
 
-.outflow .track-icon {
-    background: #ede9fe;
-    color: #7c3aed;
+.sa-lcd-alert-title {
+    font-size: 1.7rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #ffffff;
 }
 
-.track-header h4 {
-    margin: 0;
+.sa-lcd-alert-station {
     font-size: 1.15rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #fef08a;
+    margin: 4px 0;
 }
 
-.track-header span {
-    font-size: 0.82rem;
-    color: #64748b;
-    display: block;
-}
-
-.why-steps-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.why-step-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 12px 16px;
-    position: relative;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-}
-
-.why-step-card.root-cause {
-    background: #fef2f2;
-    border: 1.5px solid #dc2626;
-}
-
-.outflow .why-step-card.root-cause {
-    background: #f5f3ff;
-    border: 1.5px solid #7c3aed;
-}
-
-.why-step-badge {
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: #dc2626;
-    letter-spacing: 0.04em;
-    margin-bottom: 3px;
-    display: block;
-}
-
-.outflow .why-step-badge {
-    color: #7c3aed;
-}
-
-.why-question {
-    font-size: 0.92rem;
+.sa-lcd-alert-sub {
+    font-size: 0.85rem;
     font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 4px;
+    color: #fee2e2;
 }
 
-.why-answer {
-    font-size: 0.88rem;
-    color: #475569;
-    line-height: 1.45;
-}
-
-.capa-action-footer {
-    background: #f1f5f9;
-    border-radius: 16px;
-    padding: 24px;
+.sa-station-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
-}
-
-.capa-box {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 16px;
-}
-
-.capa-box-tag {
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: #b91c1c;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.capa-box h5 {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin: 0 0 6px 0;
-}
-
-.capa-box p {
-    font-size: 0.84rem;
-    color: #475569;
-    margin: 0 0 8px 0;
-}
-
-.capa-box-owner {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #0284c7;
-}
-
-/* ==================== SECTION 4: 5 DIGITAL MODULES ==================== */
-.section-rb-modules {
-    padding: 90px 0;
-    background: #ffffff;
-}
-
-.modules-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 22px;
-}
-
-.module-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    padding: 28px 24px;
-    transition: all 0.28s ease;
-    display: flex;
-    flex-direction: column;
-}
-
-.module-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
-    border-color: #dc2626;
-}
-
-.module-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-}
-
-.module-icon-wrap {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
-    background: #fef2f2;
-    color: #dc2626;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-}
-
-.module-badge-pill {
-    background: #f1f5f9;
-    color: #334155;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 12px;
-}
-
-.module-name {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: #0f172a;
-    margin-bottom: 6px;
-}
-
-.module-title-sub {
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: #dc2626;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
     margin-bottom: 12px;
 }
 
-.module-desc {
-    font-size: 0.9rem;
-    color: #64748b;
-    line-height: 1.55;
-    margin-bottom: 20px;
-    flex-grow: 1;
-}
-
-.module-metric-pill {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    color: #15803d;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.82rem;
+.sa-station-btn {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 8px 4px;
+    font-size: 0.75rem;
     font-weight: 700;
+    cursor: pointer;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    transition: all 0.2s ease;
 }
 
-/* ==================== SECTION 5: PAPER VS DIGITAL MATRIX ==================== */
-.section-comparison {
-    padding: 90px 0;
-    background: #f8fafc;
+.sa-station-btn:hover {
+    border-color: #ef4444;
+    color: #ffffff;
 }
 
-.comparison-table-card {
-    background: #ffffff;
-    border-radius: 20px;
-    border: 1px solid #e2e8f0;
-    overflow: hidden;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+.sa-station-btn.active {
+    background: #991b1b;
+    border-color: #f87171;
+    color: #ffffff;
 }
 
-.table-comparison {
-    width: 100%;
-    border-collapse: collapse;
+.sa-beacon-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #475569;
+}
+
+.sa-station-btn.active .sa-beacon-dot {
+    background: #ef4444;
+    box-shadow: 0 0 10px #ef4444;
+}
+
+.sa-sim-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+}
+
+.sa-reset-btn {
+    background: #10b981;
+    color: #064e3b;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.sa-reset-btn:disabled {
+    background: #334155;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Section Headers */
+.sa-sec-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+}
+
+.sa-sec-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sa-blue);
+    margin-bottom: 0.5rem;
+}
+
+.sa-sec-head h2 {
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    font-weight: 900;
+    color: var(--sa-navy);
+    margin-bottom: 0.6rem;
+}
+
+.sa-sec-head p {
+    color: var(--sa-muted);
+    font-size: 1rem;
     margin: 0;
 }
 
-.table-comparison th {
-    padding: 20px 24px;
-    font-size: 1rem;
-    font-weight: 800;
-    text-align: left;
-    border-bottom: 2px solid #e2e8f0;
+/* Cards & Grids */
+.sa-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
 }
 
-.table-comparison th.col-feature {
-    width: 25%;
+.sa-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 992px) {
+    .sa-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .sa-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sa-comp-img-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f1f5f9;
+    margin-bottom: 14px;
+    border: 1px solid var(--sa-border);
+}
+
+.sa-comp-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.sa-card {
+    background: #ffffff;
+    border: 1px solid var(--sa-border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sa-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(2, 132, 199, 0.12);
+    border-color: rgba(2, 132, 199, 0.45);
+}
+
+.sa-card:hover .sa-icon-box {
+    transform: scale(1.08);
+}
+
+.sa-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+    transition: transform 0.25s ease;
+}
+
+/* Signal Flow Pipeline & Expandable Step Cards */
+.sa-signal-pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2rem;
+    padding: 16px 20px;
+    background: #ffffff;
+    border: 1px solid var(--sa-border);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+.sa-pipe-node {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     background: #f8fafc;
-    color: #1e293b;
+    border: 1.5px solid var(--sa-border);
+    border-radius: 999px;
+    padding: 6px 14px 6px 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--sa-navy);
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-.table-comparison th.col-paper {
-    width: 37.5%;
+.sa-pipe-node:hover,
+.sa-pipe-node.is-active {
+    border-color: var(--sa-blue);
+    background: #e0f2fe;
+    transform: translateY(-2px);
+}
+
+.sa-circle-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 900;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sa-signal-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--sa-blue);
+    font-size: 0.85rem;
+    padding: 0 4px;
+}
+
+.sa-signal-arrow i {
+    animation: sa-signal-pulse 1.4s infinite ease-in-out;
+}
+
+.sa-signal-arrow i:nth-child(2) {
+    animation-delay: 0.22s;
+}
+
+.sa-signal-arrow i:nth-child(3) {
+    animation-delay: 0.44s;
+}
+
+@keyframes sa-signal-pulse {
+    0%, 100% { opacity: 0.25; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(3px); }
+}
+
+.sa-how-card {
+    cursor: pointer;
+    position: relative;
+}
+
+.sa-how-card.is-expanded {
+    border-color: var(--sa-blue);
+    box-shadow: 0 16px 32px rgba(2, 132, 199, 0.14);
+}
+
+.sa-how-card.is-expanded .sa-circle-num {
+    transform: scale(1.1);
+}
+
+.sa-how-chevron {
+    margin-left: auto;
+    color: var(--sa-muted);
+    font-size: 0.82rem;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.sa-how-card.is-expanded .sa-how-chevron {
+    transform: rotate(180deg);
+    color: var(--sa-blue);
+}
+
+.sa-tech-drawer {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.25s ease;
+}
+
+.sa-how-card.is-expanded .sa-tech-drawer {
+    max-height: 180px;
+    opacity: 1;
+    margin-top: 12px;
+}
+
+.sa-tech-box {
+    background: #f0f9ff;
+    border-left: 3px solid var(--sa-blue);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--sa-slate);
+}
+
+.sa-card h3 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--sa-navy);
+    margin-bottom: 6px;
+}
+
+.sa-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--sa-muted);
+    margin: 0;
+}
+
+/* Process Flow - 8-Stage Stepped Staircase Progression */
+.sa-stair-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1120px;
+    height: 580px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid var(--sa-border);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+}
+
+.sa-stair-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sa-stair-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22);
+    z-index: 3;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+}
+
+.sa-stair-node:hover {
+    transform: translate(-50%, -50%) scale(1.12);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.3);
+}
+
+.sa-stair-callout {
+    position: absolute;
+    width: 195px;
+    z-index: 2;
+}
+
+.sa-stair-callout-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    background: #ffffff;
+    border: 1px solid var(--sa-border);
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+}
+
+.sa-stair-callout h3 {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--sa-navy);
+    margin: 0 0 3px;
+}
+
+.sa-stair-callout p {
+    font-size: 0.77rem;
+    line-height: 1.4;
+    color: var(--sa-muted);
+    margin: 0;
+}
+
+.sa-stair-mobile {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .sa-stair-stage {
+        display: none;
+    }
+    .sa-stair-mobile {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+    }
+    .sa-stair-m-card {
+        background: #f8fafc;
+        border: 1px solid var(--sa-border);
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .sa-stair-m-badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 3px solid #ffffff;
+        color: #ffffff;
+        font-size: 0.85rem;
+        font-weight: 900;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+    }
+}
+
+/* Dual LCD Behavior */
+.sa-mode-switcher {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.sa-mode-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    border: 1.5px solid;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.sa-mode-pill.is-idle {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #065f46;
+}
+
+.sa-mode-pill.is-alert {
     background: #fef2f2;
+    border-color: #fca5a5;
     color: #991b1b;
 }
 
-.table-comparison th.col-digital {
-    width: 37.5%;
-    background: #f0fdf4;
-    color: #166534;
-}
-
-.table-comparison td {
-    padding: 18px 24px;
-    font-size: 0.92rem;
-    line-height: 1.55;
-    border-bottom: 1px solid #f1f5f9;
-    vertical-align: middle;
-}
-
-.table-comparison tr:last-child td {
-    border-bottom: none;
-}
-
-.td-feature {
-    font-weight: 700;
-    color: #0f172a;
-    background: #fafafa;
-}
-
-.td-paper {
-    color: #64748b;
+.sa-mode-swap {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
     background: #ffffff;
+    border: 1px solid var(--sa-border);
+    color: var(--sa-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.07);
 }
 
-.td-paper i {
-    color: #ef4444;
-    margin-right: 8px;
-}
-
-.td-digital {
-    color: #0f172a;
-    font-weight: 600;
-    background: #ffffff;
-}
-
-.td-digital i {
-    color: #10b981;
-    margin-right: 8px;
-}
-
-/* ==================== KEY ADVANTAGES SECTION ==================== */
-.section-rb-advantages {
-    padding: 90px 0;
-    background: #f8fafc;
-    border-top: 1px solid #e2e8f0;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.adv-grid {
+.sa-mode-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
 }
 
-.adv-card {
+@media (max-width: 991px) {
+    .sa-mode-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sa-mode-card {
+    border-radius: 20px;
+    padding: 24px;
+    border: 1.5px solid var(--sa-border);
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    padding: 28px 24px;
-    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+}
+
+.sa-mode-card.is-idle-panel {
+    border-color: #a7f3d0;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 28%);
+}
+
+.sa-mode-card.is-alert-panel {
+    border-color: #fecaca;
+    background: linear-gradient(180deg, #fef2f2 0%, #ffffff 28%);
+}
+
+.sa-kpi-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+    .sa-kpi-mini-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.sa-kpi-mini {
+    background: #ffffff;
+    border: 1px solid var(--sa-border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+}
+
+.sa-kpi-mini-head {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--sa-muted);
+    margin-bottom: 6px;
+    line-height: 1.25;
+}
+
+.sa-kpi-mini-head i {
+    color: #10b981;
+    font-size: 0.85rem;
+}
+
+.sa-mini-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 22px;
+}
+
+.sa-mini-bars span {
+    flex: 1;
+    border-radius: 2px;
+    background: #6ee7b7;
+}
+
+.sa-alert-lcd-mockup {
     position: relative;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    margin-top: 16px;
+    border-radius: 16px;
+    padding: 18px 20px;
+    color: #ffffff;
+    background: radial-gradient(circle at 30% 45%, #b91c1c 0%, #7f1d1d 70%, #450a0a 100%);
+    border: 4px solid #dc2626;
+    box-shadow: 0 12px 30px rgba(185, 28, 28, 0.35);
+    overflow: hidden;
+    animation: sa-lcd-pulse 1.5s infinite alternate ease-in-out;
 }
 
-.adv-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+@keyframes sa-lcd-pulse {
+    0% { box-shadow: 0 10px 24px rgba(185, 28, 28, 0.28); }
+    100% { box-shadow: 0 14px 36px rgba(239, 68, 68, 0.52); }
 }
 
-.adv-card-header {
+.sa-alert-lcd-mockup::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 8px;
+    background: repeating-linear-gradient(-45deg, #ef4444 0 10px, #7f1d1d 10px 20px);
+}
+
+.sa-mode-flow-bar {
+    margin-top: 22px;
+    background: #ffffff;
+    border: 1px solid var(--sa-border);
+    border-radius: 16px;
+    padding: 14px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 14px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
 }
 
-.adv-icon-box {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+.sa-mode-flow-step {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 1.35rem;
+    gap: 10px;
 }
 
-.adv-badge {
+.sa-mode-flow-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.74rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.adv-card h3 {
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.3;
-    margin: 0 0 8px 0;
-}
-
-.adv-card .adv-tagline {
-    font-size: 0.88rem;
-    color: #64748b;
-    line-height: 1.5;
-    margin-bottom: 18px;
-}
-
-.adv-points-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px dashed #e2e8f0;
-}
-
-.adv-point-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 0.86rem;
-    color: #334155;
-    line-height: 1.45;
-}
-
-.adv-point-item i {
-    margin-top: 3px;
-    font-size: 0.85rem;
+    justify-content: center;
+    font-size: 0.92rem;
     flex-shrink: 0;
 }
 
-/* ==================== SECTION 6: CFT GEMBA STAND-UP ROLES ==================== */
-.section-cft {
-    padding: 90px 0;
-    background: #ffffff;
-}
-
-.cft-roles-grid {
+/* Key Features Hub-and-Spoke Layout */
+.sa-hub-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: minmax(0, 1fr) 270px minmax(0, 1fr);
     gap: 20px;
+    align-items: center;
+    position: relative;
 }
 
-.cft-role-card {
+.sa-hub-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+.sa-hub-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--sa-border);
     border-radius: 16px;
-    padding: 24px 20px;
-    transition: all 0.25s ease;
-    border-top: 4px solid var(--role-color, #dc2626);
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.cft-role-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+.sa-hub-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(2, 132, 199, 0.12);
+    border-color: rgba(2, 132, 199, 0.45);
 }
 
-.cft-role-icon {
+.sa-hub-icon {
     width: 48px;
     height: 48px;
-    border-radius: 12px;
-    background: #f8fafc;
-    color: var(--role-color, #dc2626);
+    border-radius: 13px;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+}
+
+.sa-hub-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.sa-hub-center {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3rem;
-    margin-bottom: 16px;
+    min-height: 420px;
 }
 
-.cft-role-title {
-    font-size: 1.05rem;
+.sa-hub-svg {
+    position: absolute;
+    inset: -10px -36px;
+    width: calc(100% + 72px);
+    height: calc(100% + 20px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sa-hub-circle {
+    position: relative;
+    z-index: 2;
+    width: 196px;
+    height: 196px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    border: 4px solid #bae6fd;
+    box-shadow: 0 0 0 14px rgba(14, 165, 233, 0.07), 0 16px 36px rgba(2, 132, 199, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+}
+
+.sa-hub-pill {
+    margin-top: 8px;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    font-size: 0.72rem;
     font-weight: 800;
-    color: #0f172a;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.sa-overall-bar {
+    margin-top: 28px;
+    background: #ffffff;
+    border: 1px solid var(--sa-border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+}
+
+.sa-overall-badge {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    padding: 16px 26px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.sa-overall-items {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px 20px;
+    align-items: center;
+}
+
+.sa-overall-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--sa-navy);
+}
+
+/* 5-Column How It Works Visual + Cards */
+.sa-how5-visual {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.sa-how5-stage {
+    background: #ffffff;
+    border: 1px solid var(--sa-border);
+    border-radius: 16px;
+    padding: 14px 10px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sa-how5-stage:hover,
+.sa-how5-stage.is-active {
+    transform: translateY(-3px);
+    border-color: var(--sa-blue);
+    box-shadow: 0 12px 24px rgba(2, 132, 199, 0.12);
+}
+
+.sa-how5-graphic {
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     margin-bottom: 8px;
 }
 
-.cft-role-duty {
-    font-size: 0.88rem;
-    color: #64748b;
-    line-height: 1.5;
-}
-
-/* ==================== SECTION 7: CONNECTED ECOSYSTEM ==================== */
-.section-ecosystem {
-    padding: 80px 0;
+.sa-how5-label {
+    display: inline-block;
     background: #f8fafc;
-    border-top: 1px solid #e2e8f0;
+    border: 1px solid var(--sa-border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--sa-navy);
+    line-height: 1.25;
 }
 
-.ecosystem-suite-grid {
+.sa-how5-label small {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--sa-muted);
+}
+
+.sa-how5-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
 }
 
-.suite-card {
+.sa-how5-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 20px;
-    text-decoration: none;
-    color: inherit;
-    transition: all 0.25s ease;
+    border: 1.5px solid var(--sa-border);
+    border-radius: 16px;
+    padding: 16px 14px;
+    cursor: pointer;
     display: flex;
-    align-items: center;
-    gap: 16px;
+    flex-direction: column;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.suite-card:hover {
+.sa-how5-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-    border-color: #0284c7;
-    color: inherit;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
 }
 
-.suite-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    display: flex;
+.sa-how5-pill {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 900;
+}
+
+.sa-how5-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid var(--sa-border);
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--sa-slate);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+}
+
+.sa-outcomes-items {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px 20px;
+    align-items: center;
+}
+
+@media (max-width: 1199px) {
+    .sa-how5-visual {
+        display: none;
+    }
+    .sa-how5-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sa-outcomes-items {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .sa-how5-grid,
+    .sa-outcomes-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 991px) {
+    .sa-hub-grid {
+        grid-template-columns: 1fr;
+    }
+    .sa-hub-center {
+        min-height: 220px;
+        order: -1;
+    }
+    .sa-hub-svg {
+        display: none;
+    }
+    .sa-overall-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .sa-overall-badge {
+        width: 100%;
+        justify-content: center;
+    }
+    .sa-overall-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Diagram Box */
+.sa-diagram-wrap {
+    background: #ffffff;
+    border: 1px solid var(--sa-border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+.sa-diagram-wrap img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+}
+
+.sa-note-banner {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    border-left: 4px solid var(--sa-blue);
+    font-size: 0.9rem;
+    color: var(--sa-slate);
+}
+
+/* Benefits & CTA */
+.sa-benefits-strip {
+    background: radial-gradient(ellipse 80% 70% at 85% 15%, rgba(20, 184, 166, 0.22), transparent 55%),
+                linear-gradient(135deg, #06283d 0%, #053b4a 52%, #032230 100%);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: clamp(26px, 4vw, 44px);
+    box-shadow: 0 22px 48px rgba(3, 34, 48, 0.25);
+    border: 1px solid rgba(45, 212, 191, 0.2);
+}
+
+.sa-audit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: linear-gradient(135deg, #fde047 0%, #facc15 100%);
+    color: #0f172a !important;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(250, 204, 21, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sa-audit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(250, 204, 21, 0.5);
+}
+
+.sa-benefit-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(45, 212, 191, 0.22);
+    border-radius: 16px;
+    padding: 18px;
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.sa-benefit-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(250, 204, 21, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sa-benefit-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(20, 184, 166, 0.22);
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
     flex-shrink: 0;
 }
 
-.suite-info h4 {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin: 0 0 3px 0;
+.sa-benefit-corner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 24px;
+    height: 24px;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
 }
 
-.suite-info p {
-    font-size: 0.82rem;
-    color: #64748b;
-    margin: 0;
-    line-height: 1.4;
-}
-
-/* Responsive adjustments */
-@media screen and (max-width: 1024px) {
-    .rb-hero-grid {
+@media (max-width: 992px) {
+    .sa-hero-grid {
         grid-template-columns: 1fr;
-    }
-    .pillars-flow-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .two-track-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media screen and (max-width: 640px) {
-    .pillars-flow-grid {
-        grid-template-columns: 1fr;
-    }
-    .table-comparison th, .table-comparison td {
-        padding: 12px 14px;
-        font-size: 0.84rem;
     }
 }
 </style>
 
-<!-- ==================== 1. HERO SECTION ==================== -->
-<section class="rb-hero">
-    <div class="rb-container">
-        <div class="rb-hero-grid">
-            <!-- Left: Headline & Metrics -->
-            <div class="rb-hero-left">
-                <div class="rb-pill-badge">
-                    <span class="rb-pulse-dot"></span>
-                    <span>Lean Manufacturing & Toyota Production System (TPS)</span>
+<!-- 1. HERO + KEY BENEFITS BAR -->
+<section class="sa-hero">
+    <div class="sa-container">
+        <div class="sa-hero-grid">
+            <div>
+                <div class="sa-badge">
+                    <i class="fas fa-tower-broadcast" style="color: #d97706;"></i>
+                    Smart Anton Industrial 4.0
                 </div>
-                <h1 class="rb-hero-title">
-                    Red Bin System™ <br>
-                    <span class="rb-gradient-text">Zero Defect Escapes with Closed-Loop Scrap Intelligence</span>
+                <h1>
+                    Smart Andon Platform for
+                    <span style="color: #0d9488;">Zero-Noise</span>
+                    <span style="color: #d97706;">Line Escalation</span>
                 </h1>
-                <p class="rb-hero-sub">"Every defect is a treasure of information."</p>
-                <p class="rb-hero-desc">
-                    Instead of hiding defects or pushing rejects into anonymous scrap bins, the <strong>Red Bin Platform</strong> captures non-conformances at the source. Enforce daily Cross-Functional (CFT) reviews, perform rigorous Two-Track 5-Why root cause investigations, and deploy permanent Yokoten fixes across sister lines.
+                <p class="sa-hero-lead">
+                    Real-time, wireless escalation that connects operators, supervisors, and production lines — without shop-floor sirens.
                 </p>
 
-                <!-- Key Metrics -->
-                <div class="rb-key-metrics">
-                    <div class="rb-metric-item">
-                        <span class="rb-metric-val">100%</span>
-                        <span class="rb-metric-lbl">Defect Traceability</span>
+                <div class="sa-hero-kpis">
+                    <div class="sa-kpi-chip" style="background: #ecfdf5; border-color: #a7f3d0;">
+                        <i class="fas fa-headphones" style="color: #0d9488;"></i>
+                        <strong>Voice / Beep</strong>
+                        <span>Alert</span>
                     </div>
-                    <div class="rb-metric-item">
-                        <span class="rb-metric-val" style="color: #10b981;">Zero</span>
-                        <span class="rb-metric-lbl">Defect Escapes</span>
+                    <div class="sa-kpi-chip" style="background: #eff6ff; border-color: #bfdbfe;">
+                        <i class="fas fa-wifi" style="color: #0284c7;"></i>
+                        <strong>150–500 m</strong>
+                        <span>Wireless RF / Wi-Fi</span>
                     </div>
-                    <div class="rb-metric-item">
-                        <span class="rb-metric-val" style="color: #ea580c;">80/20</span>
-                        <span class="rb-metric-lbl">Pareto Analytics</span>
+                    <div class="sa-kpi-chip" style="background: #fffbeb; border-color: #fde68a;">
+                        <i class="fas fa-chart-simple" style="color: #d97706;"></i>
+                        <strong>MTTA / MTTR</strong>
+                        <span>Automated Telemetry</span>
+                    </div>
+                    <div class="sa-kpi-chip" style="background: #f5f3ff; border-color: #ddd6fe;">
+                        <i class="fas fa-layer-group" style="color: #7c3aed;"></i>
+                        <strong>Multi-Line</strong>
+                        <span>Visibility</span>
                     </div>
                 </div>
 
-                <div class="rb-hero-actions">
-                    <a href="#redbin-pillars" class="rb-btn-primary">
-                        <i class="fas fa-arrows-spin"></i> Explore 5 Pillars
+                <div class="sa-cta-row">
+                    <a href="{% url 'smart_anton_app:contact' %}" class="sa-btn-primary" style="background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28);">
+                        <i class="fas fa-circle-play"></i> Request Line Demo
                     </a>
-                    <a href="#redbin-advantages" class="rb-btn-secondary" style="background: #ffffff; border-color: #dc2626; color: #dc2626 !important; font-weight: 700;">
-                        <i class="fas fa-trophy"></i> Key Advantages
-                    </a>
-                    <a href="#two-track-5why" class="rb-btn-secondary">
-                        <i class="fas fa-network-wired"></i> Two-Track 5-Why Engine
-                    </a>
-                    <a href="{% url 'red_bin_app:redbin_detail' %}" class="rb-btn-secondary" style="background: #fef2f2; border-color: #fca5a5; color: #b91c1c !important;">
-                        <i class="fas fa-arrow-up-right-from-square"></i> Deep-Dive Platform Tour
+                    <a href="#process-flow" class="sa-btn-secondary">
+                        <i class="fas fa-sitemap"></i> View Process Flow
                     </a>
                 </div>
             </div>
 
-            <!-- Right: The Red Bin Analysis 5 Pillars Infographic -->
-            <div class="rb-hero-right">
-                <div class="rb-hero-infographic-card">
-                    <img src="{% static 'images/red.png' %}?v=2026_home_5pillars" alt="The Red Bin Analysis - 5 Pillars Infographic" class="img-fluid rb-hero-infographic-img">
+            <!-- Smart Andon Check Visual -->
+            <div class="sa-hero-frame-wrap">
+                <span class="sa-hero-accent-tl" aria-hidden="true"></span>
+                <span class="sa-hero-accent-br" aria-hidden="true"></span>
+                <div class="sa-hero-frame">
+                    <img src="{% static 'images/andon/smart_andon_check.jpg' %}"
+                         alt="Smart Andon Check - Line Status, Tower Light &amp; Helmet Earphone Alert">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Key Benefits Banner -->
+        <div class="sa-hero-benefits-bar">
+            <div class="sa-hero-benefits-badge">
+                <i class="fas fa-gear"></i>
+                <span>Key Benefits</span>
+            </div>
+            <div class="sa-hero-benefits-items">
+                <div class="sa-hero-benefits-item"><i class="fas fa-bolt"></i><span>Zero-Noise Escalation</span></div>
+                <div class="sa-hero-benefits-item"><i class="fas fa-stopwatch"></i><span>Faster Response</span></div>
+                <div class="sa-hero-benefits-item"><i class="fas fa-chart-simple"></i><span>Lower Downtime</span></div>
+                <div class="sa-hero-benefits-item"><i class="fas fa-shield-halved"></i><span>Higher Productivity</span></div>
+                <div class="sa-hero-benefits-item"><i class="fas fa-cloud"></i><span>Industry 4.0 Ready</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. COMPONENTS OF A WIRELESS ANDON SYSTEM -->
+<section class="sa-section" style="background: #ffffff; border-top: 1px solid var(--sa-border);">
+    <div class="sa-container">
+        <div class="sa-sec-head">
+            <span class="sa-sec-tag">System Architecture</span>
+            <h2>Components of a Wireless Andon System</h2>
+            <p>End-to-end wireless hardware and monitoring software for instant shop-floor escalation.</p>
+        </div>
+
+        <div class="sa-grid-3">
+            {% for comp in andon_components %}
+            <div class="sa-card">
+                <div class="sa-comp-img-wrap">
+                    <img src="{% static comp.image %}" alt="{{ comp.title }}">
+                </div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="sa-icon-box" style="width: 34px; height: 34px; border-radius: 9px; font-size: 0.95rem; margin-bottom: 0; background: {{ comp.color }}18; color: {{ comp.color }};">
+                        <i class="{{ comp.icon }}"></i>
+                    </div>
+                    <div style="font-size: 0.75rem; font-weight: 800; color: {{ comp.color }}; text-transform: uppercase; letter-spacing: 0.05em;">
+                        {{ comp.num }} • {{ comp.role }}
+                    </div>
+                </div>
+                <h3>{{ comp.title }}</h3>
+                <p>{{ comp.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 5. KEY FEATURES OF WIRELESS ANDON SYSTEMS -->
+<section class="sa-section" style="background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%); border-top: 1px solid var(--sa-border);">
+    <div class="sa-container">
+        <div class="sa-sec-head">
+            <span class="sa-sec-tag">Industry 4.0 Ready</span>
+            <h2>Key Features of Wireless Andon Systems</h2>
+            <p>Cable-free escalation, real-time multi-line visibility, machine integration, and historical reporting.</p>
+        </div>
+
+        <div class="sa-hub-grid">
+            <!-- Left Column: 4 Feature Cards -->
+            <div class="sa-hub-col">
+                <!-- 1. Cable-Free Installation -->
+                <div class="sa-hub-card">
+                    <div class="sa-hub-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="{{ i40_capabilities.0.icon }}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                            <h3 style="font-size: 1rem; font-weight: 800; color: var(--sa-navy); margin: 0;">{{ i40_capabilities.0.title }}</h3>
+                            <span class="sa-hub-tag" style="background: #e0f2fe; color: #0369a1;">{{ i40_capabilities.0.tag }}</span>
+                        </div>
+                        <p style="font-size: 0.84rem; color: var(--sa-muted); margin: 0; line-height: 1.45;">{{ i40_capabilities.0.desc }}</p>
+                    </div>
+                </div>
+
+                <!-- 2. Real-Time Alerts -->
+                <div class="sa-hub-card">
+                    <div class="sa-hub-icon" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                        <i class="{{ i40_capabilities.1.icon }}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                            <h3 style="font-size: 1rem; font-weight: 800; color: var(--sa-navy); margin: 0;">{{ i40_capabilities.1.title }}</h3>
+                            <span class="sa-hub-tag" style="background: #dcfce7; color: #15803d;">{{ i40_capabilities.1.tag }}</span>
+                        </div>
+                        <p style="font-size: 0.84rem; color: var(--sa-muted); margin: 0; line-height: 1.45;">{{ i40_capabilities.1.desc }}</p>
+                    </div>
+                </div>
+
+                <!-- 3. Machine Integration -->
+                <div class="sa-hub-card">
+                    <div class="sa-hub-icon" style="background: linear-gradient(135deg, #fb923c, #ea580c);">
+                        <i class="{{ i40_capabilities.4.icon }}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                            <h3 style="font-size: 1rem; font-weight: 800; color: var(--sa-navy); margin: 0;">{{ i40_capabilities.4.title }}</h3>
+                            <span class="sa-hub-tag" style="background: #ffedd5; color: #c2410c;">{{ i40_capabilities.4.tag }}</span>
+                        </div>
+                        <p style="font-size: 0.84rem; color: var(--sa-muted); margin: 0; line-height: 1.45;">
+                            Supports direct communication with PLCs, Sensors, SCADA, MES, ERP, and Production monitoring software.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4. Multi-Line Monitoring -->
+                <div class="sa-hub-card">
+                    <div class="sa-hub-icon" style="background: linear-gradient(135deg, #a78bfa, #7c3aed);">
+                        <i class="{{ i40_capabilities.5.icon }}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                            <h3 style="font-size: 1rem; font-weight: 800; color: var(--sa-navy); margin: 0;">{{ i40_capabilities.5.title }}</h3>
+                            <span class="sa-hub-tag" style="background: #ede9fe; color: #6d28d9;">{{ i40_capabilities.5.tag }}</span>
+                        </div>
+                        <p style="font-size: 0.84rem; color: var(--sa-muted); margin: 0; line-height: 1.45;">{{ i40_capabilities.5.desc }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Hub + Curved SVG Connectors -->
+            <div class="sa-hub-center">
+                <svg class="sa-hub-svg" viewBox="0 0 340 440" preserveAspectRatio="none" aria-hidden="true">
+                    <!-- Left Connectors -->
+                    <path d="M 10 55 C 70 55, 75 160, 120 185" fill="none" stroke="#0ea5e9" stroke-width="2" />
+                    <circle cx="10" cy="55" r="4" fill="#0ea5e9" />
+                    <path d="M 10 165 C 65 165, 75 200, 105 205" fill="none" stroke="#16a34a" stroke-width="2" />
+                    <circle cx="10" cy="165" r="4" fill="#16a34a" />
+                    <path d="M 10 275 C 65 275, 75 240, 105 235" fill="none" stroke="#ea580c" stroke-width="2" />
+                    <circle cx="10" cy="275" r="4" fill="#ea580c" />
+                    <path d="M 10 385 C 70 385, 75 280, 120 255" fill="none" stroke="#7c3aed" stroke-width="2" />
+                    <circle cx="10" cy="385" r="4" fill="#7c3aed" />
+
+                    <!-- Right Connectors -->
+                    <path d="M 330 55 C 270 55, 265 160, 220 185" fill="none" stroke="#8b5cf6" stroke-width="2" />
+                    <circle cx="330" cy="55" r="4" fill="#8b5cf6" />
+                    <path d="M 330 165 C 275 165, 265 200, 235 205" fill="none" stroke="#ef4444" stroke-width="2" />
+                    <circle cx="330" cy="165" r="4" fill="#ef4444" />
+                    <path d="M 330 275 C 275 275, 265 240, 235 235" fill="none" stroke="#06b6d4" stroke-width="2" />
+                    <circle cx="330" cy="275" r="4" fill="#06b6d4" />
+                    <path d="M 330 385 C 270 385, 265 280, 220 255" fill="none" stroke="#0284c7" stroke-width="2" />
+                    <circle cx="330" cy="385" r="4" fill="#0284c7" />
+                </svg>
+
+                <div class="sa-hub-circle">
+                    <i class="fas fa-tower-broadcast" style="font-size: 2rem; color: #0284c7; margin-bottom: 6px;"></i>
+                    <div style="font-size: 1.05rem; font-weight: 900; color: var(--sa-navy); line-height: 1.15;">
+                        Wireless<br>Andon
+                    </div>
+                    <span class="sa-hub-pill">Core Capabilities</span>
+                </div>
+            </div>
+
+            <!-- Right Column: 4 Feature Cards -->
+            <div class="sa-hub-col">
+                <!-- 5. Automatic Escalation -->
+                <div class="sa-hub-card">
+                    <div class="sa-hub-icon" style="background: linear-gradient(135deg, #a78bfa, #7c3aed);">
+                        <i class="{{ i40_capabilities.2.icon }}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                            <h3 style="font-size: 1rem; font-weight: 800; color: var(--sa-navy); margin: 0;">{{ i40_capabilities.2.title }}</h3>
+                            <span class="sa-hub-tag" style="background: #ede9fe; color: #6d28d9;">{{ i40_capabilities.2.tag }}</span>
+                        </div>
+                        <p style="font-size: 0.84rem; color: var(--sa-muted); margin: 0; line-height: 1.45;">{{ i40_capabilities.2.desc }}</p>
+                    </div>
+                </div>
+
+                <!-- 6. Mobile Notifications -->
+                <div class="sa-hub-card">
+                    <div class="sa-hub-icon" style="background: linear-gradient(135deg, #f87171, #dc2626);">
+                        <i class="{{ i40_capabilities.3.icon }}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                            <h3 style="font-size: 1rem; font-weight: 800; color: var(--sa-navy); margin: 0;">{{ i40_capabilities.3.title }}</h3>
+                            <span class="sa-hub-tag" style="background: #fee2e2; color: #b91c1c;">{{ i40_capabilities.3.tag }}</span>
+                        </div>
+                        <p style="font-size: 0.84rem; color: var(--sa-muted); margin: 0; line-height: 1.45;">{{ i40_capabilities.3.desc }}</p>
+                    </div>
+                </div>
+
+                <!-- 7. Cloud Connectivity -->
+                <div class="sa-hub-card">
+                    <div class="sa-hub-icon" style="background: linear-gradient(135deg, #2dd4bf, #0d9488);">
+                        <i class="{{ i40_capabilities.6.icon }}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                            <h3 style="font-size: 1rem; font-weight: 800; color: var(--sa-navy); margin: 0;">{{ i40_capabilities.6.title }}</h3>
+                            <span class="sa-hub-tag" style="background: #ccfbf1; color: #0f766e;">{{ i40_capabilities.6.tag }}</span>
+                        </div>
+                        <p style="font-size: 0.84rem; color: var(--sa-muted); margin: 0; line-height: 1.45;">{{ i40_capabilities.6.desc }}</p>
+                    </div>
+                </div>
+
+                <!-- 8. Historical Reporting -->
+                <div class="sa-hub-card">
+                    <div class="sa-hub-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="{{ i40_capabilities.7.icon }}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                            <h3 style="font-size: 1rem; font-weight: 800; color: var(--sa-navy); margin: 0;">{{ i40_capabilities.7.title }}</h3>
+                            <span class="sa-hub-tag" style="background: #e0f2fe; color: #0369a1;">{{ i40_capabilities.7.tag }}</span>
+                        </div>
+                        <p style="font-size: 0.84rem; color: var(--sa-muted); margin: 0; line-height: 1.45;">
+                            Generate reports on Downtime, Response time, Alert frequency, Maintenance performance, and Production interruptions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Overall Benefits Bar -->
+        <div class="sa-overall-bar">
+            <div class="sa-overall-badge">
+                <i class="fas fa-gear"></i>
+                <span>Overall Benefits</span>
+            </div>
+            <div class="sa-overall-items">
+                <div class="sa-overall-item">
+                    <i class="fas fa-bolt" style="color: #0284c7; font-size: 1.1rem;"></i>
+                    <span>Faster Response</span>
+                </div>
+                <div class="sa-overall-item">
+                    <i class="fas fa-chart-simple" style="color: #0284c7; font-size: 1.1rem;"></i>
+                    <span>Higher Line Visibility</span>
+                </div>
+                <div class="sa-overall-item">
+                    <i class="fas fa-shield-halved" style="color: #0284c7; font-size: 1.1rem;"></i>
+                    <span>Improved Reliability</span>
+                </div>
+                <div class="sa-overall-item">
+                    <i class="fas fa-gears" style="color: #0284c7; font-size: 1.1rem;"></i>
+                    <span>Smarter, Data-Driven Operations</span>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ==================== 2. THE 5 PILLARS OF RED BIN ==================== -->
-<section id="redbin-pillars" class="section-rb-pillars">
-    <div class="rb-container">
-        <div class="section-rb-header">
-            <span class="rb-section-pill"><i class="fas fa-cubes-stacked"></i> The Core Framework</span>
-            <h2 class="rb-section-title">The 5 Pillars of the Red Bin Cycle</h2>
-            <p class="rb-section-desc">
-                Originating from Lean Manufacturing and the Toyota Production System (TPS), the Red Bin cycle turns shop floor defect containment into systematic operational learning and permanent recurrence prevention.
-            </p>
+<!-- 6. BENEFITS OF WIRELESS ANDON SYSTEMS -->
+<section class="sa-section" style="background: #ffffff; border-top: 1px solid var(--sa-border);">
+    <div class="sa-container">
+        <div class="sa-benefits-strip">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span style="display: inline-block; width: 12px; height: 4px; background: #facc15; transform: skewX(-25deg);"></span>
+                        <span style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #e2e8f0;">Operational Impact</span>
+                        <span style="display: inline-block; width: 42px; height: 1px; background: rgba(45, 212, 191, 0.5);"></span>
+                    </div>
+                    <h3 style="font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 900; margin: 0; color: #ffffff;">
+                        Benefits of <span style="color: #facc15;">Wireless Andon Systems</span>
+                    </h3>
+                </div>
+                <a href="{% url 'smart_anton_app:contact' %}" class="sa-audit-btn">
+                    <i class="fas fa-headset"></i>
+                    <span>Schedule Deployment Audit</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="sa-grid-4">
+                {% for b in benefits %}
+                <div class="sa-benefit-card">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="sa-benefit-icon" style="color: {% if forloop.counter0|divisibleby:2 %}#facc15{% else %}#2dd4bf{% endif %};">
+                            <i class="{{ b.icon }}"></i>
+                        </span>
+                        <strong style="color: #ffffff; font-size: 0.98rem; line-height: 1.25;">{{ b.title }}</strong>
+                    </div>
+                    <p style="margin: 0; font-size: 0.85rem; line-height: 1.5; color: #cbd5e1;">{{ b.desc }}</p>
+                    <span class="sa-benefit-corner" style="background: {% if forloop.counter0|divisibleby:2 %}#facc15{% else %}#2dd4bf{% endif %};" aria-hidden="true"></span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2B. HOW A WIRELESS ANDON SYSTEM WORKS -->
+<section class="sa-section" style="background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%); border-top: 1px solid var(--sa-border);">
+    <div class="sa-container">
+        <div class="sa-sec-head">
+            <span class="sa-sec-tag">Signal &amp; Data Lifecycle</span>
+            <h2>How a Wireless Andon System Works</h2>
+            <p>End-to-end 5-step workflow from issue detection to automated escalation and downtime reporting.</p>
         </div>
 
-        <div class="pillars-flow-grid">
-            {% for p in pillars %}
-            <div class="pillar-flow-card" style="--pillar-color: {{ p.color }}; --pillar-bg: {{ p.color }}18;">
-                <div class="pillar-card-num">{{ p.num }}</div>
-                <div class="pillar-icon-box">
-                    <i class="{{ p.icon }}"></i>
+        <!-- Top 5-Stage Visual Diagram Strip -->
+        <div class="sa-how5-visual" aria-label="Signal Flow Diagram">
+            <div class="sa-how5-stage sa-pipe-node is-active" data-step-target="1">
+                <div class="sa-how5-graphic">
+                    <i class="fas fa-industry" style="font-size: 2rem; color: #334155;"></i>
+                    <i class="fas fa-circle-dot" style="font-size: 1.5rem; color: #dc2626;"></i>
                 </div>
-                <h3 class="pillar-flow-title">{{ p.title }}</h3>
-                <div class="pillar-flow-sub">{{ p.subtitle }}</div>
-                <p class="pillar-flow-tagline">{{ p.tagline }}</p>
-                
-                <ul style="padding-left: 18px; margin: 0 0 16px 0; font-size: 0.82rem; color: #64748b; line-height: 1.5;">
-                    {% for pt in p.points %}
-                    <li style="margin-bottom: 6px;">{{ pt }}</li>
-                    {% endfor %}
-                </ul>
+                <div class="sa-how5-label">Production Station<small>(Issue Detected)</small></div>
+            </div>
 
-                <div class="pillar-deliverable-badge">
-                    <i class="fas fa-certificate text-danger"></i>
-                    <span>{{ p.deliverable }}</span>
+            <span class="sa-signal-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i></span>
+
+            <div class="sa-how5-stage sa-pipe-node" data-step-target="2">
+                <div class="sa-how5-graphic">
+                    <i class="fas fa-router" style="display:none;"></i>
+                    <i class="fas fa-wifi" style="font-size: 2.1rem; color: #0284c7;"></i>
+                </div>
+                <div class="sa-how5-label">Wireless Transmission<small>(Wi-Fi / RF / BLE)</small></div>
+            </div>
+
+            <span class="sa-signal-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i></span>
+
+            <div class="sa-how5-stage sa-pipe-node" data-step-target="3">
+                <div class="sa-how5-graphic">
+                    <div style="background: #7f1d1d; color: #ffffff; border: 2px solid #dc2626; border-radius: 6px; padding: 4px 8px; font-size: 0.62rem; font-weight: 800; line-height: 1.2;">
+                        ANDON ALERT<br><span style="color: #fde047;">Line 01 | St 07</span>
+                    </div>
+                    <i class="fas fa-traffic-light" style="font-size: 1.7rem; color: #f59e0b;"></i>
+                </div>
+                <div class="sa-how5-label">Alert Distribution<small>(Visual &amp; Digital)</small></div>
+            </div>
+
+            <span class="sa-signal-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i></span>
+
+            <div class="sa-how5-stage sa-pipe-node" data-step-target="4">
+                <div class="sa-how5-graphic">
+                    <i class="fas fa-user-helmet-safety" style="display:none;"></i>
+                    <i class="fas fa-user-tie" style="font-size: 1.8rem; color: #0284c7;"></i>
+                    <i class="fas fa-bell" style="font-size: 1.35rem; color: #ef4444;"></i>
+                </div>
+                <div class="sa-how5-label">Escalation<small>(SLA &amp; Notification)</small></div>
+            </div>
+
+            <span class="sa-signal-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i></span>
+
+            <div class="sa-how5-stage sa-pipe-node" data-step-target="5">
+                <div class="sa-how5-graphic">
+                    <i class="fas fa-laptop-code" style="font-size: 2rem; color: #0284c7;"></i>
+                    <i class="fas fa-chart-pie" style="font-size: 1.4rem; color: #10b981;"></i>
+                </div>
+                <div class="sa-how5-label">Reporting<small>(Analysis &amp; Records)</small></div>
+            </div>
+        </div>
+
+        <!-- 5 Color-Coded Step Cards -->
+        <div class="sa-how5-grid">
+            {% for stage in how_it_works %}
+            <div class="sa-how5-card sa-how-card {% if forloop.first %}is-expanded{% endif %}"
+                 style="border-color: {{ stage.color }}55; background: linear-gradient(180deg, {{ stage.color }}0D 0%, #ffffff 35%);"
+                 role="button"
+                 tabindex="0"
+                 aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                 data-step-card="{{ stage.num }}">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="sa-how5-pill" style="background: {{ stage.color }};">0{{ stage.num }}</span>
+                    <i class="{{ stage.icon }}" style="color: {{ stage.color }}; font-size: 1.05rem;"></i>
+                    <h3 style="font-size: 0.96rem; font-weight: 800; color: var(--sa-navy); margin: 0; line-height: 1.2;">{{ stage.title }}</h3>
+                    <i class="fas fa-chevron-down sa-how-chevron"></i>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--sa-muted); margin: 0 0 10px; line-height: 1.4;">{{ stage.subtitle }}</p>
+
+                <div class="d-flex flex-column gap-2">
+                    {% for item in stage.items %}
+                    <div class="sa-how5-item">
+                        <i class="fas fa-circle-dot" style="color: {{ stage.color }}; font-size: 0.72rem; flex-shrink: 0;"></i>
+                        <span>{{ item }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="sa-tech-drawer">
+                    <div class="sa-tech-box">
+                        <strong style="color: var(--sa-blue);"><i class="fas fa-microchip me-1"></i>Technical Detail:</strong>
+                        {{ stage.tech_detail }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Bottom System Outcomes Bar -->
+        <div class="sa-overall-bar">
+            <div class="sa-overall-badge">
+                <i class="fas fa-bullseye"></i>
+                <span>System Outcomes</span>
+            </div>
+            <div class="sa-outcomes-items">
+                <div class="sa-overall-item"><i class="fas fa-bolt" style="color: #0284c7;"></i><span>Faster Issue Response</span></div>
+                <div class="sa-overall-item"><i class="fas fa-chart-simple" style="color: #0284c7;"></i><span>Higher Line Visibility</span></div>
+                <div class="sa-overall-item"><i class="fas fa-shield-halved" style="color: #0284c7;"></i><span>Reduced Downtime</span></div>
+                <div class="sa-overall-item"><i class="fas fa-arrow-trend-up" style="color: #0284c7;"></i><span>Data-Driven Improvement</span></div>
+                <div class="sa-overall-item"><i class="fas fa-gears" style="color: #0284c7;"></i><span>Improved Operational Efficiency</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. STANDARD PROCESS FLOW -->
+<section id="process-flow" class="sa-section" style="background: #ffffff; border-top: 1px solid var(--sa-border);">
+    <div class="sa-container">
+        <div class="sa-sec-head">
+            <span class="sa-sec-tag">Standard Operating Sequence</span>
+            <h2>Standard Process Flow (Call to Reset)</h2>
+            <p>Closed-loop workflow from abnormality detection to station reset and normalization.</p>
+        </div>
+
+        <!-- Desktop Stepped Staircase Progression Visual -->
+        <div class="sa-stair-stage">
+            <svg class="sa-stair-svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Soft Outer Track -->
+                <path d="M 220 550 L 370 550 Q 430 550 430 490 L 430 400 Q 430 395 435 395 L 530 395 Q 590 395 590 335 L 590 275 Q 590 270 595 270 L 690 270 Q 750 270 750 210 L 750 155"
+                      fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" />
+                <path d="M 220 395 L 220 335 Q 220 275 280 275 L 370 275 L 370 215 Q 370 155 430 155 L 530 155 L 530 95 Q 530 35 590 35 L 690 35"
+                      fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Colored Stepped Progression Path -->
+                <line x1="220" y1="560" x2="220" y2="455" stroke="#10b981" stroke-width="9" stroke-linecap="round" />
+                <line x1="220" y1="455" x2="370" y2="455" stroke="#06b6d4" stroke-width="9" stroke-linecap="round" />
+                <line x1="370" y1="455" x2="370" y2="335" stroke="#f97316" stroke-width="9" stroke-linecap="round" />
+                <line x1="370" y1="335" x2="530" y2="335" stroke="#ef4444" stroke-width="9" stroke-linecap="round" />
+                <line x1="530" y1="335" x2="530" y2="215" stroke="#0284c7" stroke-width="9" stroke-linecap="round" />
+                <line x1="530" y1="215" x2="690" y2="215" stroke="#6366f1" stroke-width="9" stroke-linecap="round" />
+                <line x1="690" y1="215" x2="690" y2="95" stroke="#8b5cf6" stroke-width="9" stroke-linecap="round" />
+                <line x1="690" y1="95" x2="840" y2="95" stroke="#059669" stroke-width="9" stroke-linecap="round" />
+                <line x1="840" y1="95" x2="840" y2="0" stroke="#059669" stroke-width="9" stroke-linecap="round" />
+
+                <!-- Dashed Callout Connectors & Dots -->
+                <line x1="168" y1="455" x2="195" y2="455" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="168" cy="455" r="4" fill="#10b981" />
+
+                <line x1="370" y1="482" x2="412" y2="515" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="412" cy="515" r="4" fill="#06b6d4" />
+
+                <line x1="312" y1="335" x2="342" y2="335" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="312" cy="335" r="4" fill="#f97316" />
+
+                <line x1="530" y1="362" x2="572" y2="410" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="572" cy="410" r="4" fill="#ef4444" />
+
+                <line x1="472" y1="215" x2="502" y2="215" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="472" cy="215" r="4" fill="#0284c7" />
+
+                <line x1="690" y1="242" x2="732" y2="288" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="732" cy="288" r="4" fill="#6366f1" />
+
+                <line x1="632" y1="95" x2="662" y2="95" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="632" cy="95" r="4" fill="#8b5cf6" />
+
+                <line x1="868" y1="95" x2="885" y2="145" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="885" cy="145" r="4" fill="#059669" />
+            </svg>
+
+            <!-- 8 Circular Nodes -->
+            <div class="sa-stair-node" style="left: 22%; top: 81.25%; background: #10b981;">01</div>
+            <div class="sa-stair-node" style="left: 37%; top: 81.25%; background: #06b6d4;">02</div>
+            <div class="sa-stair-node" style="left: 37%; top: 59.8%; background: #f97316;">03</div>
+            <div class="sa-stair-node" style="left: 53%; top: 59.8%; background: #ef4444;">04</div>
+            <div class="sa-stair-node" style="left: 53%; top: 38.4%; background: #0284c7;">05</div>
+            <div class="sa-stair-node" style="left: 69%; top: 38.4%; background: #6366f1;">06</div>
+            <div class="sa-stair-node" style="left: 69%; top: 17%; background: #8b5cf6;">07</div>
+            <div class="sa-stair-node" style="left: 84%; top: 17%; background: #059669;">08</div>
+
+            <!-- Left Callouts (01, 03, 05, 07) -->
+            <div class="sa-stair-callout text-end" style="left: 2%; top: 72%;">
+                <div class="sa-stair-callout-icon" style="color: #10b981;"><i class="{{ process_steps.0.icon }}"></i></div>
+                <h3>{{ process_steps.0.title }}</h3>
+                <p>{{ process_steps.0.desc }}</p>
+            </div>
+            <div class="sa-stair-callout text-end" style="left: 11%; top: 51%;">
+                <div class="sa-stair-callout-icon" style="color: #f97316;"><i class="{{ process_steps.2.icon }}"></i></div>
+                <h3>{{ process_steps.2.title }}</h3>
+                <p>{{ process_steps.2.desc }}</p>
+            </div>
+            <div class="sa-stair-callout text-end" style="left: 27%; top: 30%;">
+                <div class="sa-stair-callout-icon" style="color: #0284c7;"><i class="{{ process_steps.4.icon }}"></i></div>
+                <h3>{{ process_steps.4.title }}</h3>
+                <p>{{ process_steps.4.desc }}</p>
+            </div>
+            <div class="sa-stair-callout text-end" style="left: 43%; top: 8%;">
+                <div class="sa-stair-callout-icon" style="color: #8b5cf6;"><i class="{{ process_steps.6.icon }}"></i></div>
+                <h3>{{ process_steps.6.title }}</h3>
+                <p>{{ process_steps.6.desc }}</p>
+            </div>
+
+            <!-- Right / Bottom Callouts (02, 04, 06, 08) -->
+            <div class="sa-stair-callout" style="left: 42.5%; top: 84%;">
+                <div class="sa-stair-callout-icon" style="color: #06b6d4;"><i class="{{ process_steps.1.icon }}"></i></div>
+                <h3>{{ process_steps.1.title }}</h3>
+                <p>{{ process_steps.1.desc }}</p>
+            </div>
+            <div class="sa-stair-callout" style="left: 58.5%; top: 66%;">
+                <div class="sa-stair-callout-icon" style="color: #ef4444;"><i class="{{ process_steps.3.icon }}"></i></div>
+                <h3>{{ process_steps.3.title }}</h3>
+                <p>{{ process_steps.3.desc }}</p>
+            </div>
+            <div class="sa-stair-callout" style="left: 74.5%; top: 45%;">
+                <div class="sa-stair-callout-icon" style="color: #6366f1;"><i class="{{ process_steps.5.icon }}"></i></div>
+                <h3>{{ process_steps.5.title }}</h3>
+                <p>{{ process_steps.5.desc }}</p>
+            </div>
+            <div class="sa-stair-callout" style="left: 80.5%; top: 27%;">
+                <div class="sa-stair-callout-icon" style="color: #059669;"><i class="{{ process_steps.7.icon }}"></i></div>
+                <h3>{{ process_steps.7.title }}</h3>
+                <p>{{ process_steps.7.desc }}</p>
+            </div>
+        </div>
+
+        <!-- Mobile / Tablet Responsive Fallback -->
+        <div class="sa-stair-mobile">
+            {% for item in process_steps %}
+            <div class="sa-stair-m-card">
+                <div class="sa-stair-m-badge" style="background: {{ item.color }};">{{ item.step }}</div>
+                <div>
+                    <h3 style="font-size: 0.96rem; font-weight: 800; color: var(--sa-navy); margin: 0 0 4px;">
+                        <i class="{{ item.icon }} me-1" style="color: {{ item.color }};"></i>{{ item.title }}
+                    </h3>
+                    <p style="font-size: 0.84rem; color: var(--sa-muted); margin: 0; line-height: 1.45;">{{ item.desc }}</p>
                 </div>
             </div>
             {% endfor %}
@@ -1220,223 +1991,341 @@
     </div>
 </section>
 
-<!-- ==================== 3. TWO-TRACK 5-WHY SHOWCASE ==================== -->
-<section id="two-track-5why" class="section-5why">
-    <div class="rb-container">
-        <div class="section-rb-header">
-            <span class="rb-section-pill"><i class="fas fa-brain"></i> Diagnostic Methodology</span>
-            <h2 class="rb-section-title">Root Cause Diagnosis: The "Two-Track 5-Why"</h2>
-            <p class="rb-section-desc">
-                Superficial investigations stop at "operator error". The Red Bin Platform enforces a disciplined dual-inquiry tree: discovering <strong>why the defect occurred</strong> and <strong>why it escaped station containment</strong>.
-            </p>
+<!-- 4. DUAL-MODE LCD BEHAVIOR -->
+<section class="sa-section" style="background: #f8fafc; border-top: 1px solid var(--sa-border);">
+    <div class="sa-container">
+        <div class="sa-sec-head" style="margin-bottom: 1.5rem;">
+            <span class="sa-sec-tag">Visual Management</span>
+            <h2>Dual-Mode Gangway LCD Behavior</h2>
+            <p>Start-of-line and end-of-line displays switch automatically between production KPIs and active escalation.</p>
         </div>
 
-        <div class="two-track-container">
-            <div class="case-study-header">
-                <div class="case-study-title">
-                    <h3>Manufacturing Root Cause Case Study &bull; Defect Tag #RB-2026-1049</h3>
-                    <div class="case-study-meta">
-                        <span><strong>Component:</strong> Precision Manufactured Part</span> &bull; 
-                        <span><strong>Station:</strong> Production Station 4 (Primary Forming Line)</span> &bull; 
-                        <span><strong>Shift:</strong> Shift Stand-Up Review</span>
-                    </div>
-                </div>
-                <div style="background: #fef2f2; border: 1px solid #fecaca; padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #b91c1c;">
-                    <i class="fas fa-lock"></i> Mandatory Dual-Sign-Off
-                </div>
-            </div>
-
-            <div class="two-track-grid">
-                <!-- Track 1: Occurrence -->
-                <div class="track-column occurrence">
-                    <div class="track-header">
-                        <div class="track-icon"><i class="fas fa-gear"></i></div>
-                        <div>
-                            <h4>Track 1: Occurrence Why</h4>
-                            <span>Why did the defect physically happen in production?</span>
-                        </div>
-                    </div>
-                    <div class="why-steps-list">
-                        <div class="why-step-card">
-                            <span class="why-step-badge">1. Why did the part deviate from specification?</span>
-                            <div class="why-answer">&rarr; Process operating parameters drifted outside allowable control limits during the cycle.</div>
-                        </div>
-                        <div class="why-step-card">
-                            <span class="why-step-badge">2. Why did process parameters drift?</span>
-                            <div class="why-answer">&rarr; Machine clamping and forming pressure fluctuated intermittently at the station.</div>
-                        </div>
-                        <div class="why-step-card">
-                            <span class="why-step-badge">3. Why did station pressure fluctuate?</span>
-                            <div class="why-answer">&rarr; Contaminant particulates clogged the primary pressure regulation valve mechanism.</div>
-                        </div>
-                        <div class="why-step-card">
-                            <span class="why-step-badge">4. Why was there contamination in the system?</span>
-                            <div class="why-answer">&rarr; The in-line fluid filter was torn and exceeded its operational lifespan.</div>
-                        </div>
-                        <div class="why-step-card root-cause">
-                            <span class="why-step-badge" style="color: #b91c1c;"><i class="fas fa-bullseye"></i> Root Cause (Occurrence):</span>
-                            <div class="why-answer" style="font-weight: 700; color: #991b1b;">
-                                Filter replacement was overdue because maintenance triggers were calendar-based rather than real-time machine cycle count based.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Track 2: Outflow / Escape -->
-                <div class="track-column outflow">
-                    <div class="track-header">
-                        <div class="track-icon"><i class="fas fa-shield-halved"></i></div>
-                        <div>
-                            <h4>Track 2: Outflow / Escape Why</h4>
-                            <span>Why wasn't the defect caught before reaching the bin?</span>
-                        </div>
-                    </div>
-                    <div class="why-steps-list">
-                        <div class="why-step-card">
-                            <span class="why-step-badge">1. Why didn't the operator catch it immediately?</span>
-                            <div class="why-answer">&rarr; In-process quality checks were scheduled as periodic batch sampling rather than continuous verification.</div>
-                        </div>
-                        <div class="why-step-card">
-                            <span class="why-step-badge">2. Why only periodic batch sampling?</span>
-                            <div class="why-answer">&rarr; No automated in-line checking sensor or go/no-go fixture was installed at station discharge.</div>
-                        </div>
-                        <div class="why-step-card">
-                            <span class="why-step-badge">3. Why no in-line checking fixture at discharge?</span>
-                            <div class="why-answer">&rarr; The station Control Plan did not flag this failure mode as a critical characteristic during the last review.</div>
-                        </div>
-                        <div class="why-step-card">
-                            <span class="why-step-badge">4. Why wasn't it flagged in the Control Plan?</span>
-                            <div class="why-answer">&rarr; Process FMEA (PFMEA) risk ratings had not been re-evaluated after the latest tooling and speed adjustments.</div>
-                        </div>
-                        <div class="why-step-card root-cause">
-                            <span class="why-step-badge" style="color: #6d28d9;"><i class="fas fa-bullseye"></i> Root Cause (Outflow / Escape):</span>
-                            <div class="why-answer" style="font-weight: 700; color: #5b21b6;">
-                                Absence of an automated Poka-Yoke (mistake-proofing) sensor interlock to halt the station immediately upon defect occurrence.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ==================== 4. KEY ADVANTAGES OF RED BIN ANALYSIS ==================== -->
-<section id="redbin-advantages" class="section-rb-advantages">
-    <div class="rb-container">
-        <div class="section-rb-header">
-            <span class="rb-section-pill"><i class="fas fa-trophy"></i> Proven Manufacturing Value</span>
-            <h2 class="rb-section-title">Key Advantages of Red Bin Analysis</h2>
-            <p class="rb-section-desc">
-                By transforming scrap containers from waste buckets into structured learning stations, the Red Bin methodology delivers measurable operational excellence across six vital dimensions.
-            </p>
+        <!-- Mode Switcher Pill Bar -->
+        <div class="sa-mode-switcher">
+            <span class="sa-mode-pill is-idle"><i class="fas fa-tv"></i> Idle Mode (No Alert)</span>
+            <span class="sa-mode-swap" aria-hidden="true"><i class="fas fa-arrow-right-arrow-left"></i></span>
+            <span class="sa-mode-pill is-alert"><i class="fas fa-bell"></i> Alert Mode (Active Call)</span>
         </div>
 
-        <div class="adv-grid">
-            {% for adv in advantages %}
-            <div class="adv-card" style="border-top: 4px solid {{ adv.color }};">
-                <div class="adv-card-header">
-                    <div class="adv-icon-box" style="background: {{ adv.bg_light }}; color: {{ adv.color }};">
-                        <i class="{{ adv.icon }}"></i>
+        <div class="sa-mode-grid">
+            <!-- Left Panel: Idle Mode -->
+            <div class="sa-mode-card is-idle-panel">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="sa-mode-flow-icon" style="background: #dcfce7; color: #15803d; border: 1px solid #86efac;">
+                            <i class="fas fa-tv"></i>
+                        </span>
+                        <strong style="font-size: 1.05rem; color: #14532d;">Idle Mode (No Alert)</strong>
                     </div>
-                    <span class="adv-badge" style="background: {{ adv.bg_light }}; color: {{ adv.color }}; border: 1px solid {{ adv.color }}33;">
-                        {{ adv.badge }}
+                    <span class="badge rounded-pill px-3 py-2" style="background: #16a34a; color: #ffffff; font-size: 0.76rem; font-weight: 700;">
+                        <i class="fas fa-circle-check me-1"></i> Production Running
                     </span>
                 </div>
-                <h3>{{ adv.title }}</h3>
-                <p class="adv-tagline">{{ adv.tagline }}</p>
-                <ul class="adv-points-list">
-                    {% for pt in adv.points %}
-                    <li class="adv-point-item">
-                        <i class="fas fa-check-circle" style="color: {{ adv.color }};"></i>
-                        <span>{{ pt }}</span>
-                    </li>
-                    {% endfor %}
-                </ul>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</section>
 
-<!-- ==================== 5. THE 5 CORE DIGITAL MODULES ==================== -->
-<section id="core-modules" class="section-rb-modules">
-    <div class="rb-container">
-        <div class="section-rb-header">
-            <span class="rb-section-pill"><i class="fas fa-laptop-code"></i> Factory Digitalization</span>
-            <h2 class="rb-section-title">The 5 Core Modules of the Digital Red Bin</h2>
-            <p class="rb-section-desc">
-                Engineered directly from shop-floor requirements: replace oil-stained paper slips, skipped meetings, and forgotten whiteboards with an end-to-end cloud platform.
-            </p>
-        </div>
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--sa-navy); margin-bottom: 4px;">Auto-Rotating Line Information</h3>
+                <p style="font-size: 0.88rem; color: var(--sa-muted); margin: 0;">Cycles sequentially every few seconds across six shop-floor indicators.</p>
 
-        <div class="modules-grid">
-            {% for m in modules %}
-            <div class="module-card">
-                <div class="module-card-top">
-                    <div class="module-icon-wrap">
-                        <i class="{{ m.icon }}"></i>
+                <div class="sa-kpi-mini-grid">
+                    <!-- 1. Plan vs Actual -->
+                    <div class="sa-kpi-mini">
+                        <div class="sa-kpi-mini-head"><i class="fas fa-chart-bar"></i><span>Production Plan vs. Actual</span></div>
+                        <div style="font-size: 0.96rem; font-weight: 900; color: var(--sa-navy); margin-bottom: 6px;">1,850 / 1,930</div>
+                        <div class="d-flex align-items-center gap-2">
+                            <div style="flex: 1; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+                                <div style="width: 96%; height: 100%; background: #16a34a; border-radius: 999px;"></div>
+                            </div>
+                            <span style="font-size: 0.72rem; font-weight: 800; color: #15803d;">96%</span>
+                        </div>
                     </div>
-                    <span class="module-badge-pill">{{ m.badge }}</span>
+
+                    <!-- 2. Hourly Production Status -->
+                    <div class="sa-kpi-mini">
+                        <div class="sa-kpi-mini-head"><i class="fas fa-clock"></i><span>Hourly Production Status</span></div>
+                        <div class="d-flex justify-content-between align-items-end gap-2 mt-2">
+                            <strong style="font-size: 0.94rem; font-weight: 900; color: var(--sa-navy);">320 units</strong>
+                            <div class="sa-mini-bars" style="width: 56px;">
+                                <span style="height: 45%;"></span>
+                                <span style="height: 65%;"></span>
+                                <span style="height: 55%;"></span>
+                                <span style="height: 85%; background: #16a34a;"></span>
+                                <span style="height: 100%; background: #15803d;"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Target Achievement -->
+                    <div class="sa-kpi-mini">
+                        <div class="sa-kpi-mini-head"><i class="fas fa-bullseye"></i><span>Target Achievement</span></div>
+                        <div class="d-flex align-items-center justify-content-between mt-1">
+                            <strong style="font-size: 1.2rem; font-weight: 900; color: var(--sa-navy);">96%</strong>
+                            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+                                <circle cx="18" cy="18" r="14" fill="none" stroke="#e2e8f0" stroke-width="4" />
+                                <circle cx="18" cy="18" r="14" fill="none" stroke="#16a34a" stroke-width="4"
+                                        stroke-dasharray="84 100" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- 4. Safety Messages -->
+                    <div class="sa-kpi-mini">
+                        <div class="sa-kpi-mini-head"><i class="fas fa-shield-halved"></i><span>Safety Messages</span></div>
+                        <div class="mt-2 px-2 py-1 rounded-2" style="background: #dcfce7; color: #15803d; font-size: 0.76rem; font-weight: 700;">
+                            <i class="fas fa-circle-check me-1"></i> No Active Alerts
+                        </div>
+                    </div>
+
+                    <!-- 5. Quality Alerts -->
+                    <div class="sa-kpi-mini">
+                        <div class="sa-kpi-mini-head"><i class="fas fa-bullhorn"></i><span>Quality Alerts</span></div>
+                        <div class="d-flex align-items-center gap-2 mt-2">
+                            <strong style="font-size: 1.15rem; font-weight: 900; color: var(--sa-navy);">0</strong>
+                            <div style="flex: 1; height: 7px; background: #e2e8f0; border-radius: 999px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Standard Work Instructions -->
+                    <div class="sa-kpi-mini">
+                        <div class="sa-kpi-mini-head"><i class="fas fa-book-open"></i><span>Standard Work Instructions</span></div>
+                        <div class="d-flex justify-content-between align-items-center mt-2 pt-1" style="border-top: 1px solid #f1f5f9;">
+                            <strong style="font-size: 0.88rem; color: var(--sa-navy);">SOP-07</strong>
+                            <i class="fas fa-arrow-up-right-from-square" style="color: #16a34a; font-size: 0.8rem;"></i>
+                        </div>
+                    </div>
                 </div>
-                <div class="module-name">{{ m.name }}</div>
-                <div class="module-title-sub">{{ m.title }}</div>
-                <p class="module-desc">{{ m.desc }}</p>
-                <div class="module-metric-pill">
-                    <i class="fas fa-check-double"></i>
-                    <span>{{ m.metric }}</span>
+            </div>
+
+            <!-- Right Panel: Alert Mode -->
+            <div class="sa-mode-card is-alert-panel">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="sa-mode-flow-icon" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5;">
+                            <i class="fas fa-bell"></i>
+                        </span>
+                        <strong style="font-size: 1.05rem; color: #7f1d1d;">Alert Mode (Active Call)</strong>
+                    </div>
+                    <span class="badge rounded-pill px-3 py-2" style="background: #dc2626; color: #ffffff; font-size: 0.76rem; font-weight: 700;">
+                        ● Escalation Active
+                    </span>
                 </div>
+
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--sa-navy); margin-bottom: 4px;">Fluctuating Escalation Screen</h3>
+                <p style="font-size: 0.88rem; color: var(--sa-muted); margin: 0;">Overrides idle rotation on both gangway LCDs until the station Andon button is reset.</p>
+
+                <div class="sa-alert-lcd-mockup">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pb-3 mb-3" style="border-bottom: 1px solid rgba(255, 255, 255, 0.16);">
+                        <div style="font-size: 0.85rem; font-weight: 800; letter-spacing: 0.06em;">
+                            <i class="fas fa-industry me-1"></i> WELD ASSEMBLY LINE
+                        </div>
+                        <div style="font-size: 0.78rem; font-weight: 700; background: rgba(0, 0, 0, 0.3); padding: 4px 10px; border-radius: 6px;">
+                            <i class="fas fa-stopwatch me-1"></i> Alert Duration &nbsp;<span style="color: #fef08a;">00:04:27</span>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center g-3 pb-2">
+                        <div class="col-5 text-center">
+                            <i class="fas fa-triangle-exclamation" style="font-size: 2.6rem; color: #ffffff;"></i>
+                            <div style="font-size: 1.85rem; font-weight: 900; letter-spacing: 0.06em; line-height: 1.1; margin-top: 4px;">ALERT</div>
+                        </div>
+                        <div class="col-7 text-center">
+                            <div style="background: rgba(69, 10, 10, 0.85); border: 1.5px solid #f87171; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;">
+                                <span style="font-size: 1.35rem; font-weight: 900; color: #facc15; letter-spacing: 0.05em;">STATION : 07</span>
+                            </div>
+                            <div style="font-size: 0.88rem; font-weight: 800; letter-spacing: 0.06em; color: #fee2e2;">PLEASE CALL SUPERVISOR</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Mode Operation Flow Bar -->
+        <div class="sa-mode-flow-bar">
+            <div class="sa-mode-flow-step">
+                <span class="sa-mode-flow-icon" style="background: #eff6ff; color: var(--sa-blue);"><i class="fas fa-gear"></i></span>
+                <strong style="font-size: 0.92rem; color: var(--sa-navy);">Mode Operation Flow</strong>
+            </div>
+
+            <div class="sa-mode-flow-step">
+                <span class="sa-mode-flow-icon" style="background: #dcfce7; color: #15803d;"><i class="fas fa-tv"></i></span>
+                <div>
+                    <div style="font-size: 0.84rem; font-weight: 800; color: #15803d;">1. Idle Mode</div>
+                    <div style="font-size: 0.76rem; color: var(--sa-muted);">Show production KPIs (auto-rotate)</div>
+                </div>
+            </div>
+
+            <i class="fas fa-arrow-right d-none d-md-inline" style="color: #94a3b8;"></i>
+
+            <div class="sa-mode-flow-step">
+                <span class="sa-mode-flow-icon" style="background: #fee2e2; color: #dc2626;"><i class="fas fa-bell"></i></span>
+                <div>
+                    <div style="font-size: 0.84rem; font-weight: 800; color: #dc2626;">2. Alert Mode</div>
+                    <div style="font-size: 0.76rem; color: var(--sa-muted);">Show escalation screen (override)</div>
+                </div>
+            </div>
+
+            <i class="fas fa-arrow-right d-none d-md-inline" style="color: #94a3b8;"></i>
+
+            <div class="sa-mode-flow-step">
+                <span class="sa-mode-flow-icon" style="background: #dcfce7; color: #15803d;"><i class="fas fa-rotate"></i></span>
+                <div>
+                    <div style="font-size: 0.84rem; font-weight: 800; color: var(--sa-navy);">3. Reset</div>
+                    <div style="font-size: 0.76rem; color: var(--sa-muted);">Return to idle mode after Andon reset</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5B. WIRED VS WIRELESS & IMPLEMENTATION ROLLOUT -->
+<section class="sa-section" style="background: #ffffff; border-top: 1px solid var(--sa-border);">
+    <div class="sa-container">
+        <div class="sa-sec-head">
+            <span class="sa-sec-tag">ROI &amp; Architecture Comparison</span>
+            <h2>Wired vs. Wireless Andon</h2>
+            <p>Eliminate trenching CapEx, unlock cellular layout agility, and scale across lines in minutes.</p>
+        </div>
+
+        <div class="table-responsive mb-5" style="border: 1px solid var(--sa-border); border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);">
+            <table class="table table-hover mb-0 align-middle">
+                <thead style="background: var(--sa-navy); color: #ffffff;">
+                    <tr>
+                        <th style="padding: 14px 18px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Dimension</th>
+                        <th style="padding: 14px 18px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #fca5a5;">Legacy Wired Andon</th>
+                        <th style="padding: 14px 18px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6ee7b7;">Smart Wireless Andon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in wired_vs_wireless %}
+                    <tr>
+                        <td style="padding: 14px 18px; font-weight: 800; color: var(--sa-navy);">{{ row.metric }}</td>
+                        <td style="padding: 14px 18px; color: var(--sa-muted); font-size: 0.92rem;">{{ row.wired }}</td>
+                        <td style="padding: 14px 18px; color: #065f46; font-weight: 600; background: #f0fdf4; font-size: 0.92rem;">
+                            <i class="fas fa-check-circle me-1" style="color: var(--sa-green);"></i> {{ row.wireless }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tower Light Color Standards -->
+        <div class="mt-4 p-4" style="background: #f8fafc; border: 1px solid var(--sa-border); border-radius: 16px;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--sa-navy); margin: 0;">
+                    <i class="fas fa-traffic-light me-2" style="color: var(--sa-blue);"></i>Standard Andon Tower Light Color Codes
+                </h3>
+                <span style="font-size: 0.78rem; font-weight: 700; color: var(--sa-muted);">
+                    Triggers: Push Button • PLC • IIoT Sensors • Vision • Safety
+                </span>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                {% for tc in tower_colors %}
+                <div class="d-flex align-items-center gap-2 px-3 py-2 bg-white" style="border: 1px solid var(--sa-border); border-radius: 10px; flex: 1 1 180px;">
+                    <span style="width: 14px; height: 14px; border-radius: 50%; background: {{ tc.color }}; display: inline-block; flex-shrink: 0;"></span>
+                    <div style="font-size: 0.85rem;">
+                        <strong style="color: var(--sa-navy);">{{ tc.name }}:</strong>
+                        <span style="color: var(--sa-muted);">{{ tc.meaning }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5C. INDUSTRY APPLICATIONS, CHALLENGES & FUTURE TRENDS -->
+<section class="sa-section" style="background: #f8fafc; border-top: 1px solid var(--sa-border);">
+    <div class="sa-container">
+        <div class="sa-sec-head">
+            <span class="sa-sec-tag">Sector Coverage</span>
+            <h2>Manufacturing Industry Applications</h2>
+            <p>Scalable wireless escalation across discrete, process, and logistics shop floors.</p>
+        </div>
+
+        <div class="sa-grid-4 mb-5">
+            {% for ind in industries %}
+            <div class="sa-card" style="padding: 16px 18px;">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="{{ ind.icon }}" style="color: var(--sa-blue);"></i>
+                    <h3 style="margin: 0; font-size: 0.98rem;">{{ ind.name }}</h3>
+                </div>
+                <p style="font-size: 0.84rem;">{{ ind.focus }}</p>
             </div>
             {% endfor %}
         </div>
-    </div>
-</section>
 
-<!-- ==================== 6. DAILY CFT STAND-UP ROLES ==================== -->
-<section class="section-cft">
-    <div class="rb-container">
-        <div class="section-rb-header">
-            <span class="rb-section-pill"><i class="fas fa-users-gear"></i> Gemba Accountability</span>
-            <h2 class="rb-section-title">Cross-Functional Team (CFT) Roles at the Red Bin</h2>
-            <p class="rb-section-desc">
-                Quality is not the responsibility of the QA department alone. The Red Bin daily stand-up brings together all 5 disciplines directly around the physical red bin on the shop floor.
-            </p>
-        </div>
-
-        <div class="cft-roles-grid">
-            {% for r in cft_roles %}
-            <div class="cft-role-card" style="--role-color: {{ r.color }};">
-                <div class="cft-role-icon">
-                    <i class="{{ r.icon }}"></i>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="sa-card h-100">
+                    <span class="sa-sec-tag">Risk Mitigation</span>
+                    <h3 style="font-size: 1.2rem; margin-bottom: 14px;">Deployment Challenges Addressed</h3>
+                    <div class="d-flex flex-column gap-3">
+                        {% for ch in challenges_mitigated %}
+                        <div style="padding: 10px 12px; background: #f8fafc; border-radius: 10px; border: 1px solid var(--sa-border);">
+                            <strong style="color: var(--sa-navy); font-size: 0.92rem;">{{ ch.title }}:</strong>
+                            <span style="color: var(--sa-muted); font-size: 0.88rem;">{{ ch.desc }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
                 </div>
-                <h3 class="cft-role-title">{{ r.role }}</h3>
-                <p class="cft-role-duty">{{ r.duty }}</p>
             </div>
-            {% endfor %}
+            <div class="col-lg-6">
+                <div class="sa-card h-100">
+                    <span class="sa-sec-tag">Next-Gen Roadmap</span>
+                    <h3 style="font-size: 1.2rem; margin-bottom: 14px;">Industry 4.0 Future Trends</h3>
+                    <div class="d-flex flex-column gap-3">
+                        {% for tr in future_trends %}
+                        <div class="d-flex align-items-start gap-2" style="padding: 10px 12px; background: #f8fafc; border-radius: 10px; border: 1px solid var(--sa-border);">
+                            <i class="{{ tr.icon }} mt-1" style="color: var(--sa-blue);"></i>
+                            <div>
+                                <strong style="color: var(--sa-navy); font-size: 0.92rem;">{{ tr.title }}:</strong>
+                                <span style="color: var(--sa-muted); font-size: 0.88rem;">{{ tr.desc }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- ==================== 7. CTA SECTION ==================== -->
-<section style="padding: 90px 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; text-align: center;">
-    <div class="rb-container">
-        <span style="display: inline-block; background: rgba(220, 38, 38, 0.25); border: 1px solid rgba(220, 38, 38, 0.5); color: #f87171; padding: 6px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px;">
-            READY FOR ZERO-DEFECT MANUFACTURING?
-        </span>
-        <h2 style="font-size: clamp(2.2rem, 3.4vw, 3.2rem); font-weight: 800; margin-bottom: 18px; color: #ffffff;">
-            Deploy the Red Bin System in Your Plant Today
-        </h2>
-        <p style="font-size: 1.15rem; color: #94a3b8; max-width: 700px; margin: 0 auto 36px; line-height: 1.6;">
-            Eliminate recurring scrap, prove audit compliance to OEM customers, and empower your shop-floor Cross-Functional Team with digital intelligence.
-        </p>
-        <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-            <a href="{% url 'red_bin_app:contact' %}" class="rb-btn-primary" style="font-size: 1.05rem; padding: 15px 32px;">
-                <i class="fas fa-calendar-check"></i> Schedule Plant Live Demo
-            </a>
-            <a href="{% url 'red_bin_app:redbin_detail' %}" class="rb-btn-secondary" style="font-size: 1.05rem; padding: 15px 32px;">
-                <i class="fas fa-book-open"></i> Full Platform Capabilities
-            </a>
-        </div>
-    </div>
-</section>
+<script>
+(function () {
+    const cards = document.querySelectorAll('.sa-how-card');
+    const pipeNodes = document.querySelectorAll('.sa-pipe-node');
+
+    function setActivePipe(stepNum) {
+        pipeNodes.forEach(node => {
+            node.classList.toggle('is-active', node.dataset.stepTarget === stepNum);
+        });
+    }
+
+    cards.forEach(card => {
+        const toggle = () => {
+            const expanded = card.classList.toggle('is-expanded');
+            card.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            setActivePipe(card.dataset.stepCard);
+        };
+        card.addEventListener('click', toggle);
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggle();
+            }
+        });
+    });
+
+    pipeNodes.forEach(node => {
+        node.addEventListener('click', () => {
+            const target = node.dataset.stepTarget;
+            setActivePipe(target);
+            cards.forEach(card => {
+                const match = card.dataset.stepCard === target;
+                card.classList.toggle('is-expanded', match);
+                card.setAttribute('aria-expanded', match ? 'true' : 'false');
+            });
+        });
+    });
+})();
+</script>
 {% endblock %}

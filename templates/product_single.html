@@ -5,9 +5,9 @@
 <section class="product-detail-hero">
     <div class="product-hero-container">
         <div class="product-breadcrumb">
-            <a href="{% url 'red_bin_app:home' %}"><i class="fas fa-home"></i> Home</a>
+            <a href="{% url 'smart_anton_app:home' %}"><i class="fas fa-home"></i> Home</a>
             <span>/</span>
-            <a href="{% url 'red_bin_app:products' %}">Products & Services</a>
+            <a href="{% url 'smart_anton_app:products' %}">Products & Services</a>
             <span>/</span>
             <span class="active-crumb">{{ product.title }}</span>
         </div>
@@ -40,10 +40,10 @@
                 </div>
 
                 <div class="product-actions">
-                    <a href="{% url 'red_bin_app:contact' %}" class="btn-primary-action">
+                    <a href="{% url 'smart_anton_app:contact' %}" class="btn-primary-action">
                         <i class="fas fa-calendar-check"></i> Request Live Demo
                     </a>
-                    <a href="{% url 'red_bin_app:products' %}" class="btn-secondary-action">
+                    <a href="{% url 'smart_anton_app:products' %}" class="btn-secondary-action">
                         <i class="fas fa-arrow-left"></i> All Products
                     </a>
                 </div>
@@ -76,7 +76,7 @@
 
         <div class="related-grid">
             {% for rel in related_products %}
-            <div class="related-card" onclick="window.location.href='{% if rel.url_name %}{% url rel.url_name %}{% else %}{% url 'red_bin_app:product_detail' rel.slug %}{% endif %}'">
+            <div class="related-card" onclick="window.location.href='{% if rel.url_name %}{% url rel.url_name %}{% else %}{% url 'smart_anton_app:product_detail' rel.slug %}{% endif %}'">
                 <div class="related-icon">
                     <img src="{% static rel.image %}" alt="{{ rel.title }}">
                 </div>

@@ -35,8 +35,8 @@ else
 fi
 
 echo "Starting Gunicorn server on 0.0.0.0:${PORT:-8000}..."
-exec gunicorn nl_red_bin_project.wsgi:application \
-    --name nl_red_bin_website \
+exec gunicorn smart_anton_project.wsgi:application \
+    --name smart_anton_website \
     --bind 0.0.0.0:${PORT:-8000} \
     $SSL_ARGS \
     --workers 3 \

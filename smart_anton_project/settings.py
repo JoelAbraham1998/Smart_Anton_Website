@@ -53,7 +53,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'red_bin_app',
+    'smart_anton_app',
 ]
 
 MIDDLEWARE = [
@@ -67,7 +67,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'nl_red_bin_project.urls'
+ROOT_URLCONF = 'smart_anton_project.urls'
 
 TEMPLATES = [
     {
@@ -85,7 +85,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'nl_red_bin_project.wsgi.application'
+WSGI_APPLICATION = 'smart_anton_project.wsgi.application'
 
 DATABASES = {
     'default': {

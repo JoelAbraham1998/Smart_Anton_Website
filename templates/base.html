@@ -19,7 +19,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Progressive Web App (PWA) Fullscreen Meta & Manifest -->
-    <link rel="manifest" href="{% url 'red_bin_app:manifest' %}">
+    <link rel="manifest" href="{% url 'smart_anton_app:manifest' %}">
     <meta name="theme-color" content="#0284c7">
     <meta name="application-name" content="NL Platform">
     <meta name="mobile-web-app-capable" content="yes">
@@ -32,16 +32,16 @@
     <!-- Critical Navbar Responsive Rules (Matched to Dojo Website) -->
     <style>
         .navbar {
-            padding: 1rem 0 !important;
+            padding: 0.65rem 0 !important;
         }
         .nav-container {
-            max-width: none !important;
-            margin: 0 !important;
-            padding: 0 20px !important;
+            max-width: 1320px !important;
+            margin: 0 auto !important;
+            padding: 0 clamp(16px, 3.5vw, 36px) !important;
             display: flex !important;
             justify-content: space-between !important;
             align-items: center !important;
-            gap: clamp(1.5rem, 5vw, 10rem) !important;
+            gap: 1.5rem !important;
             width: 100% !important;
         }
         .nav-logo {
@@ -65,15 +65,15 @@
             transform: translateY(-1px) !important;
         }
         .logo-image {
-            max-width: 180px !important;
-            height: auto !important;
+            height: 46px !important;
             width: auto !important;
+            max-width: none !important;
             object-fit: contain !important;
             display: block !important;
             transition: transform 0.3s ease !important;
         }
         .platform-title {
-            font-size: 2.6rem !important;
+            font-size: clamp(1.65rem, 2.6vw, 2.45rem) !important;
             font-weight: 900 !important;
             letter-spacing: -0.3px !important;
             background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 35%, #be123c 70%, #e11d48 100%) !important;
@@ -88,8 +88,8 @@
         .nav-menu {
             display: flex !important;
             list-style: none !important;
-            gap: 2rem !important;
-            font-size: 1.1rem !important;
+            gap: 1.5rem !important;
+            font-size: 1rem !important;
             flex-shrink: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
@@ -184,29 +184,29 @@
             <div class="nav-container">
                 <!-- Logo Section - Left -->
                 <div class="nav-logo">
-                    <a href="{% url 'red_bin_app:home' %}" class="logo-container" aria-label="NL Technologies Home">
-                        <img src="{% static 'images/nl_logo_white.png' %}?v=nl_white_2026" alt="NL Technologies Pvt. Ltd. Logo" class="logo-image">
+                    <a href="{% url 'smart_anton_app:home' %}" class="logo-container" aria-label="NL Technologies Home">
+                        <img src="{% static 'images/nl_logo_blue.png' %}?v=nl_blue_v2" alt="NL Technologies Pvt. Ltd. Logo" class="logo-image">
                     </a>
                 </div>
 
                 <!-- Platform Title - Center -->
                 <div class="platform-title">
-                    Digital Transformation Platform
+                    Smart Andon Platform
                 </div>
 
                 <!-- Navigation Menu - Right -->
                 <ul class="nav-menu" id="navMenu">
                     <li class="nav-item">
-                        <a href="{% url 'red_bin_app:home' %}" class="nav-link">Home</a>
+                        <a href="{% url 'smart_anton_app:home' %}" class="nav-link">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a href="{% url 'red_bin_app:products' %}" class="nav-link">Products</a>
+                        <a href="{% url 'smart_anton_app:products' %}" class="nav-link">Products</a>
                     </li>
                     <li class="nav-item">
-                        <a href="{% url 'red_bin_app:contact' %}" class="nav-link">Contact</a>
+                        <a href="{% url 'smart_anton_app:contact' %}" class="nav-link">Contact</a>
                     </li>
                     <li class="nav-item d-none" id="pwaInstallNavItem">
-                        <button id="pwaInstallBtn" type="button" class="btn btn-sm text-white rounded-pill px-3 py-1 shadow-sm d-flex align-items-center gap-1" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); border: none; font-size: 0.85rem; font-weight: 600; cursor: pointer;">
+                        <button id="pwaInstallBtn" type="button" class="btn btn-sm rounded-pill px-3 py-1 shadow-sm d-flex align-items-center gap-1" style="background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #0f172a; border: none; font-size: 0.85rem; font-weight: 800; cursor: pointer;">
                             <i class="fas fa-download"></i>
                             <span>Install App</span>
                         </button>
@@ -243,20 +243,20 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-section">
-                <h3>Red Bin Platform™</h3>
-                <p>Empowering zero-defect manufacturing with Lean TPS Red Bin scrap containment, Cross-Functional (CFT) daily stand-ups, Two-Track 5-Why root cause investigations, and Yokoten horizontal deployment.</p>
+                <h3>Smart Andon Platform™</h3>
+                <p>Noiseless wireless Andon escalation for Industry 4.0 shop floors—combining helmet earphone alerts, station revolving beacons, dual gangway LCDs, and real-time downtime telemetry.</p>
             </div>
             <div class="footer-section">
                 <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="{% url 'red_bin_app:home' %}">Home</a></li>
-                    <li><a href="{% url 'red_bin_app:redbin_detail' %}">Red Bin System (TPS)</a></li>
-                    <li><a href="{% url 'red_bin_app:products' %}">Solutions Suite</a></li>
-                    <li><a href="{% url 'red_bin_app:four_m_detail' %}">4M Governance</a></li>
-                    <li><a href="{% url 'red_bin_app:dojo_detail' %}">Dojo 2.0</a></li>
-                    <li><a href="{% url 'red_bin_app:crm_detail' %}">Marketing CRM</a></li>
-                    <li><a href="{% url 'red_bin_app:wms_detail' %}">Warehouse (WMS)</a></li>
-                    <li><a href="{% url 'red_bin_app:contact' %}">Contact</a></li>
+                    <li><a href="{% url 'smart_anton_app:home' %}">Home</a></li>
+                    <li><a href="{% url 'smart_anton_app:redbin_detail' %}">Red Bin System (TPS)</a></li>
+                    <li><a href="{% url 'smart_anton_app:products' %}">Solutions Suite</a></li>
+                    <li><a href="{% url 'smart_anton_app:four_m_detail' %}">4M Governance</a></li>
+                    <li><a href="{% url 'smart_anton_app:dojo_detail' %}">Dojo 2.0</a></li>
+                    <li><a href="{% url 'smart_anton_app:crm_detail' %}">Marketing CRM</a></li>
+                    <li><a href="{% url 'smart_anton_app:wms_detail' %}">Warehouse (WMS)</a></li>
+                    <li><a href="{% url 'smart_anton_app:contact' %}">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-section">

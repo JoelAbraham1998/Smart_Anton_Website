@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('red_bin_app', '0001_initial'),
+        ('smart_anton_app', '0001_initial'),
     ]
 
     operations = [

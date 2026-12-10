@@ -878,7 +878,7 @@
                     <a href="#tiers" class="btn-crm-secondary">
                         <i class="fas fa-layer-group"></i> Explore Plans & Features
                     </a>
-                    <a href="{% url 'red_bin_app:contact' %}" class="btn-crm-secondary">
+                    <a href="{% url 'smart_anton_app:contact' %}" class="btn-crm-secondary">
                         <i class="fas fa-file-invoice-dollar"></i> Get Custom Quote
                     </a>
                 </div>
@@ -1065,7 +1065,7 @@
                 <h3>Schedule a Demo / Inquire</h3>
                 <p>Fill out the form below and our sales engineering team will connect with you promptly.</p>
 
-                <form method="POST" action="{% url 'red_bin_app:contact' %}">
+                <form method="POST" action="{% url 'smart_anton_app:contact' %}">
                     {% csrf_token %}
                     <div class="crm-form-group">
                         <label for="id_name">Full Name *</label>
@@ -1112,7 +1112,7 @@
 
         <div class="crm-related-grid">
             {% for rel in related_products %}
-            <a href="{% if rel.has_custom_page and rel.url_name %}{% url rel.url_name %}{% else %}{% url 'red_bin_app:product_detail' rel.slug %}{% endif %}" class="crm-related-card">
+            <a href="{% if rel.has_custom_page and rel.url_name %}{% url rel.url_name %}{% else %}{% url 'smart_anton_app:product_detail' rel.slug %}{% endif %}" class="crm-related-card">
                 <div class="crm-related-icon">
                     <i class="{{ rel.icon }}"></i>
                 </div>

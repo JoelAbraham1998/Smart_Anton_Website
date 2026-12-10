@@ -31,12 +31,12 @@ Open **[http://127.0.0.1:8000/](http://127.0.0.1:8000/)** in your browser.
 
 ```
 Red bin website/
-├── nl_red_bin_project/        # Django Core Project configuration
+├── smart_anton_project/        # Django Core Project configuration
 │   ├── settings.py            # Settings, WhiteNoise, Security & Apps
 │   ├── urls.py                # Main project routing
 │   ├── wsgi.py                # WSGI entrypoint for Gunicorn
 │   └── asgi.py                # ASGI entrypoint
-├── red_bin_app/               # Application logic & View controllers
+├── smart_anton_app/               # Application logic & View controllers
 │   ├── admin.py               # Django Admin definitions
 │   ├── apps.py                # RedBinAppConfig definition
 │   ├── forms.py               # Contact and feedback form models

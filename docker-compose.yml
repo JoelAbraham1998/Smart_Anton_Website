@@ -3,8 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: nl-red-bin-website:latest
-    container_name: nl_red_bin_web_app
+    image: smart-anton-website:latest
+    container_name: smart_anton_web_app
     restart: unless-stopped
     ports:
       # Exposes port 8050 on host mapping to 8000 inside the container
